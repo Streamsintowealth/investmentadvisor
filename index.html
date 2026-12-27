@@ -163,9 +163,9 @@ const date=(offset=0)=>{let d=new Date();d.setDate(d.getDate()-offset);return [d
 let state={lang:0,stats:{},saved:[],days:[],history:[]},temporary=false
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const ids=bank.map((_,i)=>i),info=i=>state.stats[i]||{n:0,c:0},byTopic=t=>ids.filter(i=>bank[i].t===t)
-function session(list,title,time=0){return {list,title,order:list.map(()=>shuffle([0,1,2,3])),pos:0,answers:{},start:Date.now(),end:time?Date.now()+time*60000:0}}
-function daily(){if(state.day!==date()){let list=shuffle(ids).sort((a,b)=>rank(a)-rank(b)).slice(0,15);if(!Object.keys(state.stats).length){list=[0,...list.filter(i=>i!==0)].slice(0,15)}
-state.day=date();state.daily=session(list,'Daily 15');state.daily.order[0]=[2,1,0,3];save()}return state.daily}
+function session(list,title,time=0){return {id:crypto.randomUUID(),list,title,order:list.map(()=>shuffle([0,1,2,3])),pos:0,answers:{},start:Date.now(),end:time?Date.now()+time*60000:0}}
+function daily(){if(!state.daily||state.day!==date()){let list=shuffle(ids).sort((a,b)=>rank(a)-rank(b)).slice(0,15);if(!Object.keys(state.stats).length){list=[0,...list.filter(i=>i!==0)].slice(0,15)}
+let next=session(list,'Daily 15');next.order[0]=[2,1,0,3];send('day',next,'daily')}return state.daily}
 function rank(i){let x=info(i);return !x.n?0:x.missed?-1:x.conf===0?.4:x.n}
 let run,route,filter=-1,search='',reading=false
 const btn=(label,code,cl='')=>'<button class="'+cl+'" onclick="'+code+'">'+label+'</button>'
@@ -173,12 +173,12 @@ const icon=(path,fill='none')=>'<svg width="22" height="22" viewBox="0 0 24 24" 
 const calcIcon=icon('M5 2h14v20H5z M8 6h8 M9 11h.2 M15 11h.2 M9 15h.2 M15 15h.2 M9 18h.2 M15 18h.2'),sound=icon('M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 5q7 7 0 14')
 const art='<svg viewBox="0 0 300 133"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#53ffca"/><stop offset="1" stop-color="#087d80"/></linearGradient><linearGradient id="c"><stop stop-color="#be6500"/><stop offset=".35" stop-color="#ffe77a"/><stop offset="1" stop-color="#ee9300"/></linearGradient></defs>'+[0,1,2,3].map(i=>'<rect fill="url(#g)" rx="4" x="'+(138+i*37)+'" y="'+(98-i*20)+'" width="25" height="'+(27+i*20)+'"/>').join('')+'<path d="M0 113 Q167 97 271 12 L251 16 M271 12 l-5 19" fill="none" stroke="#54f5c1" stroke-width="4"/>'+[0,1].map(k=>Array.from({length:4+3*k},(_,i)=>'<g transform="translate('+(88+k*45)+' '+(120-i*6)+')"><rect y="-5" x="-23" width="46" height="7" fill="url(#c)"/><ellipse cy="-5" rx="23" ry="5" fill="#ffce46" stroke="#fff08d"/></g>').join('')).join('')+'</svg>'
 function go(i){let h='#'+routes[i];if(location.hash===h)load();else location.hash=h}
-function load(){if(!ready)return;filter=location.hash==='#library'&&route===3?filter:-1;stop();dlg.close();route=Math.max(0,routes.indexOf(location.hash.slice(1)));run=route===0?daily():route===2?state.mock:null;draw();scrollTo(0,0)}
+function load(){if(!ready)return;daily();filter=location.hash==='#library'&&route===3?filter:-1;stop();dlg.close();route=Math.max(0,routes.indexOf(location.hash.slice(1)));run=route===0?daily():route===2?state.mock:null;draw();scrollTo(0,0)}
 onhashchange=load
 function draw(){
 $('nav').innerHTML=titles.map((v,i)=>btn(v,'go('+i+')',route===i?'on':'')).join('')
 let streak=0,k=state.days.includes(date())?0:1;while(state.days.includes(date(k++)))streak++
-let d=run||daily(),n=Object.values(d.answers).filter(a=>d.end?a.pick!=null:a.done).length,p=Math.round(n/d.list.length*100)
+let d=run||state.daily||daily(),n=Object.values(d.answers).filter(a=>d.end?a.pick!=null:a.done).length,p=Math.round(n/d.list.length*100)
 $('#banner').innerHTML='<section><h1>'+(run&&run.done?'Session complete!':run&&run.end?'Timed practice':'Keep going, Dre!')+'</h1><small>'+n+' of '+d.list.length+(d.end?' answered':' complete')+'</small><div class="flex"><div class=bar><b style="width:'+p+'%"></b></div><b>'+p+'%</b></div></section><div class=stat>'+(run&&run.end&&!run.done?'<div id=timer></div>':'🔥 '+streak+'-day streak<br>')+'⭐ '+Object.values(state.stats).reduce((s,x)=>s+x.c*10,0)+' XP</div>'+art
 if(run)run.done?results():question();else [null,library,exams,progress][route]()
 if(temporary)main.insertAdjacentHTML('afterbegin','<p class="notice gold">Storage unavailable. Export your progress before leaving.</p>')
@@ -186,7 +186,7 @@ tick()
 }
 const ref=q=>'Mometrix · Test '+(q.ref.includes('-')?'2':'1')+' · Q'+q.ref.split('-').pop()
 function question(){
-let r=run,i=r.list[r.pos],q=bank[i],a=r.answers[r.pos]??={wrong:[]},exam=r.end,lang=exam?2:state.lang,saved=state.saved.includes(i)
+let r=run,i=r.list[r.pos],q=bank[i],a=r.answers[r.pos]??{wrong:[]},exam=r.end,lang=exam?2:state.lang,saved=state.saved.includes(i)
 let tools=btn(calcIcon+' Calculator','calc()','mint')+btn(sound+' Read aloud','speak()','read')
 let confidence=['Guessing','Unsure','Certain'].map((v,j)=>btn('<span>'+['😟','😐','🙂'][j]+'</span> '+v,'confidence('+j+')',a.conf===j?'active':'')).join('')
 let feed=a.done?'<div role=status class="notice feedback '+(a.ok?'good':'bad')+'"><b>'+(a.ok?'Correct! '+(!a.wrong.length?'+10 XP':'Good recovery.'):'Answer · '+q.a[0])+'</b><p>'+q.why+'</p><small>'+ref(q)+'</small></div>':a.wrong.length?'<div role=status class="notice gold">Try again. '+(3-a.wrong.length)+' attempts left.</div>':''
@@ -202,41 +202,23 @@ r.order[r.pos].map((v,j)=>'<button class="choice '+(a.done&&v===0?'good':a.wrong
 if(exam&&r.pos===0)main.querySelector('.actions button').disabled=true
 }
 function hint(q){return ({'Current yield':'Use today’s price as the denominator.','Present value':'Discount once for each year.','CAPM':'Find the market premium first.','Sharpe ratio':'Start with excess return.','Conversion':'Start with face value.','NAV':'Remove liabilities first.','Funds':'Remove liabilities before dividing.','Beta':'Scale the market move by the sensitivity.','Rebalancing':'Find the target dollar amount first.','Probability':'Weight each outcome separately.','Payout ratio':'Compare distributions with earnings.','Real return':'Adjust the nominal return for rising prices.'})[q.name]||['Identify the cash flows, who pays them and when.','Check the units and which values belong in the calculation.','Match the choice to the client’s goal and time horizon.','Identify who is acting, for whom and under which authority.'][q.t]}
-function showHint(){let q=bank[run.list[run.pos]],a=run.answers[run.pos],v=run.order[run.pos].find(x=>x&&x!==a.pick&&!a.wrong.includes(x));modal('Hint · '+q.name,'<p>'+hint(q)+'</p><p>Rule out <b>'+q.a[v||run.order[run.pos].find(x=>x&&!a.wrong.includes(x))]+'</b>.</p><small>'+ref(q)+'</small>')}
-function pick(v){run.answers[run.pos].pick=v;save();draw()}
-function confidence(v){run.answers[run.pos].conf=v;save();draw()}
-function language(v){state.lang=v;save();draw()}
-function mark(i){state.saved=state.saved.includes(i)?state.saved.filter(x=>x!==i):[...state.saved,i];save();draw()}
-function record(i,a){let x=info(i);x.n++;x.missed=a.pick!==0||a.wrong.length>0;x.c+=+!x.missed;x.conf=a.conf;state.stats[i]=x;if(!state.days.includes(date()))state.days.push(date())}
-function submit(){let a=run.answers[run.pos];if(a.pick==null||a.done)return
-if(a.pick!==0){a.wrong.push(a.pick);a.pick=null}
-if(a.pick===0||a.wrong.length===3){a.ok=a.pick===0;a.done=true;record(run.list[run.pos],a)}
-save();draw();if(a.done)main.querySelector('.actions').scrollIntoView({block:'nearest'})}
-function move(n){stop();if(run.pos+n>=run.list.length)return run.end?mapExam():finish()
-run.pos=Math.max(0,run.pos+n);save();draw();scrollTo(0,0)}
-function finish(){if(run.done)return;dlg.close();stop();run.done=true
-if(run.end){run.list.forEach((i,j)=>{let a=run.answers[j]??={wrong:[]};a.done=true;if(a.pick!=null)record(i,a)})}
-let counted=run.list.filter((i,j)=>!run.unscored?.includes(i)&&correct(j)).length,total=run.list.length-(run.unscored?.length||0)
-run.score=counted+' / '+total;state.history.unshift({title:run.title,score:run.score,day:date()});save();draw();scrollTo(0,0)}
+function showHint(){let q=bank[run.list[run.pos]],a=run.answers[run.pos]??{wrong:[]},v=run.order[run.pos].find(x=>x&&x!==a.pick&&!a.wrong.includes(x));modal('Hint · '+q.name,'<p>'+hint(q)+'</p><p>Rule out <b>'+q.a[v||run.order[run.pos].find(x=>x&&!a.wrong.includes(x))]+'</b>.</p><small>'+ref(q)+'</small>')}
 function correct(j){let a=run.answers[j];return a?.pick===0&&!a.wrong.length}
 function results(){let misses=run.list.filter((i,j)=>!correct(j))
 main.innerHTML='<section class="card stack"><h2>'+run.title+' · '+run.score+'</h2><p>'+(run.unscored?'Practice benchmark '+(parseInt(run.score)>=92?'met':'not met')+' · 92 of 130. Ten practice items excluded.':run.end?'Scored on final selections.':'Score reflects first attempts. Retries are for learning.')+'</p><div class="flex wrap">'+(misses.length?btn('Retry missed ('+misses.length+')','retry()','primary'):'')+btn('Study library','go(1)')+(run.end?btn('New mock','clearMock()'):'')+'</div><h3>Review answers</h3>'+run.list.map((i,j)=>{let q=bank[i],a=run.answers[j];return '<details><summary>'+(correct(j)?'✓ ':'✗ ')+(j+1)+'. '+q.name+(run.unscored?.includes(i)?' · unscored':'')+'</summary><p>'+q.e+'</p><p>Your answer · '+(q.a[a.wrong[0]??a.pick]||'Skipped')+'</p><p><b>'+q.a[0]+'</b> — '+q.why+'</p><small>'+ref(q)+'</small></details>'}).join('')+'</section>'}
 function retry(){practice(run.list.filter((i,j)=>!correct(j)))}
-function practice(list){if(!list.length)return;run=session(list,'Practice');draw();scrollTo(0,0)}
 function modal(title,html){dlg.innerHTML='<div class=stack><div class="flex spread"><h2>'+title+'</h2>'+btn('Close','dlg.close()')+'</div>'+html+'</div>';if(!dlg.open)dlg.showModal()}
-function library(){main.innerHTML='<section class="card stack"><h2>Study Library</h2><div class="flex wrap">'+['All','Saved','Missed','Low confidence'].map((v,j)=>btn(v,'filter='+(-1-j)+';library()',filter===-1-j?'active':'')).join('')+'</div><select aria-label="Topic" onchange="filter=+this.value;library()"><option value="-1">All topics</option>'+topics.map((v,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+v+'</option>').join('')+'</select><input type=search placeholder="Search questions or concepts" oninput="search=this.value;cards()"><div id=cards class=stack></div></section>';main.querySelector('input').value=search;cards()}
+function library(){main.innerHTML='<section class="card stack"><h2>Study Library</h2>'+(state.practice&&!state.practice.done?btn('Resume practice · '+(state.practice.pos+1)+' of '+state.practice.list.length,'resumePractice()','mint'):'')+'<div class="flex wrap">'+['All','Saved','Missed','Low confidence'].map((v,j)=>btn(v,'filter='+(-1-j)+';library()',filter===-1-j?'active':'')).join('')+'</div><select aria-label="Topic" onchange="filter=+this.value;library()"><option value="-1">All topics</option>'+topics.map((v,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+v+'</option>').join('')+'</select><input type=search placeholder="Search questions or concepts" oninput="search=this.value;cards()"><div id=cards class=stack></div></section>';main.querySelector('input').value=search;cards()}
 let matches
 function cards(){matches=ids.filter(i=>(filter===-1||filter===-2&&state.saved.includes(i)||filter===-3&&info(i).missed||filter===-4&&info(i).conf<2||bank[i].t===filter)&&(bank[i].name+' '+bank[i].e+' '+bank[i].s).toLowerCase().includes(search.toLowerCase()))
 $('#cards').innerHTML=matches.length?btn('Practice '+Math.min(15,matches.length)+' of '+matches.length,'practice(shuffle(matches).slice(0,15))','primary')+'<div class=tiles>'+matches.map(i=>btn((state.saved.includes(i)?'★ ':'')+bank[i].name+'<small>'+bank[i].s+'</small><small>'+ref(bank[i])+'</small>','practice(['+i+'])')).join('')+'</div>':'<p>No questions here yet. Try All or clear your search.</p>'}
 function exams(){main.innerHTML='<section class="card stack"><h2>Mock Exams</h2><p>Choose a timed session. You can change answers before finishing. The clock keeps running if you leave.</p><div class=tiles>'+[15,35,140].map((n,j)=>btn(['Quick check','Mini mock','Full simulation'][j]+'<small>'+n+' questions · '+[20,45,180][j]+' minutes</small>','begin('+j+')')).join('')+'</div><p>The full simulation counts 130 questions and excludes 10 hidden practice items. Aim for 92 correct. Shorter sessions score every item.</p><small>All modes share the same 140 original practice questions. Repeat scores can reflect familiarity. These are independent study exercises.</small><a href="https://www.nasaa.org/exams/general-exam-information/series-65-exam-content-outline/" target="_blank" rel=noopener>NASAA exam outline</a></section>'}
-function begin(j){let n=[15,35,140][j];run=state.mock=session(shuffle(ids).slice(0,n),['Quick check','Mini mock','Full simulation'][j],[20,45,180][j]);if(j===2)run.unscored=[32,20,39,39].flatMap((v,t)=>shuffle(byTopic(t)).slice(v));save();draw();scrollTo(0,0)}
-function clearMock(){run=state.mock=null;save();draw()}
 function mapExam(){modal('Review exam','<p>'+run.list.filter((_,j)=>run.answers[j]?.pick==null).length+' unanswered. Green means answered. Select a number to return.</p>'+btn('Finish and score','finish()','primary')+'<div class=num>'+run.list.map((_,j)=>btn(j+1,'dlg.close();move('+j+'-run.pos)',run.answers[j]?.pick!=null?'mint':'')).join('')+'</div>')}
 function tick(){if(failed||!run?.end||run.done)return;let s=Math.ceil((run.end-Date.now())/1000);if(s<=0)return finish();$('#timer').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' left'}
 setInterval(tick,500)
 function progress(){main.innerHTML='<div class=grid><section class="card stack"><h2>Progress</h2><p>'+Object.keys(state.stats).length+' of 140 questions attempted</p><small>First-try accuracy · 10 XP per correct first answer. A day with a graded response counts toward your streak.</small>'+topics.map((v,t)=>{let group=byTopic(t).map(info),n=group.reduce((s,x)=>s+x.n,0),c=group.reduce((s,x)=>s+x.c,0),p=n?Math.round(c/n*100):0;return '<div><b>'+v+'</b><p>'+c+' / '+n+' correct · '+(n?p+'%':'No attempts')+'</p><div class=track><b style="width:'+p+'%"></b></div></div>'}).join('')+btn('Review missed questions','filter=-3;search=\'\';go(1)','primary')+'<h3>Recent sessions</h3>'+state.history.slice(0,10).map(h=>'<p>'+h.day+' · '+h.title+' · '+h.score+'</p>').join('')+'</section><aside class="card stack"><h3>Backups</h3><p>Firebase syncs your progress automatically. Export a backup before importing any older progress. Import replaces the synced account data on every device.</p>'+btn('Export progress','backup()','mint')+btn('Import progress','document.getElementById(\'file\').click()')+'<input type=file accept=".json" id=file hidden onchange="restore(this.files[0])"><small>Study references point to related Mometrix practice questions in your photos. Simple uses plain wording, Advanced adds guidance, and Exam uses formal wording alone.</small></aside></div>'}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.download='Series65-'+date()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-async function restore(f){if(!f)return;try{let data=await f.text();if(/[<>&\\]/.test(data)||data.length>3000000)throw 1;let x=JSON.parse(data);if(!x.stats||!x.daily||![x.saved,x.days,x.history].every(Array.isArray)||![0,1,2].includes(x.lang)||![x.daily,x.mock].filter(Boolean).every(r=>r.list.every(i=>ids.includes(i))&&r.list[r.pos]!=null&&r.order.length===r.list.length&&r.order.every(a=>a.length===4&&a.every(v=>[0,1,2,3].includes(v)))&&Number.isInteger(r.pos)&&r.answers))throw 1;if(confirm('Replace your synced progress with your backup?')){state=x;save();load()}}catch{alert('Choose an unmodified Series 65 progress file.')}}
+async function restore(f){if(!f)return;try{let data=await f.text();if(/[<>&\\]/.test(data)||data.length>3000000)throw 1;let x=JSON.parse(data);if(!x.stats||!x.daily||![x.saved,x.days,x.history].every(Array.isArray)||![0,1,2].includes(x.lang)||![x.daily,x.mock].filter(Boolean).every(r=>r.list.every(i=>ids.includes(i))&&r.list[r.pos]!=null&&r.order.length===r.list.length&&r.order.every(a=>a.length===4&&a.every(v=>[0,1,2,3].includes(v)))&&Number.isInteger(r.pos)&&r.answers))throw 1;if(confirm('Replace your synced progress with your backup?')){send('restore',x);load()}}catch{alert('Choose an unmodified Series 65 progress file.')}}
 function stop(){if(window.speechSynthesis)speechSynthesis.cancel();reading=false}
 function speak(){if(!window.speechSynthesis)return modal('Read aloud','Speech is unavailable in this browser.');if(reading){stop();return}let q=bank[run.list[run.pos]],u=new SpeechSynthesisUtterance((run.end||state.lang?q.e:q.s)+'. '+run.order[run.pos].map((x,j)=>letters[j]+'. '+q.a[x]).join('. '));u.lang='en-US';u.rate=.93;reading=true;u.onend=u.onerror=()=>reading=false;speechSynthesis.speak(u)}
 let num='0',acc=null,op='',fresh=false
@@ -249,35 +231,122 @@ else if(v==='%')num=String(Number(num)/100)
 else if('÷×−+='.includes(v)){let x=Number(num);if(op&&!fresh)x=op==='+'?acc+x:op==='−'?acc-x:op==='×'?acc*x:acc/x;acc=x;num=Number.isFinite(x)?String(+x.toPrecision(12)):'Error';op=v==='='?'':v;fresh=true}
 else{if(fresh)num='0';fresh=false;if(v==='.'&&!num.includes('.'))num+='.';else if(v!=='.'&&num.length<15)num=num==='0'?v:num+v}
 $('output').textContent=num}
-let online=false, ready=false, busy=false, dirty=false, revision=0, target, transact, latest, owner, signOutNow, failed=false
-const badge=$('#sync'), gate=$('#gate'), note=$('#note')
-function syncLabel(s){badge.textContent=s}
-function save(){if(!ready)return;dirty=true;syncLabel('Saving…');flush()}
-async function flush(){
-if(!ready||busy||!dirty||failed)return
-busy=true;dirty=false
-let expected=revision,body=JSON.stringify(state)
-try{
-let r=await transact(target,old=>{
-if((old?.rev||0)!==expected)return
-return {rev:expected+1,body}
-},{applyLocally:false})
-if(!r.committed){failed=true;syncLabel('Sync conflict');conflict('Another device saved a change first. Reload its version to continue.');return}
-revision=expected+1
-if(!dirty)syncLabel(online?'Synced':'Offline')
-}catch{failed=true;syncLabel('Save failed');conflict('Check your connection and database rules. Your recent changes may be unsaved.')}
-finally{busy=false;if(!failed){if(latest?.rev>revision){if(dirty){failed=true;conflict('Another device changed the session. Reload its version.')}else receive(latest)}else if(dirty)flush()}}
+let online=false,ready=false,busy=false,revision=0,target,transact,latest,owner,signOutNow,failed=false
+const badge=$('#sync'),gate=$('#gate'),note=$('#note'),queue=[]
+const copy=x=>JSON.parse(JSON.stringify(x)),empty=copy(state),sid=r=>r?.id??r?.start??null
+function syncLabel(){badge.textContent=failed?'Sync error':!online?'Offline':busy||queue.length?'Saving…':'Synced'}
+function record(s,i,a,day){
+ const x=s.stats[i]??={n:0,c:0}
+ x.n++;x.missed=a.pick!==0||a.wrong.length>0;x.c+=+!x.missed;x.conf=a.conf
+ if(!s.days.includes(day))s.days.push(day)
 }
-function conflict(msg){modal('Sync paused','<p>'+msg+'</p>'+btn('Download local backup','backup()')+btn('Reload from Firebase','location.reload()','primary'));dlg.querySelector('.spread button').remove();dlg.oncancel=e=>e.preventDefault()}
+// Reapply each intent to the newest server version, including on Firebase transaction retries.
+function apply(s,o){
+ const {kind,k,v,p,day}=o,r=s[k]
+ if(kind==='restore')return copy(v)
+ if(kind==='lang'){s.lang=v;return s}
+ if(kind==='bookmark'){s.saved=s.saved.filter(i=>i!==o.i);if(v)s.saved.push(o.i);return s}
+ if(kind==='day'){
+   if(!s.daily||s.day!==day&&(!s.day||s.day===o.oldDay)){s.day=day;s.daily=copy(v)}
+   return s
+ }
+ if(sid(r)!==o.id)return s
+ if(kind==='start'){s[k]=copy(v);return s}
+ if(!r||r.done)return s
+ if(kind==='finish'){
+   if(!r.end&&!r.list.every((_,j)=>r.answers[j]?.done))return s
+   r.done=true
+   let count=0,total=0
+   r.list.forEach((i,j)=>{
+     let a=r.answers[j]??={wrong:[]}
+     if(r.end){a.done=true;if(a.pick!=null)record(s,i,a,day)}
+     if(!r.unscored?.includes(i)){total++;if(a.pick===0&&!a.wrong.length)count++}
+   })
+   r.score=count+' / '+total;s.history.unshift({title:r.title,score:r.score,day});return s
+ }
+ if(kind==='move'){if(r.pos===p&&(r.end||r.answers[p]?.done))r.pos=v;return s}
+ const a=r.answers[p]??={wrong:[]}
+ if(a.done)return s
+ if(kind==='confidence'){a.conf=v;return s}
+ if(a.wrong.length!==o.attempt||a.wrong.includes(v))return s
+ if(kind==='pick'){a.pick=v;return s}
+ if(kind==='submit'&&!r.end&&v!=null){
+   a.pick=v;if(o.conf!=null)a.conf=o.conf
+   if(v!==0){a.wrong.push(v);a.pick=null}
+   if(v===0||a.wrong.length===3){a.ok=v===0;a.done=true;record(s,r.list[p],a,day)}
+ }
+ return s
+}
+function send(kind,v,k=currentKey(),i){
+ if(!ready||failed)return
+ const r=state[k],p=r?.pos,a=r?.answers[p]
+ const op={kind,v,k,i,p,oldDay:state.day,day:date(),id:sid(r),attempt:a?.wrong.length||0,conf:a?.conf}
+ state=apply(state,op);queue.push(op);syncLabel();flush()
+}
+function currentKey(){return route===2?'mock':route===1?'practice':'daily'}
+function refresh(){
+ const prior=run
+ run=route===0?state.daily:route===2?state.mock:route===1&&prior?state.practice:null
+ if(sid(prior)!==sid(run)||prior?.pos!==run?.pos||prior?.done!==run?.done){stop();if(dlg.open&&!dlg.querySelector('output'))dlg.close();scrollTo(0,0)}
+ const field=document.activeElement,typing=field?.type==='search',caret=typing?field.selectionStart:0
+ const details=Array.from(document.querySelectorAll('details')).map(d=>d.open)
+ draw()
+ if(typing){const f=$('input[type=search]');if(f){f.focus({preventScroll:true});f.setSelectionRange(caret,caret)}}
+ document.querySelectorAll('details').forEach((d,i)=>d.open=!!details[i])
+}
+function install(v){
+ revision=v.rev
+ const merged=queue.reduce(apply,JSON.parse(v.body))
+ if(JSON.stringify(merged)===JSON.stringify(state))return
+ state=merged
+ if(ready)refresh()
+}
 function receive(v){
-if(failed||!v||v.rev<=revision)return
-if(busy){latest=v;return}
-revision=v.rev;state=JSON.parse(v.body);syncLabel(online?'Synced':'Offline')
-if(ready){let modalOpen=dlg.open;load();if(modalOpen&&!failed)syncLabel('Updated')}
+ if(failed||!v||v.rev<=revision)return
+ if(busy){if(!latest||latest.rev<v.rev)latest=v;return}
+ install(v)
 }
-function account(){modal('Study account','<p id="who"></p><p>Wait for Synced before switching devices. Use one device at a time.</p>'+btn('Sign out','logout()'));$('#who').textContent=owner.email}
-async function logout(){if(busy||dirty||failed)return alert('Wait for sync or make a backup first.');await signOutNow();location.reload()}
-addEventListener('beforeunload',e=>{if(busy||dirty||failed){e.preventDefault();e.returnValue=''}})
+async function flush(){
+ if(!ready||busy||!queue.length||failed)return
+ busy=true;syncLabel()
+ const batch=queue.slice()
+ try{
+   const result=await transact(target,old=>{
+     const base=old?JSON.parse(old.body):copy(empty)
+     return {rev:(old?.rev||0)+1,body:JSON.stringify(batch.reduce(apply,base))}
+   },{applyLocally:false})
+   if(!result.committed)throw Error('Transaction cancelled')
+   queue.splice(0,batch.length)
+   const committed=result.snapshot.val()
+   const current=latest?.rev>committed.rev?latest:committed
+   latest=null;install(current)
+ }catch(err){failed=true;conflict('Could not save. Check the database connection and permissions. Download a backup before reloading.')}
+ finally{busy=false;syncLabel();if(!failed&&queue.length)flush()}
+}
+function conflict(msg){failed=true;syncLabel();modal('Sync paused','<p>'+msg+'</p>'+btn('Download local backup','backup()')+btn('Reload from Firebase','location.reload()','primary'));dlg.querySelector('.spread button').remove();dlg.oncancel=e=>e.preventDefault()}
+function account(){modal('Study account','<p id="who"></p><b>Live sync · v2</b><p>Open the same session on both devices to follow along. Tabs stay independent. If you both submit the same attempt, the first submission saved counts. Wait for Synced before closing a tab.</p>'+btn('Sign out','logout()'));$('#who').textContent=owner.email}
+async function logout(){if(busy||queue.length||failed)return alert('Wait for sync or make a backup first.');await signOutNow();location.reload()}
+addEventListener('beforeunload',e=>{if(busy||queue.length||failed){e.preventDefault();e.returnValue=''}})
+function pick(v){send('pick',v);draw()}
+function confidence(v){send('confidence',v);draw()}
+function language(v){send('lang',v);draw()}
+function mark(i){send('bookmark',!state.saved.includes(i),null,i);draw()}
+function submit(){let a=run.answers[run.pos];if(a?.pick==null||a.done)return;send('submit',a.pick);draw();if(a.done)main.querySelector('.actions').scrollIntoView({block:'nearest'})}
+function move(n){stop();if(run.pos+n>=run.list.length)return run.end?mapExam():finish()
+send('move',Math.max(0,run.pos+n));draw();scrollTo(0,0)}
+function finish(){if(run.done)return;dlg.close();stop();send('finish');draw();scrollTo(0,0)}
+function begin(j){
+ let n=[15,35,140][j],m=session(shuffle(ids).slice(0,n),['Quick check','Mini mock','Full simulation'][j],[20,45,180][j])
+ if(j===2)m.unscored=[32,20,39,39].flatMap((v,t)=>shuffle(byTopic(t)).slice(v))
+ send('start',m,'mock');run=state.mock;draw();scrollTo(0,0)
+}
+function clearMock(){send('start',null,'mock');run=null;draw()}
+function practice(list){
+ if(!list.length)return
+ send('start',session(list,'Practice'),'practice')
+ resumePractice()
+}
+function resumePractice(){if(!state.practice)return;run=state.practice;route=1;history.replaceState(null,'','#library');draw();scrollTo(0,0)}
 async function connect(){
 try{
 if(typeof firebaseConfig==='undefined'||!firebaseConfig.databaseURL||!firebaseConfig.apiKey){note.textContent='Setup needed. Add the Firebase web configuration, including databaseURL, to firebase-config.js.';return}
@@ -290,10 +359,10 @@ auth.onAuthStateChanged(login,user=>{
 if(!user){if(ready){ready=false;location.reload();return}note.textContent='Use the study account you created in Firebase.';$('#enter').disabled=false;return}
 owner=user;note.textContent='Loading progress…';$('#enter').disabled=true
 target=db.ref(database,'series65/'+user.uid)
-db.onValue(db.ref(database,'.info/connected'),snap=>{online=!!snap.val();if(!busy&&!failed)syncLabel(online?'Synced':'Offline')})
+db.onValue(db.ref(database,'.info/connected'),snap=>{online=!!snap.val();syncLabel()})
 db.onValue(target,snap=>{
 receive(snap.val())
-if(!ready){ready=true;gate.hidden=true;$('#study').hidden=false;load()}
+if(!ready){ready=true;syncLabel();gate.hidden=true;$('#study').hidden=false;load()}
 },()=>{if(ready){failed=true;conflict('Database access denied. Check the owner UID in Rules.')}else{note.textContent='Database access denied. Verify the UID in Realtime Database Rules and the databaseURL.';$('#switch').hidden=false}})
 })
 }catch(e){note.textContent='Could not load Firebase. Verify your internet connection and web configuration.'}
