@@ -18,7 +18,16 @@
 
 .askInfo{float:right;margin:0 0 3px 6px;width:42px;height:42px;display:grid;place-items:center;padding:0;color:#4523ba;background:#efecff;border:none;border-radius:50%}.askInfo svg{width:24px;height:24px}.stemGuide p{margin:3px 0 12px;line-height:1.45}.stemGuide>b{color:#4327aa}.meterLabel{display:flex;justify-content:space-between;gap:3px;font-size:15px;line-height:1.45}.meterLabel strong{color:#ffdc80}.meterTrack{height:8px;background:#ffffff40;border-radius:9px;overflow:hidden}.meterTrack div{height:100%;background:#46efc5}.meterTrack:last-child div{background:#bca9ff}.meterTrack+.meterLabel{margin-top:7px}.dailyPick{flex-wrap:wrap}.dailyPick button{min-height:42px}
 @media(max-width:740px){.meterLabel{font-size:13px}.hero .stat{font-size:clamp(11px,3.4vw,14px);padding-left:8px;white-space:nowrap}.hero .goalMeters{width:60%}.hero .stat{width:40%}.dailyPick{gap:5px}.dailyPick b{font-size:14px}.dailyPick button{min-width:40px}.dailyPick small{font-size:12px}.meterTrack{height:6px}.askInfo{width:40px;height:40px}}
-.level8{display:flex;gap:6px}.level8 button{flex:1;min-height:42px}.level8 [aria-pressed=true]{color:white;background:#4020ca;border-color:#4020ca}.brief8{line-height:1.36}.brief8 p,.solution8 p{margin:8px 0 0}.brief8 strong{color:#4527ad}.solution8{overflow-wrap:anywhere}.solution8 strong{font-weight:800}</style>
+.level8{display:flex;gap:6px}.level8 button{flex:1;min-height:42px}.level8 [aria-pressed=true]{color:white;background:#4020ca;border-color:#4020ca}.brief8{line-height:1.36}.brief8 p,.solution8 p{margin:8px 0 0}.brief8 strong{color:#4527ad}.solution8{overflow-wrap:anywhere}.solution8 strong{font-weight:800}.path9,.steps9,.odds9,.bars9,.basket9,.lines9{margin-top:8px;font-size:14px;line-height:1.3;color:#191741}
+.path9,.basket9,.odds9>div,.bars9>div,.odds9 i,.links9{display:flex;gap:6px;align-items:center}
+.path9{flex-wrap:wrap}.path9 span,.steps9 span{background:#fff;border:1px solid #b7cdd2;padding:5px 7px;border-radius:7px;font-weight:650;overflow-wrap:anywhere}
+.steps9 span{display:block;margin:2px auto;text-align:center;font-size:13px;padding:2px}
+.lines9{display:block;width:100%;height:62px;background:#ffffffa8;border-radius:9px}
+.basket9{gap:2px;overflow:hidden;border-radius:7px}.basket9 span{padding:6px 0;text-align:center;font-size:12px;color:white}
+.odds9>div,.bars9>div{margin-block:4px}.odds9 span,.bars9 span{min-width:78px;font-weight:700}.odds9 i{gap:3px;flex-wrap:wrap}.odds9 b{font-style:normal;font-size:13px;display:grid;place-items:center;height:16px;width:16px;border-radius:50%;color:white}.win9{background:#07644c}.loss9{background:#ba3d32}
+.bars9 i{flex:1;background:#fff;border-radius:8px;overflow:hidden}.bars9 b{display:block;height:9px}.bars9 strong{min-width:56px;text-align:right}
+.links9{margin-block:9px;flex-wrap:wrap}.links9 button{flex:1;padding:6px;font-size:14px;line-height:1.2;min-height:42px;color:#331b91}.links9 button:last-child{background:#efeaff}.crumb{overflow-wrap:anywhere}select{max-width:100%}
+</style>
 <section id="gate" style="max-width:440px;margin:10vh auto;padding:15px"><form id="login" class="card stack"><h1>Series 65 Mastery</h1><p>Sign in to continue studying.</p><label>Email<input id=email class=wide type=email autocomplete=username required></label><label>Password<input class=wide id=pass type=password autocomplete=current-password required></label><button class=primary disabled id=enter>Sign in</button><small role=status id=note>Connecting…</small><button id=switch type=button hidden onclick="logout()">Change account</button></form></section><div id=study hidden><header><div><strong>Series 65 Mastery</strong><nav></nav><button id=sync onclick="account()">Loading…</button></div></header>
 <div class=hero><div id=banner></div></div><main></main><dialog></dialog>
 </div><script src="firebase-config.js"></script><script>
@@ -307,6 +316,179 @@ for(let g=0;g<groups.length;g++){
  bank.push({...q,s,e:s,a:order.map(k=>groupPlain[g][k]),defs:order.map(k=>rows[k][2]),notes:order.map(k=>rows[k][2]),variant:true})
  }
 }
+const tracks9=[
+['Expected return',[50]],['Correlation',[70]],['Diversification',[56,57,58,59,69,72,94,139]],['Bond prices & yield',[0,1,2,3,51]],['Liquidation',[10]],['Compound growth',[38]],['Options',[21,22,23,24,96-1]],['Risk & volatility',[49,66,67,68]],['Funds & NAV',[13,14,15,16,17,18,30,32]],['Bond features',[4,5,6,7,8,9,26,27,33,77,78]],['Equity & valuation',[11,12,25,28,29,37,43,44,55,91]],['Business finances',[34,35,36,52,53,54]],['Statistics',[45,46,47,48]],['Inflation & real return',[39,40,41,42]],['Asset allocation',[60,61,62,63,64,65,71,92]],['Investment decisions',[31,73,74,75,76,89,90]],['Investing & taxes',[79,80,81,82,83,86,87,88,93]],['Orders & execution',[104,105,106,111,112,132,133,134,135]],['Insurance & income',[19,20,84,85,96]],['Registration & duties',[97,98,99,100,101,102,103,107,108,109,110,113,114,115,116,136,137]],['Ethics & clients',[117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,138]]]
+groups.forEach((g,j)=>tracks9.push([g[0][1],[0,1,2,3].map(k=>500+4*j+k)]))
+for(const [i,q] of bank.entries()){
+ q.track=tracks9.findIndex(x=>x[1].includes(q.base))
+ q.lv=i>=890?1:i>=500&&i<580?2:q.formula?(i>=580?3:2):q.variant?3:1
+}
+const topics9=['Foundation','Application','Analysis','Reasoning','Mastery']
+const sign9=x=>(x>0?'+':'')+fmt(x)+'%'
+function row9(...items){return '<div class="path9">'+items.map(x=>'<span>'+x+'</span>').join('<i>→</i>')+'</div>'}
+function bars9(rows){
+ const max=Math.max(...rows.map(x=>Math.abs(x[1])),1)
+ return '<div class="bars9">'+rows.map(([k,n,v])=>'<div><span>'+k+'</span><i><b style="width:'+100*Math.abs(n)/max+'%;background:'+(n<0?'#c53a4b':'#197564')+'"></b></i><strong>'+(v??sign9(n))+'</strong></div>').join('')+'</div>'
+}
+function odds9(rows){
+ return '<div class="odds9">'+rows.map(([n,r])=>'<div><span>'+n+' × '+sign9(r)+'</span><i>'+Array.from({length:n},()=>'<b class="'+(r<0?'loss9':'win9')+'">'+(r<0?'−':'+')+'</b>').join('')+'</i></div>').join('')+'</div>'
+}
+function lines9(r){
+ const pts=[0,1,-.55,.85,-.25,.6,-1,0],other=pts.map((x,i)=>r*x+Math.sqrt(1-r*r)*[.65,0,.8,-.5,-.8,.9,.2,-.8][i])
+ return '<svg class="lines9" viewBox="0 0 260 56" role="img" aria-label="Illustration of two return patterns"><path d="M0 28H260" stroke="#a1abbd"/>'+[pts,other].map((a,i)=>'<polyline fill="none" stroke="'+(i?'#b44717':'#4432ae')+'" stroke-width="3" '+(i?'stroke-dasharray="6 3"':'')+' points="'+a.map((x,j)=>[3+j*36,28-19*x].join(',')).join(' ')+'"/>').join('')+'</svg>'
+}
+function add9(base,lv,s,choices,how,why,pic,hint,example,defs,errors){
+ const q=bank[base],a=choices.map(String)
+ if(new Set(a).size!==4)throw Error(s+' '+a)
+ bank.push({base,t:q.t,name:q.name,track:q.track,lv,s,e:s,a,why,how,pic,variant:true,nine:true,tips:[hint,example],defs:defs||a.map(x=>'This choice puts the result at '+x+'. '+hint),notes:[why,...a.slice(1).map((x,j)=>errors?.[j]||hint)]})
+}
+function num9(base,lv,s,y,other,format,how,why,pic,hint,example,unit){
+ const vals=[...new Set([y,...other,y*2,y/2,y+1,y+2,y+3].map(format))].slice(0,4)
+ add9(base,lv,s,vals,how,why,pic,hint,example,vals.map(x=>x+' '+unit),vals.slice(1).map(v=>v+' does not match this calculation. '+hint))
+}
+const probHint='Give each result one spot for every 10% of chance. Keep the minus sign on losses.',probEx='Four equal tickets pay $6, $6, $6 and −$2. Together they give $16. Each ticket is worth $4 on average.'
+for(let j=0;j<6;j++){
+ let n=[6,8,3,7,4,9][j],g=[15,12,30,11,18,8][j],l=[5,8,6,9,4,20][j],m=10-n,y=(n*g-m*l)/10
+ const desc=n*10+'% chance of gaining '+g+'% and a '+m*10+'% chance of losing '+l+'%',pic=odds9([[n,g],[m,-l]])
+ num9(50,1,'A fund has a '+desc+'. In ten equally likely scenarios, how many represent a gain?',n,[m,g,10,1],fmt,n*10+'% of 10 = '+n+'.','The chance sets the number of winning spots. The size of a win is separate.',pic,'Count chances, not dollars.','A 20% chance fills two spots in ten.','winning spots out of ten.')
+ num9(50,2,'A forecast gives a '+desc+'. What is the expected return?',y,[(n*g+m*l)/10,n*g/10,(g-l)/2],pct,'('+n+' × '+g+' − '+m+' × '+l+') ÷ 10 = '+pct(y)+'.','Each spot gets one vote. The loss reduces the total before you average it.',pic,probHint,probEx,'as the average change per $100 invested.')
+ let a=2+j%3,b=2+Math.floor(j/2),c=10-a-b,h=20+j*2,f=3+j,d=5+j*2,z=(a*h+b*f-c*d)/10,capital=2000+j*1000
+ const three=odds9([[a,h],[b,f],[c,-d]]),text='Expansion ('+10*a+'%) earns '+h+'%, steady growth ('+10*b+'%) earns '+f+'%, and recession ('+10*c+'%) loses '+d+'%. '
+ num9(50,3,text+'What return should the analyst expect?',z,[z+2*c*d/10,z+c*d/10,(h+f-d)/3],pct,'('+a*h+' + '+b*f+' − '+c*d+') ÷ 10 = '+pct(z)+'.','The three forecasts have different odds. Count their ten possible spots before averaging.',three,probHint,probEx,'as the probability-weighted return.')
+ const rev=j%2===1,delta=(h+d)/10*(rev?1:-1)
+ num9(50,4,text+'Move 10 percentage points of chance from '+(rev?'recession to expansion':'expansion to recession')+'. By how many percentage points does expected return change?',delta,[-delta,h/10,-d/10],fmt,'One of ten spots changes from '+sign9(rev?-d:h)+' to '+sign9(rev?h:-d)+'. Divide the difference by 10.','Only one spot changes. The other nine cancel when you compare the forecasts.',row9(sign9(rev?-d:h),sign9(rev?h:-d),fmt(delta)+' pts'),'Subtract the old outcome from the new one in the single changed spot.','Changing one $1 ticket to $6 adds $5 across ten tickets, or $0.50 each.','percentage points of change. A minus sign means a decline.')
+ num9(50,5,text+'An account holds '+money(capital)+' in this fund and $1,000 in cash earning 2%. What is the expected dollar profit?',capital*z/100+20,[capital*z/100,(capital+1000)*z/100,capital*(z+c*d/10)/100+20],money,'('+a*h+' + '+b*f+' − '+c*d+') ÷ 10 = '+pct(z)+'. '+money(capital)+' × '+pct(z)+' + $20 = '+money(capital*z/100+20)+'.','The cash earns its own return. Combine the dollar gains from the two balances.',three,'Find the fund’s average, turn it into dollars, then include cash interest.','If $100 earns 8% and $50 earns 2%, the gains are $8 and $1.','of profit across both holdings.')
+}
+const debt9=['Secured debt','Senior unsecured debt','Subordinated debt','Preferred stock','Common stock']
+const ladder9=()=>'<div class="steps9">'+debt9.map((x,i)=>'<span style="width:'+(100-i*8)+'%">'+(i+1)+' · '+x+'</span>').join('')+'</div>'
+for(let j=0;j<6;j++){
+ const loan=30+5*j,sen=25+j,sub=10+j,pr=12+j,rest=5+j
+ const caption='After costs, a firm has '+money((loan+sen+sub+pr+rest)*1000)+'. A fully secured loan is '+money(loan*1000)+', senior unsecured debt '+money(sen*1000)+', junior debt '+money(sub*1000)+' and preferred claims '+money(pr*1000)+'. '
+ const h='Pay claims from the top down. Stop when the money runs out.',ex='If two lenders are owed $8 each and only $10 is left, the senior lender takes $8 and the next gets $2.'
+ let pair=[[0,1],[1,2],[2,3],[3,4],[1,4],[2,4]][j],first=debt9[pair[0]],second=debt9[pair[1]]
+ add9(10,1,'Which ranks first in a simple liquidation, '+second+' or '+first+'? Assume pledged assets cover secured loans.',[first,second,'Both rank equally','The earlier purchase'],'Locate both claims on the payment ladder.',first+' ranks above '+second.toLowerCase()+'. Priority depends on the claim.',ladder9(),h,ex,[first,second,'Both share a rank.','The date of purchase sets priority.'])
+ const amt=(loan+sen+rest)*1000
+ num9(10,2,'Assets are '+money(amt)+'. Fully secured and senior unsecured claims total '+money((loan+sen)*1000)+'. Junior lenders are owed '+money(sub*1000)+'. What can they collect?',rest*1000,[sub*1000,amt,sen*1000],money,money(amt)+' − '+money((loan+sen)*1000)+' = '+money(rest*1000)+'.','Junior claims receive only the remainder, up to the amount owed.',ladder9(),h,ex,'paid to junior lenders.')
+ num9(10,3,caption+'What goes to common owners?',rest*1000,[(pr+rest)*1000,sub*1000,0],money,'In thousands, '+(loan+sen+sub+pr+rest)+' − '+loan+' − '+sen+' − '+sub+' − '+pr+' = '+rest+'.','Common owners split only what remains after higher claims.',ladder9(),h,ex,'in total for common owners.')
+ num9(10,4,caption+'An additional senior claim of '+money((rest+2)*1000)+' is verified. How much do preferred holders now collect?',(pr-2)*1000,[pr*1000,0,rest*1000],money,'The original common cushion is '+money(rest*1000)+'. The claim exceeds it by $2,000.','That last $2,000 cuts into the preferred claim. Creditors rank ahead of both ownership classes.',ladder9(),h,ex,'paid to preferred owners.')
+ num9(10,5,caption+'A holder owns 25% of common shares and 10% of preferred claims. What is their total recovery?',rest*250+pr*100,[rest*250,pr*100,(rest+pr)*250],money,'25% × '+money(rest*1000)+' + 10% × '+money(pr*1000)+' = '+money(rest*250+pr*100)+'.','Each ownership percentage applies to a separate payment pool.',ladder9(),h,ex,'received across both classes.')
+}
+function basket9(weights){
+ return '<div class="basket9">'+weights.map((v,i)=>'<span style="flex:'+v+';background:'+['#4032ae','#117a63','#974013','#414b67'][i%4]+'">'+fmt(v)+'%</span>').join('')+'</div>'
+}
+function swing9(n){return lines9(n)+row9('Asset A','ρ = '+fmt(n),'Asset B')}
+function grow9(p,r,n){return bars9([0,Math.ceil(n/2),n].map(i=>['Year '+i,p*(1+r/100)**i,money(p*(1+r/100)**i)]))}
+function seesaw9(up){return '<svg class="lines9" viewBox="0 0 260 56" role="img" aria-label="Bond price and yield move in opposite directions"><path d="M115 54L130 28L145 54Z" fill="#9890d7"/><path d="M56 '+(up?12:44)+'L204 '+(up?44:12)+'" stroke="#3b328a" stroke-width="4"/><g fill="#28205e" font-size="13" font-weight="700"><text x="0" y="'+(up?16:49)+'">Price '+(up?'↑':'↓')+'</text><text x="210" y="'+(up?49:16)+'">Yield '+(up?'↓':'↑')+'</text></g></svg>'}
+for(let j=0;j<6;j++){
+ let x=5+j*2,w=20+10*j,r=[-.9,.5,-.3,.8,.1,-.6][j],p=1000+500*j,rate=[5,8,10,4,6,12][j],f=1+rate/100,n=3+j
+ let h='Hold each investment’s size and volatility fixed. Compare the movement of the pair.',ex='A $5 gain and a $4 loss leave just $1 of movement. Two $5 gains move the total by $10.'
+ const low=-.95+.1*j,rs=[low,low+.3,low+.7,low+1.2].map(v=>+v.toFixed(2))
+ add9(70,1,'A manager compares four pairs with correlations of '+[rs[2],rs[0],rs[3],rs[1]].map(fmt).join(', ')+'. Which shows the strongest opposite movement?',rs.map(fmt),'Read the scale from −1 to +1.',fmt(low)+' is nearest −1, where the swings offset most strongly.',swing9(low),h,ex,rs.map(v=>v<0?'Above-average results tend to pair with below-average ones.':'Both tend to be above or below average together.'))
+ num9(70,2,'Two equal holdings deviate by +'+x+'% and −'+(x-2)+'% from their averages. How many percentage points above average is the combined portfolio?',1,[2,x,x-1],fmt,'('+x+' − '+(x-2)+') ÷ 2 = 1 point.','Equal amounts give both deviations equal weight.',bars9([['A',x],['B',2-x]]),h,ex,'percentage points above average.')
+ const b=12+j,c=w*x/100-(100-w)*b/100
+ num9(70,3,'An account is '+w+'% A and '+(100-w)+'% B. A earns '+x+'% and B loses '+b+'%. Find the combined return.',c,[(x-b)/2,c+2*(100-w)*b/100,x*w/100],pct,w+'% × '+x+'% − '+(100-w)+'% × '+b+'% = '+pct(c)+'.','The holdings move in opposite directions, but the dollars in each determine the offset.',basket9([w,100-w]),'Use each share of the money as its weight.',ex,'for the entire account.')
+ let old=j%2?r:r+.2,now=j%2?r+.2:r
+ add9(70,4,'With two positive positions, fixed weights and unchanged nonzero volatility, correlation moves from '+fmt(old)+' to '+fmt(now)+'. What happens to portfolio variance?',j%2?['Rises','Falls','Stays fixed','Must reach zero']:['Falls','Rises','Stays fixed','Must reach zero'],'Compare the old and new correlations. Only the link between returns changes.',j%2?'Higher correlation means less offset. The combined returns spread out more.':'Lower correlation means more offset. The combined returns spread out less.',row9(fmt(old),fmt(now),j%2?'Risk ↑':'Risk ↓'),h,ex,['More spread.','Less spread.','Same spread.','No spread.'].map((v,k,a)=>(!(j%2)&&k<2?a[1-k]:v)))
+ const sd=5+j,sd2=sd*([2,3,4][j%3])
+ num9(70,5,'Two assets have correlation −1. A has '+sd+'% volatility and B has '+sd2+'%. What weight in A cancels the swings if the rest goes to B?',100*sd2/(sd+sd2),[100*sd/(sd+sd2),50,100],pct,'Weight in A = '+sd2+' ÷ ('+sd+' + '+sd2+') = '+pct(100*sd2/(sd+sd2))+'.','The calmer asset needs more money so both weighted swings have the same size in opposite directions.',swing9(-1),'Set A’s weight times its volatility equal to B’s weight times its volatility.','If B swings twice as far as A, hold twice as much A as B.','of the account in A.')
+ h='Trace which holdings are hit by the same event.';ex='Four stores sharing one supplier may all run out on the same day.'
+ const sectors=['airlines','banks','chip makers','hotels','oil producers','homebuilders'],sector=sectors[j]
+ add9(56,1,'You own only '+sector+'. Which change most directly reduces exposure to that industry?',["Add unrelated industries","Buy more of the same stocks","Borrow to buy more","Add only "+sector],"Group holdings by what drives their profits.","An industry shock reaches fewer of your dollars when you spread them across different businesses.",basket9([25,25,25,25]),h,ex,['Spread across business types.','Increase the same bets.','Use debt for the purchase.','Stay within one industry.'])
+ for(let k=2;k<=5;k++){
+ const count=4+j*2,lost=10+5*j,weight=k===2?100/count:w,drop=weight*lost/100,other=k===4?2:0
+ let stem=k===2?'An equal mix of '+count+' stocks has one stock fall '+lost+'%. The others are flat. How much does the whole account lose?':
+ k===3?'A portfolio holds '+w+'% in '+sector+'. Those stocks fall '+lost+'% while other holdings are flat. What is the portfolio loss?':
+ k===4?'A shock cuts '+sector+' by '+lost+'%. They make up '+w+'% of a fund. The rest gains 2%. What is the net loss?':
+ 'An account of '+money(p)+' cuts exposure to '+sector+' from '+w+'% to '+w/2+'% before they fall '+lost+'%. Other assets are flat. What loss in dollars was avoided?'
+ let ans=k===5?p*drop/200:drop-other*(100-weight)/100
+ num9(56,k,stem,ans,k===5?[p*drop/100,p*lost/100,p*w/200]:[lost,weight,drop+other,drop*2],k===5?money:pct,k===5?money(p)+' × '+pct(w/2)+' × '+pct(lost)+' = '+money(ans):pct(weight)+' × '+pct(lost)+(other?' − '+pct(100-weight)+' × 2%':'')+' ≈ '+pct(ans),k===5?'Only the portion moved out avoided the decline.':'The fall applies only to the exposed portion.'+(other?' The rest offsets some of the loss.':''),basket9([weight,100-weight]),'Separate the affected amount from the other holdings.',ex,k===5?'saved by the change.':'lost by the whole portfolio.')
+ }
+ h='Count the years. Each year starts with the previous ending balance.';ex='$100 growing 10% becomes $110. Next year you earn $11 because the first $10 stays invested.'
+ const growth=(k,y)=>p*(1+y/100)**k,final=growth(n,rate)
+ for(let k=1;k<=5;k++){
+ let term=k===1?1:k===2?2:n,ans=[0,p*rate/100,p*f*f,final-p,p*(f**n-1-n*rate/100),final+p*f**(n-1)][k]
+ let stem=money(p)+' grows at '+rate+'% a year, compounded annually. '+['','How much interest is earned in year one?','What is the balance after two years?','What is the total interest after '+term+' years?','After '+term+' years, how much extra does compounding earn over simple interest?','You add another '+money(p)+' at the end of year one. Find the balance at the end of year '+term+'.'][k]
+ let calc=['',money(p)+' × '+pct(rate),money(p)+' × '+fmt(f)+'²',money(p)+' × ('+fmt(f)+'^'+term+' − 1)',money(final)+' − '+money(p*(1+n*rate/100)),money(p)+' × ('+fmt(f)+'^'+term+' + '+fmt(f)+'^'+(term-1)+')'][k]
+ num9(38,k,stem+' Round to cents.',ans,[p*f**term,p*term*rate/100,p*(1+rate*term/100),p*(f**term-1),2*final],v=>'$'+v.toFixed(2),calc+' ≈ $'+ans.toFixed(2)+'.',['','Only the growth counts as interest.','The first year’s earnings now earn interest too.','Remove the original deposit to isolate growth.','Simple interest earns the same amount each year. The difference is interest on earlier interest.','The second deposit has one less year to grow.'][k],k===5?bars9([['First',final,money(final)],['Later',p*f**(n-1),money(p*f**(n-1))]]):grow9(p,rate,term),h,ex,'for the amount requested.')
+ }
+}
+for(let t=0;t<20;t++){
+ const base=500+4*t,terms=groups[t].slice(1).map(x=>x[0]),plain=groupPlain[t],notes=groups[t].slice(1).map(x=>x[2])
+ for(let j=0;j<4;j++){
+ const k=(j+1)%4,l=(j+2)%4,m=(j+3)%4,idx=[j,k,l,m]
+ const hint='Check the defining feature of each label. If there are multiple cases, keep them in order.',ex='If the first clue is a fruit and the next is a vehicle, “apple then bus” fits. “Bus then apple” reverses them.'
+ const explain=(ids)=>ids.map(i=>terms[i]+' — '+plain[i]).join(' ')
+ const ask=(level,stem,opts,how,why,vis,defs,errors)=>add9(base+j,level,stem,opts,how,why,vis,hint,ex,defs,errors)
+ const match=ids=>ids.map(i=>terms[i]).join(' → ')
+ for(let step=1;step<=2;step++){
+ let b=step===1?k:l,c=step===1?l:k
+ const opts=[[j,b],[b,j],[j,m],[c,b]]
+ ask(3,'Match these two descriptions in order. ① '+plain[j]+' ② '+plain[b],opts.map(match),'Match the first clue to '+terms[j]+' and the second to '+terms[b]+'.',notes[j]+' '+notes[b],row9('① '+terms[j],'② '+terms[b]),opts.map(explain),['Those labels reverse the two cases.',notes[m],notes[c]])
+ }
+ for(let step=1;step<=2;step++){
+ const b=step===1?k:m,c=step===1?m:k
+ const order=[b,j,l,c]
+ ask(4,'A trainee labels this description “'+terms[j]+'” — '+plain[b]+' Which label should be used? Keep the original if it fits.',order.map(i=>terms[i]),'Test the original label against the feature in the description.',notes[b]+' By comparison, '+terms[j]+' means the following. '+plain[j],row9('Original · '+terms[j],'Corrected · '+terms[b]),order.map(i=>plain[i]),order.slice(1).map(i=>notes[i]))
+ }
+ for(let step=1;step<=2;step++){
+ let b=step===1?k:m,c=step===1?m:k,opts=[[j,b,l],[b,j,l],[j,l,b],[c,b,l]]
+ ask(5,'Three entries lost their labels. Restore the sequence. ① '+plain[j]+' ② '+plain[b]+' ③ '+plain[l],opts.map(match),'Solve one entry at a time, keeping the original order.',[j,b,l].map(i=>terms[i]+' — '+plain[i]).join(' '),row9(terms[j],terms[b],terms[l]),opts.map(ids=>ids.map((i,p)=>(p+1)+'. '+terms[i]).join(' · ')),['Recheck the first two entries.','Recheck the last two entries.',notes[c]])
+ }
+ }
+}
+for(let j=0;j<6;j++){
+ const p=1000*(j+2),rate=4+j,price=800+20*j,pay=rate*10,x=25+j*5,fee=2+j,move=6+2*j
+ for(let k=4;k<=5;k++){
+ const hard=k===5
+ const h='Separate the value you start with from the change. Keep the units the same.',ex='If $100 grows to $112 and costs are $5, you keep $7 of growth.'
+ let pp=hard?price+100:price,extra=hard?50:0
+ num9(0,k,'A $1,000 bond pays '+rate+'% a year. '+(hard?'Its price rose from '+money(price)+' to '+money(pp)+'. How many percentage points did current yield fall?':'Its market price is '+money(price)+'. How many percentage points above the coupon rate is current yield?')+' Round to three decimals.',pay*100/price-(hard?pay*100/pp:rate),[rate,pay*100/price,100*pay/pp,rate/2],fmt,fmt(100*pay/price)+' − '+fmt(hard?100*pay/pp:rate)+' ≈ '+fmt(pay*100/price-(hard?pay*100/pp:rate))+'.','The fixed coupon buys a smaller percentage return at a higher price. Use full precision until the end.',seesaw9(hard),'Compare annual interest divided by each price.','The same $5 pays 5% on $100 but only 4% on $125.','percentage points between the two yields.')
+ const put=j%2===0,spot=x+(put?-move:move),units=hard?100:1
+ num9(put?22:21,k,'An investor buys '+(put?'a put':'a call')+' with a '+money(x)+' strike for '+money(fee)+' per share. At expiration the stock is '+money(spot)+'. Find the net profit '+(hard?'for a 100-share contract.':'per share.'),(move-fee)*units,[move*units,(move+fee)*units,fee*units,move-fee],money,'('+money(move)+' exercise value − '+money(fee)+' premium) × '+units+' = '+money((move-fee)*units)+'.','The right has value, but you paid to get it.',row9('Strike '+money(x),'Stock '+money(spot),'Cost '+money(fee)),'Find the exercise benefit and remove the premium.','A $5 discount coupon that cost $2 saves $3.','after the option cost.')
+ const beta=1+j/5,change=hard?-move:move
+ num9(66,k,'A portfolio is '+x+'% in a stock with beta '+fmt(beta)+' and the rest in cash with beta zero. The market '+(hard?'drops':'gains')+' '+move+'%. Estimate the market-driven '+(hard?'dollar change on '+money(p):'percentage change of the entire account')+'.',beta*change*x/100*(hard?p/100:1),[beta*change*(hard?p/100:1),change*(hard?p/100:1),0],hard?money:pct,pct(x)+' × '+fmt(beta)+' × '+sign9(change)+(hard?' × '+money(p):'')+'.','Only the stock portion responds to the market in this model.',basket9([x,100-x]),'Scale the market move by beta, then by the stock weight.','Half the account moving 4% changes the whole by 2%.','of market-related change.')
+ const net=rate*10000,liab=1000*(j+2)
+ num9(13,k,'A fund owns '+money(net+liab)+' and owes '+money(liab)+'. It has 1,000 shares. '+(hard?'A new investor puts in '+money(rate*100)+' at NAV. How many fund shares exist afterward?':'An investor redeems 10 shares at NAV. What cash remains in the fund if all its assets were cash?'),hard?1010:net+liab-rate*100,[net,rate*10,10,1000],moneyOrCount(hard),'NAV = '+money(net)+' ÷ 1,000 = '+money(rate*10)+'. '+(hard?'Add 10 shares.':'Deduct the 10-share payout from gross cash.'),'New shares increase the share count. Redemptions reduce cash while the bills remain due.',row9('Assets '+money(net+liab),'Net '+money(net),'NAV '+money(rate*10)),h,ex,hard?'shares after issuance.':'remaining in cash.')
+ let years=j+2,conv=20+5*j,shares=1000/conv
+ num9(9,k,'A $1,000 bond converts at '+money(conv)+' per share. The stock now trades at '+money(conv*1.2)+'. '+(hard?'If the bond sells for '+money(1230+j*20)+', what dollar premium does it carry over conversion value?':'Find the conversion value of '+years+' bonds.')+' Allow fractional shares.',hard?30+j*20:1200*years,[1200,1000,200,years*1000],money,'$1,000 ÷ '+money(conv)+' × '+money(conv*1.2)+' = $1,200. '+(hard?'Subtract this from the bond price.':'Multiply by '+years+'.'),'Conversion fixes the share count. Today’s stock price sets the value of those shares.',row9('$1,000',fmt(shares)+' shares','$1,200'),'Find shares per bond and value them at the market price.','Two shares at $30 are worth $60 even if acquired for $40.','of conversion-related value.')
+ const pe=10+j
+ num9(43,k,'A share trades at '+money(pe*rate)+' with earnings of '+money(rate)+' per share. Earnings rise 25%. '+(hard?'What price maintains the original P/E?':'What is the new P/E if price stays fixed?'),hard?pe*rate*1.25:pe/1.25,[pe,pe*1.25,pe*rate,rate],hard?money:fmt,hard?'Multiply the old price by 1.25.':'Divide the old multiple of '+pe+' by 1.25.',hard?'The ratio holds steady only when both amounts grow together.':'More earnings per dollar lowers the multiple.',row9('Earnings ↑',hard?'P/E fixed':'Price fixed',hard?'Price ↑':'P/E ↓'),h,ex,hard?'per share.':'times annual earnings.')
+ num9(34,k,'A shop has '+money(p*3)+' in current assets and '+money(p)+' in current debts. It '+(hard?'borrows '+money(x*10)+' on a 90-day note and holds the cash':'pays '+money(x*10)+' of those debts from cash')+'. Find new working capital.',p*2,[p*2+x*10,p*2-x*10,p*3],money,money(p*3)+' − '+money(p)+' = '+money(2*p)+'.','Cash and current liabilities change equally. Their difference stays the same.',row9('Cash '+(hard?'↑':'↓'),'Bills '+(hard?'↑':'↓'),'Gap unchanged'),h,ex,'of working capital.')
+ const arr=[j,j+1,j+2,j+3,j+4]
+ num9(45,k,'Daily observations are '+arr.join(', ')+'. '+(hard?'A sixth observation lifts the mean by 2. What was added?':'The last value is replaced with '+(j+14)+'. What is the new mean?'),hard?j+14:j+4,[j+2,j+3,j+12,j+10],fmt,hard?'6 × '+(j+4)+' − 5 × '+(j+2)+' = '+(j+14)+'.':'The total rises by 10, spread across five values.','The mean times the count gives the total.',row9('Old mean '+(j+2),'New mean '+(j+4)),h,ex,hard?'as the added value.':'as the revised average.')
+ num9(39,k,'Prices rise '+rate+'%. '+(hard?'What nominal gain preserves a real gain of 5% exactly?':'A saver earns '+(rate+5)+'%. Find the exact real return.')+' Round to three decimal places.',hard?((1+rate/100)*1.05-1)*100:5/(1+rate/100),[5,rate+5,rate,10],pct,hard?'Multiply 1.05 by '+fmt(1+rate/100)+' and subtract 1.':'Divide '+fmt(1+(rate+5)/100)+' by '+fmt(1+rate/100)+' and subtract 1.','Real growth compares what your money buys before and after the price change.',row9('Money','Prices','Buying power'),'Use growth factors. One plus a 5% return is 1.05.','If money and prices double together, buying power stays flat.','as an annual rate.')
+ num9(60,k,'An account of '+money(p)+' starts with '+x+'% stocks. Stocks gain 20% and the rest stays flat. '+(hard?'How many dollars of stocks must be sold to restore the mix?':'What is the new stock weight, to three decimal places?'),hard?p*x/100*.2*(1-x/100):x*1.2/(1+x/500),[x*1.2,x,p*x/500,p*x/100],hard?money:pct,'New stocks = '+money(p*x*.012)+'. Total = '+money(p*(1+x/500))+'. '+(hard?'Subtract '+pct(x)+' of that total from stocks.':'Divide stocks by that total.'),'The gain changes the account total as well as the stock balance.',basket9([x,100-x]),h,ex,hard?'to sell.':'of the new account.')
+ num9(74,k,'A project costs '+money(p)+' today. In one year it pays '+money((p+100)*1.1)+'. At a 10% discount rate, '+(hard?'what is the maximum additional fee today before NPV becomes negative?':'what is its net present value?'),100,[p+100,p,p*.1+110],money,'Discount the payment to '+money(p+100)+' and subtract '+money(p)+'.','Every dollar of up-front cost reduces net present value by one dollar.',row9('Future cash','Value today','Less cost'),h,ex,'in today’s dollars.')
+ num9(87,k,'You bought '+x+' shares at $20, then sold them at '+money(20+move)+' each. Total trading costs were $10. '+(hard?'At a stated 20% tax on net gains, what profit remains after tax?':'Find the gain after trading costs.'),(x*move-10)*(hard?.8:1),[x*move,x*move-10,x*(20+move),x*move*.8],money,x+' × '+money(move)+' − $10'+(hard?', then keep 80%.':'.'),'A sale returns the original cost as well as any profit.',row9('Sale','Less cost',hard?'Less tax':'Net gain'),h,ex,'of net profit.')
+ num9(134,k,'A dealer quotes '+money(x)+' bid and '+money(x+.2)+' ask. You buy '+p+' shares and immediately sell at the same quotes. '+(hard?'Each trade costs $10. ':'')+'How much do you lose?',p*.2+(hard?20:0),[p*.1,p*.2,p*.2+10,20],money,'$0.20 × '+p+(hard?' + two $10 fees.':'.'),'You pay the ask and receive the lower bid.',row9('Buy '+money(x+.2),'Sell '+money(x)),h,ex,'of round-trip cost.')
+ }
+}
+function moneyOrCount(hard){return hard?fmt:money}
+for(let j=0;j<6;j++){
+ const principal=50000+j*10000,monthly=500+j*100,months=12+j*4
+ for(let k=2;k<=5;k++){
+ const prior=monthly*months,unpaid=principal-prior,amt=[0,0,prior,unpaid,unpaid/monthly,unpaid*.6][k]
+ const stem='A refund annuity starts with '+money(principal)+' of principal. The owner receives '+months+' monthly payments of '+money(monthly)+' and dies. Each payment reduces the refund dollar for dollar. '+['','','How much has already been paid?','How much principal is left to refund?','How many more checks of the same size would complete the refund?','Two heirs split the unpaid amount 60/40. What is the larger payment?'][k]
+ num9(84,k,stem,amt,k===4?[months,100,months+100]:[principal,unpaid,prior,monthly,unpaid*.4],k===4?fmt:money,months+' × '+money(monthly)+' = '+money(prior)+'. '+['','','',money(principal)+' − '+money(prior)+' = '+money(unpaid)+'.',money(unpaid)+' ÷ '+money(monthly)+' = '+amt+'.','60% of '+money(unpaid)+' = '+money(amt)+'.'][k],k===2?'Count the checks the owner received.':'The refund covers only the unpaid balance.',bars9([['Received',prior,money(prior)],['Left',unpaid,money(unpaid)]]),'Separate money received from the remaining balance.','If you started with $100 and collected $30, $70 remains.',k===4?'monthly checks still owed.':'under this contract.')
+ }
+}
+for(const t of [19,20]){
+ let cases=tracks9[t][1].map(i=>bank[i])
+ cases.forEach((q,j)=>{
+ const b=cases[(j+1)%cases.length],c=cases[(j+3)%cases.length],k=j%3,l=[2,4,5][k]
+ const pair=k===2?[q,b,c]:[q,b],opts=[[],[0],[1],[0,1]].map(w=>pair.map((a,p)=>a.a[w.includes(p)?1:0]).join(' / '))
+ add9(q.base,l,'Match each case with its answer, in order. '+pair.map((a,p)=>['① ','② ','③ '][p]+(k?a.e:a.s)).join(' '),opts,'Read each case separately. '+pair.map((a,p)=>(p+1)+'. '+a.a[0]).join(' · '),pair.map(a=>a.why).join(' '),row9(...pair.map(a=>a.name)),'Focus on the role, the action and who is affected in each case.','A worker and a firm can have separate duties. Test each choice against its own case.',opts.map(x=>'Read the answers from left to right. '+x),[q.notes[1],b.notes[1],'Check the first and second cases separately.'])
+ })
+}
+for(const q of bank){
+ if(!q.nine)continue
+ if(q.base===38){q.name='Compound growth'}
+ if(q.base===70&&[2,3].includes(q.lv))q.name='Portfolio swings'
+ if(q.base===56&&q.lv>1)q.name='Concentration risk'
+ if(q.base===0&&q.lv>=4)q.name='Current yield'
+}
+const sets9=tracks9.map((_,t)=>bank.flatMap((q,i)=>q.track===t?[i]:[]))
+
 const concept=q=>q.t+'|'+q.name
 const concepts=[...new Set(bank.map(concept))]
 const dayNo=d=>{let [y,m,x]=d.split('-').map(Number);return Date.UTC(y,m-1,x)/86400000}
@@ -323,12 +505,13 @@ function schedule(s,i,ok,d){
 }
 function due(){return ids.filter(i=>info(i).due<=dayNo(date())).sort((i,j)=>info(i).due-info(j).due)}
 function rank(i){const x=info(i);return x.due<=dayNo(date())?-5:x.due!=null?100:x.n?x.n+(x.conf===0?0:1):0}
-function balanced(pool,count){
+function balanced(pool,count,exam=false){
+ if(!exam)return choose9(pool,count)
  let chosen=[],rest=[],seen=new Set()
  const last=new Set([...(state.practice?.list||[]),...(state.lastGuided||[])])
 const ranks=new Map(pool.map(i=>[i,(last.has(i)?10000:0)+rank(i)]))
 for(let i of shuffle(pool).sort((a,b)=>ranks.get(a)-ranks.get(b))){
- let q=bank[i],k=q.tips?q.tips[0]:concept(q)
+ let q=bank[i],k=concept(q)
  if(!seen.has(k)){chosen.push(i);seen.add(k)}else rest.push(i)
  }
  return chosen.concat(rest).sort((a,b)=>Number(last.has(a))-Number(last.has(b))).slice(0,count)
@@ -338,8 +521,8 @@ function makeTest(j){
  const extra=j<2?[0,0,0,0]:[2,2,2,4],unscored=[],list=[]
  sizes.forEach((n,t)=>{
  const pool=byTopic(t),m=n+extra[t]
- const formulas=balanced(pool.filter(i=>bank[i].formula),Math.min([3,6,6,1][t],Math.ceil(m/3)))
- const picks=shuffle([...formulas,...balanced(pool.filter(i=>!bank[i].formula),m-formulas.length)])
+ const formulas=balanced(pool.filter(i=>bank[i].formula),Math.min([3,6,6,1][t],Math.ceil(m/3)),true)
+ const picks=shuffle([...formulas,...balanced(pool.filter(i=>!bank[i].formula),m-formulas.length,true)])
  list.push(...picks);unscored.push(...picks.slice(n))
  })
  const r=session(shuffle(list),['Quick check','Mini mock','Coached mock','Exam simulation'][j],[20,45,180,180][j])
@@ -363,6 +546,116 @@ function performance(){
  btn((missing?'Build coverage · ':'Focus · ')+next.name,'practice(balanced(byTopic('+next.t+'),10))','primary')+
  '<details><summary>How readiness works</summary><p>Answer at least 30 questions with five in each area. Aim for 80% overall and 70% in every area before a timed trial. These are study goals. A full simulation uses 92 of 130 scored items as its benchmark.</p></details></section>'
 }
+function skill9(t){
+ const all=sets9[t],levels=new Set()
+ let n=0,c=0,pending=false
+ for(let i of all){
+ const x=state.stats[i];if(!x)continue
+ n+=x.n;c+=x.c
+ if(x.c)levels.add(bank[i].lv)
+ if(x.due!=null)pending=true
+ }
+ const history=(state.path9?.[t]||[]),lv=history.length?history.at(-1)[1]:n>=3&&c/n>=.8?3:n&&c/n>=.5?2:1
+ return {lv,n,c,levels,pending,master:n>=5&&c/n>=.8&&levels.size>=3&&levels.has(5)&&!pending}
+}
+function rank9(s,i,ok){
+ const q=bank[i],t=q.track,log=(s.path9??={})[t]??=[]
+ const prev=log.at(-1)?.[1]||q.lv
+ let next=ok?Math.min(5,Math.max(prev,Math.min(q.lv+1,prev+1))):Math.max(1,Math.min(prev,q.lv)-1)
+ log.push([i,next]);if(log.length>12)log.shift()
+}
+function choose9(pool,count){
+ let grouped=new Map(),list=[],last=new Set([...(state.practice?.list||[]),...(state.lastGuided||[])])
+ for(let i of shuffle(pool)){
+ const t=bank[i].track
+ if(!grouped.has(t))grouped.set(t,[])
+ grouped.get(t).push(i)
+ }
+ const stacks=[]
+ for(const [t,g] of grouped){
+ const lv=skill9(t).lv,recent=new Set((state.path9?.[t]||[]).slice(-6).map(x=>x[0]))
+ const score=i=>{const a=info(i);return (a.due<=dayNo(date())?-500:0)+(recent.has(i)?200:0)+(last.has(i)?90:0)+(a.n?35:0)+Math.abs(bank[i].lv-lv)*12+a.n}
+ const costs=new Map(g.map(i=>[i,score(i)]))
+ g.sort((a,b)=>costs.get(a)-costs.get(b))
+ stacks.push({g,cost:costs.get(g[0])})
+ }
+ stacks.sort((a,b)=>a.cost-b.cost)
+ for(let pass=0;list.length<Math.min(count,pool.length);pass++){
+ for(const {g} of stacks)if(g.length>pass){list.push(g[pass]);if(list.length===count)return list}
+ }
+ return list
+}
+function similar9(){
+ if(!run||run.end||!run.answers[run.pos]?.done)return
+ if(state.side&&!state.side.answers[0]?.done&&!run.back&&!confirm('Replace the unfinished extra question? Your original study set will stay saved.'))return
+ const i=run.list[run.pos],q=bank[i],goal=skill9(q.track).lv
+ let pool=sets9[q.track].filter(k=>k!==i&&!run.list.includes(k)&&!state.daily.list.includes(k)&&!state.practice?.list.includes(k))
+ if(!pool.length)pool=sets9[q.track].filter(k=>k!==i)
+ const exact=pool.filter(k=>bank[k].base===q.base&&bank[k].lv===goal)
+ const closest=exact.length?exact:pool.filter(k=>bank[k].base===q.base&&Math.abs(bank[k].lv-goal)<=1)
+ const item=choose9(closest.length?closest:pool,1)[0]
+ const side=session([item],'Extra practice')
+ side.back=run.back||currentKey()
+ send('start',side,'side')
+ openSide9()
+}
+function openSide9(){
+ if(!state.side)return
+ run=state.side;route=1;history.replaceState(null,'','#similar');draw();scrollTo(0,0)
+}
+function back9(){
+ if(run?.back==='practice'&&state.practice)return resumePractice()
+ go(0)
+}
+function detail9(i){
+ const q=bank[i]
+ modal('Explain more','<p><b>'+q.a[0]+'</b></p><p>'+q.why+'</p><p>'+definitions[guideIndex(q)]+'</p><small>Another way to picture it</small><p>'+(q.tips||guide(q))[1]+'</p>'+allChoices(q,run.order[run.pos]))
+}
+function icon9(q){
+ if(q.pic)return q.pic
+ const b=q.base
+ if(b===50){let gain=q.s.match(/gaining (\d+)%/);return odds9(gain?[[3,+gain[1]],[1,-4]]:[[1,10],[1,-4]])}
+ if(b===70)return swing9(-1)
+ if(b===10)return ladder9()
+ if(b===56||b===57)return basket9([25,25,25,25])
+ if(b===1||b===3)return seesaw9(b===1||q.variant)
+ if(b===0)return row9(q.s.includes('two equal')?'Annual coupon':'Annual interest',q.s.includes('two equal')?'÷ 2':q.s.includes('What price')?'÷ yield':'÷ price',q.a[0])
+ if(b===38){const fv=q.s.match(/\$[\d,.]+/);return row9(q.a[0]+' now','Growth',fv?fv[0]:'Future value')}
+ if(b===21||b===22){let nums=q.s.match(/\$[\d.]+/g);return row9('Stock '+(nums?.[0]||''),'Strike '+(nums?.[1]||''),'Value '+q.a[0])}
+ if(b===60)return basket9([60,40])+row9('Target','60% stock','40% other')
+ if(b>=500)return row9(q.name,q.a[0])
+ if(q.formula)return row9(q.formula,q.a[0])
+ return row9(q.name,q.a[0])
+}
+function answer9(q){
+ let [how,why]=[q.how,q.why]
+ if(!q.nine){
+ if(q.base===50){
+ const gain=q.s.match(/gaining (\d+)%/)
+ how=gain?'(3 × '+gain[1]+' − 4) ÷ 4 = '+q.a[0]:'(10 − 4) ÷ 2 = 3%'
+ why=gain?'Three gain spots and one loss spot have equal weight. Subtract the loss before averaging.':'Both sides of a fair coin are equally likely, so each gets one spot.'
+ }else if(q.base===70){
+ how='−1 means the swings move in opposite directions.'
+ why=q.variant?'With matching weights and swings, +$5 and −$5 cancel. The total stays steady.':'A gain offsets a loss. For example, +$5 and −$3 leave only +$2 instead of +$8 together.'
+ }else if(q.base===0&&!q.variant){
+ how='$60 ÷ $960 × 100 = 6.25%.'
+ why='You earn $60 but pay less than $1,000. Each dollar you pay earns a little more than 6%.'
+ }else return icon9(q)+solution8(q)
+ }
+ return icon9(q)+'<div class="solution8"><p><strong>How</strong> · '+how+'</p><p><strong>Why</strong> · '+why+'</p></div>'
+}
+function skillPanel9(){
+ return '<section class="card stack"><h2>Skill mastery</h2><small>Five independent attempts, 80% accuracy, correct answers at three levels including Level 5, and no pending reviews. Hints do not count. Older scores stay in your history.</small>'+['Needs work','Learning','Mastered','Unseen'].map((name,k)=>{
+ const rows=tracks9.map(([title],t)=>{const x=skill9(t),l=!x.n?3:x.master?2:x.c/x.n<.6?0:1
+ return l===k?btn(title+' · '+x.c+'/'+x.n+' · L'+x.lv+' · '+x.levels.size+'/5 levels','trackSet9('+t+')'):''}).filter(Boolean)
+ return '<details><summary>'+name+' · '+rows.length+'</summary><div class=stack>'+rows.join('')+'</div></details>'
+ }).join('')+'</section>'
+}
+function trackSet9(t){filter=100+t;search='';practice(choose9(sets9[t],5))}
+function trackMenu9(){
+ return '<select aria-label="Practice by skill" onchange="filter=this.value?100+Number(this.value)-1:-1;search=String();page=0;library()"><option value="">Practice by skill · 41 areas</option>'+tracks9.map(([v],t)=>'<option value="'+(t+1)+'" '+(filter===100+t?'selected':'')+'>'+v+' · '+sets9[t].length+' · L'+skill9(t).lv+'</option>').join('')+'</select>'
+}
+
 function mastery(){
  const sets=concepts.map((k,j)=>{
  let pool=ids.filter(i=>concept(bank[i])===k),n=0,c=0,pending=false
@@ -387,13 +680,13 @@ function formulaLab(){
 function formSet(i){dlg.close();practice(balanced(ids.filter(j=>bank[j].formula&&(i<0||bank[j].base===i)),i<0?10:5))}
 let page=0
 function library(){
- main.innerHTML='<section class="card stack"><div class="flex spread"><h2>Study Library</h2><b>'+bank.length+' questions</b></div>'+(state.practice&&!state.practice.done?btn('Resume practice · '+(state.practice.pos+1)+' of '+state.practice.list.length,'resumePractice()','primary'):'')+'<div class="flex wrap">'+btn('Random mix','extraSet(15)','mint')+btn('Bonds','filter=-6;page=0;search=String();library()',filter===-6?'active':'')+btn('Formula training','formulaLab()','mint')+btn('Due today · '+due().length,'filter=-5;page=0;search=\'\';library()','gold')+'</div><div class="flex wrap">'+['All','Saved','Missed','Low confidence'].map((v,j)=>btn(v,'page=0;filter='+(-1-j)+';library()',filter===-1-j?'active':'')).join('')+'</div><select aria-label="Topic" onchange="page=0;filter=+this.value;library()"><option value="-1">All topics</option>'+topics.map((v,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+v+'</option>').join('')+'</select><input type=search placeholder="Search questions or concepts" oninput="page=0;search=this.value;cards()"><div id=cards class=stack></div></section>'
+ main.innerHTML='<section class="card stack"><div class="flex spread"><h2>Study Library</h2><b>'+bank.length+' questions</b></div>'+(state.side&&!state.side.answers[0]?.done?btn('Resume similar question','openSide9()'):'')+(state.practice&&!state.practice.done?btn('Resume practice · '+(state.practice.pos+1)+' of '+state.practice.list.length,'resumePractice()','primary'):'')+'<div class="flex wrap">'+btn('Random mix','extraSet(15)','mint')+btn('Bonds','filter=-6;page=0;search=String();library()',filter===-6?'active':'')+btn('Formula training','formulaLab()','mint')+btn('Due today · '+due().length,'filter=-5;page=0;search=\'\';library()','gold')+'</div><div class="flex wrap">'+['All','Saved','Missed','Low confidence'].map((v,j)=>btn(v,'page=0;filter='+(-1-j)+';library()',filter===-1-j?'active':'')).join('')+'</div><select aria-label="Topic" onchange="page=0;filter=+this.value;library()"><option value="-1">All topics</option>'+topics.map((v,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+v+'</option>').join('')+'</select>'+trackMenu9()+'<input type=search placeholder="Search questions or concepts" oninput="page=0;search=this.value;cards()"><div id=cards class=stack></div></section>'
  main.querySelector('input').value=search;cards()
 }
 let matches
 function turn(p){page=p;cards();scrollTo(0,0)}
 function cards(){
- matches=ids.filter(i=>(filter===-1||filter===-6&&([0,1,2,3,4,5,6,7,8,9,27,51,77,78].includes(bank[i].base)||bank[i].name==='Bond risks')||filter===-2&&state.saved.includes(i)||filter===-3&&info(i).missed||filter===-4&&info(i).conf<2||filter===-5&&info(i).due<=dayNo(date())||bank[i].t===filter)&&(bank[i].name+' '+bank[i].e+' '+bank[i].s).toLowerCase().includes(search.toLowerCase()))
+ matches=ids.filter(i=>(filter===-1||filter>=100&&bank[i].track===filter-100||filter===-6&&([0,1,2,3,4,5,6,7,8,9,27,51,77,78].includes(bank[i].base)||bank[i].name==='Bond risks')||filter===-2&&state.saved.includes(i)||filter===-3&&info(i).missed||filter===-4&&info(i).conf<2||filter===-5&&info(i).due<=dayNo(date())||bank[i].t===filter)&&(tracks9[bank[i].track][0]+' '+bank[i].name+' '+bank[i].e+' '+bank[i].s).toLowerCase().includes(search.toLowerCase()))
  let pages=Math.ceil(matches.length/9);page=Math.max(0,Math.min(page,pages-1))
  $('#cards').innerHTML=matches.length?'<div class="flex wrap"><b>'+matches.length+' matches</b>'+[5,10,15,20,30,50].filter(n=>n<=matches.length||n===5).map(n=>btn('Practice '+Math.min(matches.length,n),'practice(balanced(matches,'+n+'))',n===15?'primary':'')).join('')+'</div>'+'<div class="flex spread">'+(page?btn('Previous','turn('+(page-1)+')'):'<span></span>')+'<small>Page '+(page+1)+' / '+pages+'</small>'+(page+1<pages?btn('Next','turn('+(page+1)+')'):'<span></span>')+'</div><div class=tiles>'+matches.slice(page*9,page*9+9).map(i=>btn((state.saved.includes(i)?'★ ':'')+bank[i].name+'<small>'+bank[i].s+'</small><small>'+ref(bank[i])+'</small>','practice(['+i+'])')).join('')+'</div>':'<p>No matches. Try All or clear your search.</p>'
 }
@@ -456,7 +749,7 @@ const icon=(path,fill='none')=>'<svg width="22" height="22" viewBox="0 0 24 24" 
 const calcIcon=icon('M5 2h14v20H5z M8 6h8 M9 11h.2 M15 11h.2 M9 15h.2 M15 15h.2 M9 18h.2 M15 18h.2'),sound=icon('M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 5q7 7 0 14')
 const art='<svg viewBox="0 0 300 133"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#53ffca"/><stop offset="1" stop-color="#087d80"/></linearGradient><linearGradient id="c"><stop stop-color="#be6500"/><stop offset=".35" stop-color="#ffe77a"/><stop offset="1" stop-color="#ee9300"/></linearGradient></defs>'+[0,1,2,3].map(i=>'<rect fill="url(#g)" rx="4" x="'+(138+i*37)+'" y="'+(98-i*20)+'" width="25" height="'+(27+i*20)+'"/>').join('')+'<path d="M0 113 Q167 97 271 12 L251 16 M271 12 l-5 19" fill="none" stroke="#54f5c1" stroke-width="4"/>'+[0,1].map(k=>Array.from({length:4+3*k},(_,i)=>'<g transform="translate('+(88+k*45)+' '+(120-i*6)+')"><rect y="-5" x="-23" width="46" height="7" fill="url(#c)"/><ellipse cy="-5" rx="23" ry="5" fill="#ffce46" stroke="#fff08d"/></g>').join('')).join('')+'</svg>'
 function go(i){let h='#'+routes[i];if(location.hash===h)load();else location.hash=h}
-function load(){if(!ready)return;freshOpen();daily();filter=location.hash==='#library'&&route===3?filter:-1;stop();dlg.close();route=Math.max(0,routes.indexOf(location.hash.slice(1)));run=route===0?daily():route===2?state.mock:null;draw();scrollTo(0,0)}
+function load(){if(!ready)return;freshOpen();daily();filter=location.hash==='#library'&&route===3?filter:-1;stop();dlg.close();route=Math.max(0,routes.indexOf(location.hash.slice(1)));run=route===0?daily():route===2?state.mock:null;if(location.hash==='#similar'&&state.side){route=1;run=state.side}draw();scrollTo(0,0)}
 onhashchange=load
 function draw(){
 $('nav').innerHTML=titles.map((v,i)=>btn(v,'go('+i+')',route===i?'on':'')).join('')
@@ -464,6 +757,7 @@ let streak=0,k=state.days.includes(date())?0:1;while(state.days.includes(date(k+
 let d=run||state.daily||daily(),n=Object.values(d.answers).filter(a=>d.strict?a.pick!=null:a.wrong.length>0||a.done&&a.pick!=null).length,p=Math.round(n/d.list.length*100)
 $('#banner').innerHTML=(run?.end?'<section><h1>'+(run&&run.done?'Session complete!':run&&run.end?'Timed practice':'Keep going, Dre!')+'</h1><small>'+n+' of '+d.list.length+' answered'+'</small><div class="flex"><div class=bar><b style="width:'+p+'%"></b></div><b>'+p+'%</b></div></section>':meters())+'<div class=stat>'+(run&&run.end&&!run.done?'<div id=timer></div>':'🔥 '+streak+'-day streak<br>')+'⭐ '+Object.values(state.stats).reduce((s,x)=>s+x.c*10,0)+' XP</div>'+art
 if(run)run.done?results():question();else [null,library,exams,progress][route]()
+if(run?.back)main.innerHTML=btn('← Back to '+(run.back==='daily'?'Daily 15':'practice'),'back9()')+main.innerHTML
 if(route===0&&run&&!run.done)main.innerHTML=goalBar()+main.innerHTML
 if(temporary)main.insertAdjacentHTML('afterbegin','<p class="notice gold">Storage unavailable. Export your progress before leaving.</p>')
 tick()
@@ -474,8 +768,8 @@ function explain(q,i,a){
  const wrong=a.wrong.at(-1)
  if(!a.done&&!wrong)return ''
  const title=!a.done?'One more try':a.ok?(wrong?'Correct on your second try':a.help?'Correct with help':'Correct on your first try · +10 XP'):'Correct answer · '+q.a[0]
- const missed=wrong&&!a.ok?'<p><b>'+q.a[wrong]+'</b> is incorrect. '+(!a.done?q.notes[wrong]+' '+(q.base===70?'Think about how a gain in one could soften a loss in the other.':q.formula||coaching[i]||''):q.notes[wrong])+'</p>':''
- return '<div role=status class="notice feedback '+(!a.done?'gold':a.ok?'good':'bad')+'"><b>'+title+'</b>'+missed+(a.done?solution8(q)+allChoices(q,run.order[run.pos]):'')+'<small>'+ref(q)+'</small></div>'
+ const missed=wrong&&!a.ok?'<p><b>'+q.a[wrong]+'</b> is incorrect. '+(!a.done?q.notes[wrong]+' '+(q.nine?'':q.base===70?'Think about how a gain in one could soften a loss in the other.':q.formula||coaching[i]||''):q.notes[wrong])+'</p>':''
+ return '<div role=status class="notice feedback '+(!a.done?'gold':a.ok?'good':'bad')+'"><b>'+title+'</b>'+missed+(a.done?answer9(q)+allChoices(q,run.order[run.pos])+(run.end?'':'<div class="links9">'+btn('Explain more','detail9('+i+')')+btn('Try a similar question','similar9()')+'</div>'):'')+'<small>'+ref(q)+'</small></div>'
 }
 const plain={"1": ["The interest rate printed on a bond, based on its face value.", "The yearly interest compared with what the bond costs today.", "The annual return implied by today’s price if the bond pays as promised through its final date.", "The three ways of measuring the bond’s return give the same percentage."], "3": ["You wait 20 years for a single payment, with no regular interest checks.", "You wait two years for a single payment, with no regular interest checks.", "The bond pays 6% of its face value in interest each year and comes due in 20 years.", "The bond pays 6% of its face value each year and comes due in two years."], "4": ["A Treasury bill is a short-term loan to the U.S. government.", "A government loan that pays interest and comes due in ten years.", "A government loan that pays interest and comes due in 30 years.", "A five-year Treasury whose principal adjusts with consumer prices."], "5": ["Treasury Inflation-Protected Securities are government bonds tied to changes in consumer prices.", "Short-term government debt usually bought for less than the amount paid back.", "A government loan with a set interest rate and face amount.", "A single interest or principal payment separated from a Treasury and sold on its own."], "6": ["Money drivers pay to cross a bridge.", "Money a company distributes to its shareholders.", "Taxes collected through paychecks for federal programs.", "Money received by selling shares of a business."], "7": ["The legal authority of a government to collect taxes.", "Only the payments businesses make to rent airport space.", "Money borrowers pay toward home loans.", "A business asset promised as security for a loan."], "8": ["An S&P credit grade one step below BBB and one step above BB+.", "An S&P credit grade one step below BBB− and one step above BB.", "A speculative credit rating indicating greater risk of missed payments.", "An S&P rating one step above BBB+, indicating a relatively strong ability to repay."], "10": ["A lender backed by a particular asset, such as a building used to secure a loan.", "A part-owner with special rights, often involving dividends.", "A part-owner who usually has voting rights and shares in the company’s gains and losses.", "A lender who agrees to stand behind certain other lenders if the borrower cannot repay everyone."], "11": ["The owner can exchange the preferred shares for a set number of common shares.", "Skipped preferred dividends build up and may have to be paid later.", "The company has the right to buy back the shares under agreed terms.", "The dividend rate can change according to a stated rule."], "12": ["The directors formally announce a dividend and its terms.", "A company submits paperwork to offer shares to the public for the first time.", "Earnings left after expenses during a three-month period.", "A company divides shares into more units while keeping each owner’s percentage the same."], "14": ["A fund with shares that trade between investors, usually with a fixed number available.", "A pooled investment that issues and redeems shares directly at a calculated value.", "A bank deposit you agree to leave in place for a set time.", "A U.S. government loan that typically pays interest twice a year."], "15": ["The next time the fund calculates the value of its assets minus debts per share.", "The last price recorded on the previous trading day.", "The price a buyer is currently offering.", "The largest price paid in any trade today."], "16": ["An exchange-traded fund holds a basket of investments and trades like a stock.", "Investors pool their money and buy or sell shares through the fund at a calculated price.", "A privately held business in which partners share financial results.", "A certificate of deposit earns interest over an agreed period."], "17": ["A real estate investment trust that mainly owns properties and collects rent.", "A real estate trust that focuses on property loans and mortgage investments.", "A bank-issued note whose return follows exchange rates.", "A fund that invests in short-term debt and aims to keep its value stable."], "18": ["A set time during which you generally cannot withdraw your money.", "The earlier peak a fund may have to beat before charging another performance fee.", "The percentage of fund assets used each year to cover operating costs.", "A standard, such as an index, used to compare investment results."], "19": ["A pool of investments an insurer keeps apart from its main funds.", "The insurer’s main pool of assets used to meet its financial promises.", "A bank account for everyday payments and withdrawals.", "Money set aside with another party to pay a tax bill."], "20": ["Life coverage for a set number of years, usually without a savings balance.", "Long-term coverage with a built-in cash value and typically fixed payments.", "Life insurance with a value that can rise or fall with investments.", "Long-term life insurance that generally allows some flexibility in payments and benefits."], "23": ["A private agreement to trade later at terms the two parties choose today.", "A standard agreement traded on an exchange to buy or sell later.", "A contract traded on an exchange giving its buyer a choice to buy or sell stock at a set price.", "A fund that follows an index and trades like a stock."], "24": ["A standard exchange contract to trade later, with gains and losses settled regularly.", "A privately negotiated agreement to trade at a future date.", "An arrangement in which one party lends money directly to another.", "An ownership share in a company, usually with voting rights."], "25": ["An American depositary receipt represents shares of a foreign company held through a bank.", "A certificate of deposit is money left with a bank for a set period.", "A Ginnie Mae investment passes homeowners’ loan payments to investors.", "A single future payment separated from a U.S. government security."], "26": ["An exchange-traded note is a debt promise linked to the performance of an index or asset.", "An exchange-traded fund that holds a basket of stocks.", "A basic ownership share in a company.", "A real estate trust that mainly owns and rents out properties."], "27": ["An investment backed by a pool of mortgages, with payments guaranteed by Ginnie Mae.", "A loan to a company without a specific asset pledged to repay it.", "A general obligation bond backed by a local government’s promise to repay.", "A short-term loan to the U.S. government."], "28": ["A short-lived offer allowing current owners to buy new shares.", "A longer-lasting right to buy shares at an agreed price.", "A company’s promise to repay borrowed money.", "A distribution paid to owners of a special class of stock."], "29": ["Money invested in young businesses in exchange for a share of ownership.", "Lending money to a state or local government.", "A collection of government securities that come due at different times.", "Building a portfolio to closely follow an index."], "30": ["A share type that often charges a sales fee when you invest.", "A share type historically associated with a sales fee that falls the longer you hold it.", "A share type often carrying an ongoing sales-related fee.", "Fund shares without a sales commission. Other expenses can still apply."], "31": ["One euro buys fewer U.S. dollars than before.", "One euro buys more U.S. dollars than before.", "It takes more dollars than before to buy one euro.", "The same number of dollars still buys one euro."], "32": ["Losing the entire original purchase amount.", "Losing twice the original purchase amount.", "Losing half the original purchase amount.", "There would be no fixed upper limit on the loss."], "33": ["A certificate of deposit is a bank deposit for a set time.", "An exchange-traded note is a debt promise tied to an investment’s performance.", "A basket of company stocks that trades as a single fund on an exchange.", "A contract giving the buyer the right to purchase an asset at a set price."], "36": ["Something the business controls that can provide a future benefit.", "What a business earns from providing goods or services.", "Money owed that generally comes due more than a year from now.", "Counting the whole payment as a cost of this accounting period."], "40": ["The central bank increases the interest rate it targets.", "The central bank reduces the interest rate it targets.", "The government takes a smaller share of taxable income.", "The government spends more on goods, services or programs."], "41": ["The low point between an economic decline and recovery.", "The high point before the economy starts shrinking.", "The beginning of a broad economic slowdown or decline.", "The later stage of a period when economic activity is still growing."], "42": ["The Consumer Price Index tracks changes in the cost of a basket of goods and services.", "Gross domestic product measures the value of final goods and services made in a country.", "An index of expected stock market swings based on S&P 500 option prices.", "The Dow Jones Industrial Average tracks 30 major U.S. companies."], "49": ["How widely results tend to spread around their average.", "How strongly an investment tends to move when the market moves.", "The value that appears most often.", "How much a return differs from what a risk model predicts."], "51": ["Short-term borrowing rates are above longer-term rates.", "Short-term and long-term rates are about the same.", "Longer-term rates are above shorter-term rates.", "The investment’s yield is zero."], "52": ["Money moving between a business and its lenders or owners.", "Money coming in or going out through everyday business activities.", "Cash spent on or received from investments and long-term assets.", "Spreading an asset’s cost over the years the business uses it."], "53": ["Short-term assets divided by short-term debts.", "Readily available assets, excluding inventory, divided by short-term debts.", "Cash and near-cash holdings compared with short-term debts.", "Profit compared with the owners’ investment in the company."], "54": ["Goods and services purchased from other countries.", "Goods and services sold to other countries.", "Household spending on goods and services.", "Private spending on things like equipment, buildings and inventory."], "55": ["Estimates a stock’s value from the dividends investors expect to receive.", "Studies price and trading patterns to look for market signals.", "Compares a share’s price with the company’s accounting value per share.", "Compares short-term assets with short-term bills."], "56": ["A problem tied to one business, such as a failed product.", "The chance that the broader market will fall.", "The chance that rising prices reduce what money can buy.", "The chance that changing interest rates affect many investments together."], "57": ["A risk that affects a broad part of the market.", "A problem tied to one company or organization that issued a security.", "One facility shuts down, disrupting that business.", "Dishonest conduct inside one particular company."], "58": ["How someone would feel or act if $100 fell to $80.", "The organization that currently pays the client for work.", "How many children the client has.", "A code identifying a particular account."], "59": ["Being able to get the money quickly while keeping its value steady.", "Seeking the largest possible increase in value.", "Focusing only on postponing when tax is paid.", "Using a large amount of borrowed money to increase investment exposure."], "60": ["Shift $8,000 out of stocks and into bonds.", "Shift $8,000 out of bonds and into stocks.", "Reduce stock holdings by $6,000 and add it to bonds.", "Reduce stock holdings by $32,000 and add it to bonds."], "62": ["Choosing long-term target percentages for different types of investments.", "Temporarily changing the investment mix because of a market forecast.", "Buying and selling positions within the same trading day.", "Selling borrowed shares in hopes of buying them back for less."], "63": ["A short-term change to the usual investment mix based on a forecast.", "Building holdings to copy an index.", "Keeping a fixed dollar amount in one type of investment.", "Keeping investments for a long time despite market changes."], "64": ["Try to match the results of a comparison index.", "Try to predict when prices will reach their highest point.", "Buy and sell holdings as frequently as possible.", "Promise the investment will make money."], "65": ["Return above or below what an investment’s risk exposure would predict.", "How sensitive an investment is to moves in the market.", "A measure of how a bond’s price responds to interest-rate changes.", "How closely the movements of two investments line up."], "69": ["The biggest projected gain among the available choices.", "The smallest projected gain among the available choices.", "The greatest number of individual investments.", "The largest percentage of the account held as cash."], "70": ["A perfectly opposite relationship between two sets of returns.", "A perfectly positive relationship between two sets of returns.", "A moderately positive relationship where returns tend to move together.", "No straight-line relationship between the returns."], "72": ["Pay for the right to benefit when an index falls below a chosen level.", "Pay for the right to benefit when an index rises above a chosen level.", "Collect a premium and take on an obligation if the index falls below the strike.", "Increase the amount invested in company shares."], "75": ["Internal rate of return is the break-even discount rate for a series of cash flows.", "A bond’s annual interest as a percentage of face value.", "Annual dividends divided by the current share price.", "How fast the general price level changes."], "76": ["A return that gives more weight to periods when more of your money was invested.", "A return that links results across periods while removing the effect of deposits and withdrawals.", "Annual investment income compared with today’s price.", "The yearly cost of running a fund as a percentage of its assets."], "77": ["Bonds mature at intervals, like steps on a staircase.", "Bonds mature around a single target date.", "Bonds are concentrated at short and long maturities.", "A position designed to offset losses when an asset price falls."], "78": ["Bonds come due around one target date.", "Bonds come due in stages over several years.", "Most bonds are either short-term or long-term with little in between.", "A stream of payments designed to continue indefinitely."], "79": ["The assets and obligations left behind when someone dies.", "The other owner receives the share without a transfer through the estate.", "The person or firm handling the securities transactions.", "Ownership passes directly to the government."], "80": ["Dying without a valid will.", "Dying with a valid will.", "Having earned a right to keep a benefit.", "Having converted a sum of money into regular income payments."], "81": ["A tax-advantaged account for education costs.", "A workplace retirement plan often funded through paycheck deductions.", "A retirement arrangement in which an employer contributes to individual retirement accounts.", "A retirement benefit that commonly provides regular payments."], "82": ["An individual retirement account funded with after-tax money, with tax-free qualified withdrawals.", "An individual retirement account with a tax deduction for the contribution.", "An employer puts money into a retirement account before income tax is paid on it.", "A small-employer plan using contributions made before income tax."], "83": ["A retirement plan promising a benefit calculated using a formula.", "A workplace savings account where the employee selects investments.", "A personal retirement account funded with after-tax money.", "A retirement account that can receive a share of employer contributions based on the plan’s rules."], "84": ["A feature that can return unpaid principal to a beneficiary.", "Payments continue only while the covered person lives.", "The starting point used to measure index changes resets each year.", "A maximum on how much of an index gain can be credited."], "85": ["The period when money goes into an account and can grow.", "The period when money is distributed to the owner.", "Selling assets or closing a position to turn it into cash.", "Paying the benefit due when the covered person dies."], "86": ["The tax rate applied to the next dollar of taxable income.", "Total tax divided by the income base used to calculate the average.", "The share of total income that goes toward taxes.", "Yearly dividends compared with the current stock price."], "88": ["A corporation that generally passes taxable results through to shareholders.", "A corporation that generally pays its own income tax.", "A corporation taxed under C rules whose shares trade publicly.", "A corporation taxed on its own earnings under ordinary corporate rules."], "89": ["A written plan for how a client’s investments should be managed.", "A document explaining an investment offering, its risks and its costs.", "A record showing the terms of a completed purchase or sale.", "A legal document creating a corporation and describing its powers."], "90": ["Money still owed on a credit card.", "How familiar someone is with buying and managing investments.", "How comfortable a person feels about possible losses.", "The age when someone hopes to stop working."], "91": ["Shares cost a lot compared with earnings, and the company pays out little of its profit.", "Shares cost relatively little compared with earnings, and the company distributes much of its profit.", "An interest payment based on a rate that stays the same.", "A promise to buy back or repay an investment under set terms."], "92": ["A theory that prices already reflect publicly available information.", "A theory that prices already reflect past market data such as prices and volume.", "A theory that prices already reflect both public and private information.", "Choosing investment amounts by chance."], "93": ["A qualified domestic relations order assigns certain retirement benefits to another eligible person.", "A regulatory filing describing an advisory business.", "A document stating medical care preferences if someone cannot speak for themselves.", "A document showing ownership of company shares."], "94": ["A sizable payment that must be made soon.", "A company share the investor particularly likes.", "A different person or firm handling trades.", "A preference for learning from graphs."], "95": ["There is no fixed dollar ceiling on what could be lost.", "The cash received when the borrowed shares were sold.", "Half of the money received from the initial sale.", "Only the amount of the dividend payment."], "96": ["The person who owns the insurance contract and transfers it for cash.", "The company that issued the insurance policy.", "The party purchasing the existing insurance policy.", "The person originally named to receive the death benefit would get the money by default."], "97": ["Repeatedly receiving money for recommending stocks.", "Giving a relative a single suggestion for free.", "Providing desks, chairs or other workplace equipment for a price.", "Calculating and paying employee wages."], "98": ["Someone other than the person getting advice pays for it.", "A view shared without receiving payment.", "Receiving nothing of financial value.", "A learning activity carried out without pay."], "99": ["One person who personally makes investment recommendations.", "A business that legally exists separately from its owners.", "A whole team within an organization.", "A business owned by partners, considered together as one entity."], "100": ["Deciding which assets belong in a customer’s portfolio.", "Organizing appointment dates and times.", "Separating letters and packages for delivery.", "Setting up new office technology."], "101": ["A location the firm publicly identifies as a place to see clients.", "A place the representative visits for personal exercise.", "A temporary stay for leisure.", "A restaurant or home used for a personal meal."], "102": ["Individual state governments and their securities regulators.", "The U.S. central bank.", "The federal agency that administers tax laws.", "The department responsible for managing federal finances."], "103": ["A filing reporting that a registered person has left a firm.", "An application to register a person in the securities industry or update their information.", "A filing describing an investment advisory firm and its business.", "A detailed annual business and financial report filed by a public company."], "104": ["Someone who handles a transaction on another person’s behalf.", "A party trading for its own account.", "An organization that creates and offers securities.", "A service that updates records of who owns shares."], "105": ["A party buying or selling for itself.", "An intermediary acting solely on a customer’s behalf.", "Someone who manages property for the benefit of others under a trust.", "A service that checks records of securities issued and outstanding."], "106": ["An amount a dealer adds to the market price when selling to a customer.", "An amount a dealer subtracts from the market price when buying from a customer.", "A distribution a company makes to shareholders.", "Interest paid on a bond."], "107": ["A person who helps carry out purchases or sales of securities.", "A business with a managing partner and investors whose liability is generally limited.", "The bank as a legal organization, separate from its employees.", "A business with a legal identity separate from its owners."], "108": ["Arranging when people will meet.", "Encouraging someone to place an order for shares.", "Suggesting that a customer buy particular debt securities.", "Receiving a customer’s instructions to buy or sell an investment."], "109": ["A company’s debt promise without specific assets set aside as security.", "Owning the grain itself.", "Owning an actual piece of gold.", "An insurance contract with interest or payments determined by the insurer’s guarantees."], "110": ["A rule against deceiving investors or hiding important facts.", "A promise that an investment will make money.", "A requirement that shares trade on an organized exchange.", "A promise to return money owed to the investor."], "111": ["The current owner who gives up the shares for cash.", "The company that first created the shares.", "The state official or office overseeing securities activity.", "The marketplace where buyers and sellers trade."], "112": ["The market where an issuer sells new securities.", "The market where investors trade existing securities.", "Only sales of investments someone already owns.", "Only trading after an investment has been issued."], "113": ["A chance to present your side and respond to the allegations.", "A legal finding that someone committed a crime.", "A decision reached by a group of jurors.", "A decision made by voting company owners."], "114": ["A national rule setting how much available financial capital a brokerage must maintain.", "What customers would like the firm to do.", "The document that gives a local government its powers.", "A company’s approach to distributing earnings to owners."], "115": ["A federal law covering offers and sales of securities and disclosures to investors.", "A federal law governing securities markets, trading and ongoing company reports.", "A law setting standards for many workplace retirement and benefit plans.", "A federal law regulating businesses that provide investment advice."], "116": ["A nickname for state laws governing securities and investment activity.", "A Federal Reserve rule about credit brokers extend for securities purchases.", "The national laws about taxes.", "Central bank actions that influence interest rates, money and borrowing."], "117": ["The cost of traveling by plane to an educational event.", "Qualifying analysis of investments or companies.", "Qualifying services that carry out trades.", "Qualifying analysis of investment holdings and strategies."], "118": ["An outside business that produces financial analysis.", "A service that arranges personal travel.", "A business supplying food and drinks for events.", "A company selling workstations and other office furnishings."], "119": ["Consent recorded in a document.", "Consent given only by speaking.", "Receiving a bill and making no response.", "Approval given by a personal acquaintance."], "120": ["Permission to decide what to trade for a client within agreed limits.", "Permission to see account information without changing it.", "Permission to send or receive account documents.", "Naming the person who will receive assets when the owner dies."], "121": ["The person or organization receiving advisory services.", "The supplier offering the largest payment.", "The employees responsible for selling the brokerage’s products.", "The organization that creates or promotes a fund."], "122": ["Investigate the facts and make a careful decision using relevant knowledge.", "Choose whichever investment offers the largest income rate every time.", "Leave fees and other costs out of the decision.", "Act on a suggestion without checking whether it is reliable."], "123": ["Ask for more facts about the client before deciding.", "Treat the client as comfortable with large possible losses without asking.", "Use someone else’s mix of investments.", "Suggest the product that sells most often."], "124": ["Borrowing from a bank on its usual terms for customers.", "Borrowing from someone who has stopped working.", "Taking money from an account managed on another person’s behalf.", "Borrowing from an individual who recently became a customer."], "125": ["Hold off on transactions and contact the team responsible for following rules.", "Get rid of an investment right away.", "Pass confidential information to a family member.", "Purchase contracts for clients that may gain value when the stock falls."], "126": ["Opening an account under a made-up identity.", "Correcting a client’s address, phone number or email.", "Entering transaction details into the firm’s records.", "Checking that a customer is who they say they are."], "127": ["Trading for yourself ahead of a known customer order to benefit from its expected impact.", "Building investments to follow a market index.", "Returning a portfolio to its target mix.", "Taking a position designed to reduce another investment’s risk."], "128": ["Selling investments outside the supervising firm without the required approval.", "Trading excessively in a customer account to generate fees.", "Regularly offering to buy and sell a security at quoted prices.", "Putting the same amount of money into an investment at regular intervals."], "129": ["A competing interest important enough that it could affect someone’s judgment.", "The possibility that rate changes will affect an investment’s value.", "The effect that exchange-rate changes can have on value.", "Extra return investors seek for owning something hard to sell quickly."], "130": ["A promise of a minimum gain of $12 per $100 invested.", "The amount gained or lost can change over time.", "An investment could end up worth less than the amount invested.", "Charges lower the amount of investment earnings you keep."], "131": ["Presenting success stories as if they represent all results.", "Describing how much the investor pays and how charges work.", "Discussing what might go wrong and how the investor could be affected.", "Stating the dates covered by the investment results."], "132": ["An instruction to buy only at $30 or less.", "An instruction to buy at the best available price as soon as possible.", "An instruction that becomes a market buy when the $30 stop is triggered.", "An instruction to sell only at $30 or more."], "133": ["Dealers and trading partners discuss prices until they agree.", "An official decision issued by the U.S. central bank.", "The issuing company’s plan for distributing profits to shareholders.", "A table or form issued by the federal tax agency."], "135": ["A purchase price of twenty dollars per share.", "A purchase price of nineteen dollars per share.", "A purchase price of nineteen dollars and fifty cents per share.", "A purchase price of eighteen dollars per share."], "136": ["A filing that describes an investment adviser’s business, fees and practices.", "The application used by a brokerage firm to register.", "A notice that a registered person has left a firm.", "A public company’s quarterly financial report."], "137": ["People involved in municipal securities business, such as seeking bond underwriting work.", "Everyone who keeps money in a bank.", "All people investing for their own personal accounts.", "Everyone responsible for managing a company’s cash and finances."], "138": ["Having the authority to choose how a plan’s money is invested.", "Simply collecting payments from the plan.", "Organizing correspondence without making decisions.", "Making copies of paperwork without making decisions."], "139": ["Considering how all investments work together.", "Looking only at gains or losses over the most recent week.", "Looking at the label or title of the investment.", "Looking for the largest stated interest rate on a bond."]}
 const meanings=bank.map((q,i)=>{
@@ -543,7 +837,7 @@ function explainStem(){
  if(!run||run.end||run.done)return
  const q=bank[run.list[run.pos]],i=guideIndex(q),lite=easyLevel
  let lead=lite?short8[i][0]:definitions[i],rows=[]
- if(i===70){
+ if(i===70&&!q.nine){
   lead=q.variant?'Which pair could make the total stay steady?':'Which pair makes your total go up and down the least?'
   rows=lite?[
   ['Correlation','Do the two move the same way or go different ways?'],
@@ -555,11 +849,12 @@ function explainStem(){
   [['Correlation','A score from −1 to +1 for how two returns move together.'],['Portfolio variance','The average squared distance of combined returns from their mean.'],['Fixed weights and volatilities','Keep each holding’s share and individual risk unchanged. Only correlation varies.'],['Two long positions','Both holdings have positive weights.']]
  }
  if(i===50)rows=lite?[['Expected return','The average gain or loss over many tries.'],['Chance','75% means about 3 times in 4.']]:[['Loss','A negative return lowers the average.']]
- if(i===0){lead=lite?'A bond is a loan. The borrower pays you interest.':definitions[0]
+ if(i===0&&!q.nine){lead=lite?'A bond is a loan. The borrower pays you interest.':definitions[0]
  rows=[['Par','The amount the borrower agrees to pay back.'],['Coupon','The yearly interest rate based on par.'],['Current yield','The yearly pay for each $100 you spend on the bond.']]
  if(q.e.includes('trades at 96.'))rows.push(['Trades at 96','You pay $96 per $100 of par.'])}
  if(i===4)rows=[['Money market','Short loans, usually a year or less.'],['At issuance','When the loan first starts.']]
  if(i===4&&lite)lead='A Treasury is a loan to the U.S. government.'
+ if(q.nine){lead=lite?short8[i][0]:definitions[i];rows=[];if(q.base===70)lead=lite?'Correlation tells how two things move together. A weight is the part you own.':definitions[i];if(q.base===38)lead=lite?'When you leave the money in, even the extra money can grow.':'Compounding means earlier earnings also earn interest.'}
  const switcher='<div class="level8" role="group" aria-label="Explanation level">'+[true,false].map(x=>'<button aria-pressed="'+(x===lite)+'" onclick="level8('+x+')">'+(x?'Grade 2':'Standard')+'</button>').join('')+'</div>'
  modal('Question guide',switcher+'<div class="brief8"><b>'+lead+'</b>'+rows.map(([k,v])=>'<p><strong>'+k+'</strong> · '+v+'</p>').join('')+'</div>'+btn('More detail','fullGuide()'))
  dlg.scrollTop=0
@@ -590,6 +885,7 @@ function solution8(q){
 }
 
 function fullGuide(){
+ if(run&&!run.end&&bank[run.list[run.pos]].nine){const q=bank[run.list[run.pos]];return modal('Question explained','<p>'+q.s+'</p><p>'+definitions[guideIndex(q)]+'</p>'+btn('Back to guide','explainStem()'))}
  if(!run||run.end||run.done)return
  const q=bank[run.list[run.pos]],b=q.base,idx=b>=500?140+Math.floor((b-500)/4):b
  const plainAsk=({
@@ -654,12 +950,12 @@ let r=run,i=r.list[r.pos],q=bank[i],a=r.answers[r.pos]??{wrong:[]},exam=r.end,la
 let tools=btn(calcIcon+' Calculator','calc()','mint')+btn(sound+' Read aloud','speak()','read')
 let confidence=['Guessing','Unsure','Certain'].map((v,j)=>btn('<span>'+['😟','😐','🙂'][j]+'</span> '+v,'confidence('+j+')',a.conf===j?'active':'')).join('')
 let feed=r.strict?'':explain(q,i,a)
-let action=a.done?btn(r.pos===r.list.length-1?(exam?'Finish':'See results'):'Next question','move(1)','primary'):'<button class=primary onclick="submit()" '+(a.pick==null?'disabled':'')+'>'+(a.wrong.length?'Submit retry':'Submit answer')+'</button>'
+let action=r.back&&a.done?btn('Return to session','back9()','primary'):a.done?btn(r.pos===r.list.length-1?(exam?'Finish':'See results'):'Next question','move(1)','primary'):'<button class=primary onclick="submit()" '+(a.pick==null?'disabled':'')+'>'+(a.wrong.length?'Submit retry':'Submit answer')+'</button>'
 if(r.strict)action=btn(r.pos===r.list.length-1?'Finish':a.pick==null?'Skip':'Next','move(1)','primary')
 let menu='<select aria-label="Question language" onchange="language(+this.value)">'+modes.map((x,j)=>'<option value="'+j+'" '+(lang===j?'selected':'')+'>'+x+'</option>').join('')+'</select>'
 main.innerHTML='<div class=grid><section class="card stack"><div class="flex spread head"><h2>Question '+(r.pos+1)+' of '+r.list.length+'</h2><div class=flex><small>'+(r.strict?'Exam':a.done?'Reviewed':'Attempt '+Math.min(2,a.wrong.length+1)+' of 2')+'</small><button class="icon flag" aria-label="Bookmark" aria-pressed="'+saved+'" onclick="mark('+i+')">'+icon('M6 3h12v18l-6-4-6 4z',saved?'currentColor':'none')+'</button></div></div>'+
 '<div class="mobile tools">'+(exam?'':menu)+tools+'</div>'+
-(exam?'':'<div class=crumb>'+topics[q.t]+' / '+q.name+'</div>')+
+(exam?'':'<div class=crumb>'+topics[q.t]+' / '+q.name+' · L'+q.lv+'</div>')+
 '<div class=stem>'+(exam?'':'<button class="askInfo" type="button" aria-label="Explain this question" aria-haspopup="dialog" onclick="explainStem()">'+icon('M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20 M12 11v6 M12 7h.01')+'</button>')+(lang?q.e:q.s)+'</div>'+(a.help?'<small>Guided · Excluded from mastery</small>':'')+
 r.order[r.pos].map((v,j)=>optionRow(q,r,a,v,j)).join('')+feed+
 (!exam&&!a.done?'<div class="mobile confidence" aria-label="Confidence">'+confidence+'</div>':'')+
@@ -670,7 +966,7 @@ if(exam&&r.pos===0)main.querySelector('.actions button').disabled=true
 
 function correct(j){let a=run.answers[j];return a?.pick===0&&!a.wrong.length}
 function results(){let recovered=run.list.filter((_,j)=>{let a=run.answers[j];return a.pick===0&&a.wrong.length===1}).length;let misses=run.list.filter((i,j)=>!correct(j));let helped=run.list.filter((i,j)=>run.answers[j]?.help)
-main.innerHTML='<section class="card stack"><h2>'+run.title+' · '+run.score+'</h2>'+(route===0?'<div class="flex wrap">'+[10,15,20].filter(n=>n>run.list.length).map(n=>btn('Continue to '+n,'resizeDay('+n+')','mint')).join('')+[5,10,15,20].map(n=>btn('Random '+n,'extraSet('+n+')',n===15?'primary':'')).join('')+'</div>':'')+(helped.length?'<p>'+helped.length+' guided · excluded from your score and mastery.</p>'+btn('Try without hints','practice(run.list.filter((i,j)=>run.answers[j].help))'):'')+(run.strict?'<p>Final selections scored. Review each answer below.</p>':'<p><b>'+recovered+' corrected on the second try</b> across all questions. Corrections do not increase the score.</p>')+'<p>'+(run.unscored?'Practice benchmark '+(parseInt(run.score)>=92?'met':'not met')+' · 92 of 130. Ten practice items excluded.':'Score reflects first attempts. Retries are for learning.')+'</p><div class="flex wrap">'+(misses.length?btn('Retry missed ('+misses.length+')','retry()','primary'):'')+btn('Study library','go(1)')+(run.end?btn('New mock','clearMock()'):'')+'</div><h3>Review answers</h3>'+run.list.map((i,j)=>{let q=bank[i],a=run.answers[j];return '<details><summary>'+(correct(j)?'✓ ':'✗ ')+(j+1)+'. '+q.name+(a.help?' · guided':'')+(run.unscored?.includes(i)?' · unscored':'')+'</summary><p>'+q.e+'</p><p>Your answer · '+(q.a[a.wrong[0]??a.pick]||'Skipped')+(a.wrong.length&&a.pick===0?'<br>Retry · '+q.a[0]+' ✓':a.wrong.length>1?'<br>Retry · '+q.a[a.wrong[1]]:'')+'</p><p><b>'+q.a[0]+'</b></p>'+solution8(q)+allChoices(q,run.order[j])+'<small>'+ref(q)+'</small></details>'}).join('')+'</section>'}
+main.innerHTML='<section class="card stack"><h2>'+run.title+' · '+run.score+'</h2>'+(route===0?'<div class="flex wrap">'+[10,15,20].filter(n=>n>run.list.length).map(n=>btn('Continue to '+n,'resizeDay('+n+')','mint')).join('')+[5,10,15,20].map(n=>btn('Random '+n,'extraSet('+n+')',n===15?'primary':'')).join('')+'</div>':'')+(helped.length?'<p>'+helped.length+' guided · excluded from your score and mastery.</p>'+btn('Try without hints','practice(run.list.filter((i,j)=>run.answers[j].help))'):'')+(run.strict?'<p>Final selections scored. Review each answer below.</p>':'<p><b>'+recovered+' corrected on the second try</b> across all questions. Corrections do not increase the score.</p>')+'<p>'+(run.unscored?'Practice benchmark '+(parseInt(run.score)>=92?'met':'not met')+' · 92 of 130. Ten practice items excluded.':'Score reflects first attempts. Retries are for learning.')+'</p><div class="flex wrap">'+(misses.length?btn('Retry missed ('+misses.length+')','retry()','primary'):'')+btn('Study library','go(1)')+(run.end?btn('New mock','clearMock()'):'')+'</div><h3>Review answers</h3>'+run.list.map((i,j)=>{let q=bank[i],a=run.answers[j];return '<details><summary>'+(correct(j)?'✓ ':'✗ ')+(j+1)+'. '+q.name+(a.help?' · guided':'')+(run.unscored?.includes(i)?' · unscored':'')+'</summary><p>'+q.e+'</p><p>Your answer · '+(q.a[a.wrong[0]??a.pick]||'Skipped')+(a.wrong.length&&a.pick===0?'<br>Retry · '+q.a[0]+' ✓':a.wrong.length>1?'<br>Retry · '+q.a[a.wrong[1]]:'')+'</p><p><b>'+q.a[0]+'</b></p>'+answer9(q)+allChoices(q,run.order[j])+'<small>'+ref(q)+'</small></details>'}).join('')+'</section>'}
 function retry(){practice(run.list.filter((i,j)=>!correct(j)))}
 function modal(title,html){dlg.innerHTML='<div class=stack><div class="flex spread"><h2>'+title+'</h2>'+btn('Close','dlg.close()')+'</div>'+html+'</div>';if(!dlg.open)dlg.showModal()}
 function mapExam(){if(run.strict)return modal('Exam review','<p>'+run.list.filter((_,j)=>run.answers[j]?.pick==null).length+' unanswered. Green means selected. You can change any choice until finishing.</p>'+btn('Finish and score','finish()','primary')+'<div class=num>'+run.list.map((_,j)=>btn(j+1,'dlg.close();move('+j+'-run.pos)',run.answers[j]?.pick!=null?'mint':'')).join('')+'</div>');modal('Review exam','<p>'+run.list.filter((_,j)=>!run.answers[j]?.done).length+' unfinished. Green means complete. Gold means one retry remains. Select any number to return.</p><p>Finishing ends retries. Unsubmitted selections receive no credit.</p>'+btn('Finish and score','finish()','primary')+'<div class=num>'+run.list.map((_,j)=>btn(j+1,'dlg.close();move('+j+'-run.pos)',run.answers[j]?.done?'mint':run.answers[j]?.wrong.length?'gold':'')).join('')+'</div>')}
@@ -679,7 +975,7 @@ function tick(){if(!ready||failed)return
  if(state.mock&&!state.mock.done&&state.mock!==run&&state.mock.end<=Date.now()){send('finish',null,'mock');return}
  if(!run?.end||run.done)return;let s=Math.ceil((run.end-Date.now())/1000);if(s<=0)return finish();$('#timer').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' left'}
 setInterval(tick,500)
-function progress(){main.innerHTML='<div class=grid><div class=stack>'+performance()+mastery()+'<section class="card stack"><h2>Progress</h2><p>'+Object.keys(state.stats).length+' of '+bank.length+' independently graded questions</p><p>'+(state.guided||0)+' guided responses since v6</p><small>First-try accuracy · 10 XP per correct first answer. One completed question keeps your study streak. Aim for 15 daily and 105 Monday through Sunday. Extra completions count as bonus. Guided answers count toward these goals. Earlier weeks may be incomplete because older versions kept limited daily records.</small>'+topics.map((v,t)=>{let group=byTopic(t).map(info),n=group.reduce((s,x)=>s+x.n,0),c=group.reduce((s,x)=>s+x.c,0),p=n?Math.round(c/n*100):0;return '<div><b>'+v+'</b><p>'+c+' / '+n+' correct · '+(n?p+'%':'No attempts')+'</p><div class=track><b style="width:'+p+'%"></b></div></div>'}).join('')+btn('Review missed questions','filter=-3;search=\'\';go(1)','primary')+'<h3>Recent sessions</h3>'+state.history.slice(0,10).map(h=>'<p>'+h.day+' · '+h.title+' · '+h.score+'</p>').join('')+'</section></div><div class=stack>'+reviewPanel()+'<aside class="card stack"><h3>Backups</h3><p>Firebase syncs your progress automatically. Export a backup before importing any older progress. Import replaces the synced account data on every device.</p>'+btn('Export progress','backup()','mint')+btn('Import progress','document.getElementById(\'file\').click()')+'<input type=file accept=".json" id=file hidden onchange="restore(this.files[0])"><small>Study references point to related Mometrix practice questions in your photos. Simple uses plain wording, Advanced uses exam wording with topic labels, and Exam uses formal wording alone.</small></aside></div></div>'}
+function progress(){main.innerHTML='<div class=grid><div class=stack>'+performance()+skillPanel9()+'<section class="card stack"><h2>Progress</h2><p>'+Object.keys(state.stats).length+' of '+bank.length+' independently graded questions</p><p>'+(state.guided||0)+' guided responses since v6</p><small>First-try accuracy · 10 XP per correct first answer. One completed question keeps your study streak. Aim for 15 daily and 105 Monday through Sunday. Extra completions count as bonus. Guided answers count toward these goals. Earlier weeks may be incomplete because older versions kept limited daily records.</small>'+topics.map((v,t)=>{let group=byTopic(t).map(info),n=group.reduce((s,x)=>s+x.n,0),c=group.reduce((s,x)=>s+x.c,0),p=n?Math.round(c/n*100):0;return '<div><b>'+v+'</b><p>'+c+' / '+n+' correct · '+(n?p+'%':'No attempts')+'</p><div class=track><b style="width:'+p+'%"></b></div></div>'}).join('')+btn('Review missed questions','filter=-3;search=\'\';go(1)','primary')+'<h3>Recent sessions</h3>'+state.history.slice(0,10).map(h=>'<p>'+h.day+' · '+h.title+' · '+h.score+'</p>').join('')+'</section></div><div class=stack>'+reviewPanel()+'<aside class="card stack"><h3>Backups</h3><p>Firebase syncs your progress automatically. Export a backup before importing any older progress. Import replaces the synced account data on every device.</p>'+btn('Export progress','backup()','mint')+btn('Import progress','document.getElementById(\'file\').click()')+'<input type=file accept=".json" id=file hidden onchange="restore(this.files[0])"><small>Study references point to related Mometrix practice questions in your photos. Simple uses plain wording, Advanced uses exam wording with topic labels, and Exam uses formal wording alone.</small></aside></div></div>'}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.download='Series65-'+date()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 async function restore(f){if(!f)return;try{let data=await f.text();if(/[<>&\\]/.test(data)||data.length>3000000)throw 1;let x=JSON.parse(data);if(!x.stats||!x.daily||![x.saved,x.days,x.history].every(Array.isArray)||![0,1,2].includes(x.lang)||![x.daily,x.mock].filter(Boolean).every(r=>r.list.every(i=>ids.includes(i))&&r.list[r.pos]!=null&&r.order.length===r.list.length&&r.order.every(a=>a.length===4&&a.every(v=>[0,1,2,3].includes(v)))&&Number.isInteger(r.pos)&&r.answers))throw 1;if(confirm('Replace your synced progress with your backup?')){send('restore',x);load()}}catch{alert('Choose an unmodified Series 65 progress file.')}}
 function stop(){if(window.speechSynthesis)speechSynthesis.cancel();reading=false}
@@ -703,7 +999,7 @@ function record(s,i,a,day){
  if(a.help){s.guided=(s.guided||0)+1;s.lastGuided=[...(s.lastGuided||[]),i].slice(-15);if(!s.days.includes(day))s.days.push(day);return}
  const x=s.stats[i]??={n:0,c:0}
  x.n++;x.missed=a.pick!==0||a.wrong.length>0;x.c+=+!x.missed;x.conf=a.conf
- schedule(s,i,!x.missed,day);if(!s.days.includes(day))s.days.push(day)
+ rank9(s,i,!x.missed);schedule(s,i,!x.missed,day);if(!s.days.includes(day))s.days.push(day)
 }
 // Reapply each intent to the newest server version, including on Firebase transaction retries.
 function upgrade(s){
@@ -764,7 +1060,9 @@ function apply(s,o){
    })
    r.score=total?count+' / '+total:'Guided only';s.history.unshift({title:r.title,score:r.score,day});return s
  }
- if(kind==='move'){if(v<r.list.length&&r.pos===p&&(r.end||r.answers[p]?.done))r.pos=v;return s}
+ if(kind==='move'){if(v<r.list.length&&r.pos===p&&(r.end||r.answers[p]?.done)){
+ if(!r.end&&o.i&&r.list[v]===o.i.old&&!r.answers[v]&&!r.list.includes(o.i.newId)&&!r.reserve?.includes(o.i.newId)){r.list[v]=o.i.newId;r.order[v]=o.i.order}
+ r.pos=v}return s}
  const a=r.answers[p]??={wrong:[]}
  if(a.done)return s
  if(kind==='assist'&&!r.end){a.help=Math.max(a.help||0,v);return s}
@@ -784,10 +1082,10 @@ function send(kind,v,k=currentKey(),i){
  const op={kind,v,k,i,p,item:r?.list[p],size:r?.list.length,at:Date.now(),oldDay:state.day,day:date(),id:sid(r),attempt:a?.wrong.length||0,conf:a?.conf,help:a?.help}
  state=apply(state,op);queue.push(op);syncLabel();flush()
 }
-function currentKey(){return route===2?'mock':route===1?'practice':'daily'}
+function currentKey(){return run?.back?'side':route===2?'mock':route===1?'practice':'daily'}
 function refresh(){
  const prior=run
- run=route===0?state.daily:route===2?state.mock:route===1&&prior?state.practice:null
+ run=prior?.back?state.side:route===0?state.daily:route===2?state.mock:route===1&&prior?state.practice:null
  if(sid(prior)!==sid(run)||prior?.list[prior.pos]!==run?.list[run.pos]||prior?.pos!==run?.pos||prior?.done!==run?.done){stop();if(dlg.open&&!dlg.querySelector('output'))dlg.close();scrollTo(0,0)}
  const field=document.activeElement,typing=field?.type==='search',caret=typing?field.selectionStart:0
  const details=Array.from(document.querySelectorAll('details')).map(d=>d.open)
@@ -825,7 +1123,7 @@ async function flush(){
  finally{busy=false;syncLabel();if(!failed&&queue.length)flush()}
 }
 function conflict(msg){failed=true;syncLabel();modal('Sync paused','<p>'+msg+'</p>'+btn('Download local backup','backup()')+btn('Reload from Firebase','location.reload()','primary'));dlg.querySelector('.spread button').remove();dlg.oncancel=e=>e.preventDefault()}
-function account(){modal('Study account','<p id="who"></p><b>Live sync · v8</b><p>Open the same session on both devices to follow along. Tabs stay independent. If you both submit the same attempt, the first submission saved counts. Wait for Synced before closing a tab.</p>'+btn('Sign out','logout()'));$('#who').textContent=owner.email}
+function account(){modal('Study account','<p id="who"></p><b>Live sync · v9</b><p>Open the same session on both devices to follow along. Tabs stay independent. If you both submit the same attempt, the first submission saved counts. Wait for Synced before closing a tab.</p>'+btn('Sign out','logout()'));$('#who').textContent=owner.email}
 async function logout(){if(busy||queue.length||failed)return alert('Wait for sync or make a backup first.');await signOutNow();location.reload()}
 addEventListener('beforeunload',e=>{if(busy||queue.length||failed){e.preventDefault();e.returnValue=''}})
 function pick(v){send('pick',v);draw()}
@@ -834,7 +1132,15 @@ function language(v){send('lang',v);draw()}
 function mark(i){send('bookmark',!state.saved.includes(i),null,i);draw()}
 function submit(){let a=run.answers[run.pos];if(a?.pick==null||a.done)return;send('submit',a.pick);draw();main.querySelector('.actions').scrollIntoView({block:'nearest'})}
 function move(n){stop();if(run.pos+n>=run.list.length)return run.end?mapExam():finish()
-send('move',Math.max(0,run.pos+n));draw();scrollTo(0,0)}
+let next=Math.max(0,run.pos+n),swap=null
+if(!run.end&&n===1&&!run.answers[next]){
+ const old=run.list[next],t=bank[old].track,lv=skill9(t).lv
+ if(run.area===t&&bank[old].lv!==lv){
+ const pool=sets9[t].filter(i=>bank[i].lv===lv&&!run.list.includes(i))
+ if(pool.length)swap={old,newId:choose9(pool,1)[0],order:shuffle([0,1,2,3])}
+ }
+}
+send('move',next,currentKey(),swap);draw();scrollTo(0,0)}
 function finish(){if(run.done)return;dlg.close();stop();send('finish');draw();scrollTo(0,0)}
 function begin(j){
  let m=makeTest(j)
@@ -844,7 +1150,9 @@ function clearMock(){send('start',null,'mock');run=null;draw()}
 function practice(list){
  if(!list.length)return
  if(state.practice&&!state.practice.done&&!confirm('Start a new practice set? Your graded answers are saved, but this replaces the unfinished set on both devices.'))return
- send('start',session(list,'Practice'),'practice')
+ const fresh=session(list,'Practice')
+ if(filter>=100&&list.every(i=>bank[i].track===filter-100)&&!search)fresh.area=filter-100
+ send('start',fresh,'practice')
  resumePractice()
 }
 function resumePractice(){if(!state.practice)return;run=state.practice;route=1;history.replaceState(null,'','#library');draw();scrollTo(0,0)}
