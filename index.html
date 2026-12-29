@@ -31,6 +31,21 @@
 .keys,.keys button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .keys button{min-height:44px;transition:none}
 .keys button:active{filter:brightness(.84);box-shadow:inset 0 0 0 2px #4620de}
+button.stat11{background:none;border:0;border-left:1px solid #64628a;border-radius:0;text-align:left;padding-block:0;padding-right:0;color:white;touch-action:manipulation}
+.stat11 span{font-size:.9em;color:#61f7d0}
+.gHub{min-width:0}.gHub summary{cursor:pointer;font-weight:720;padding:7px 0}
+.gRank{padding:15px;border-radius:13px;background:linear-gradient(115deg,#11103b,#4421bd);color:white}
+.gRank small,.gRank summary{color:#a1ffe2}.gRank summary{font-size:14px}
+.gMeter{background:#ffffff44;height:7px;margin:6px 0;border-radius:12px;overflow:hidden}.gHub>details .gMeter{background:#eeeafa}
+.gMeter i{display:block;height:100%;background:#37edbc}.gHub>details .gMeter i{background:#512ce6}
+.gTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:6px;margin-top:8px}
+.gLine,.tile11{font-size:14px;background:#f4f4fa;color:#191737;padding:10px;border-radius:11px;text-align:left;overflow-wrap:anywhere;border:0}
+.gTiles small{font-size:12px;color:inherit}.gDone{background:#baf8e1;color:#094b3c}.gStar{background:#342199;color:white}.gLow{background:#ffe4dc}.gMid{background:#fff1ba}
+.gTable{width:100%;font-size:14px;text-align:left;margin:8px 0}.gTable td{border-top:1px solid #ddd;padding:5px 0}
+.spark11{position:fixed;z-index:90;top:10%;left:50%;transform:translateX(-50%);pointer-events:none;background:#13133e;color:#8bffdc;font-weight:800;padding:9px 17px;border-radius:24px;box-shadow:0 6px 22px #14113335;white-space:nowrap;font-size:14px}
+@media(prefers-reduced-motion:no-preference){.spark11{animation:rise11 1.75s both}.gMeter i{animation:fill11 .45s;transform-origin:left}}
+@keyframes rise11{0%{opacity:0;transform:translate(-50%,8px) scale(.85)}15%,70%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-22px)}}
+@keyframes fill11{from{transform:scaleX(0)}}
 </style>
 <section id="gate" style="max-width:440px;margin:10vh auto;padding:15px"><form id="login" class="card stack"><h1>Series 65 Mastery</h1><p>Sign in to continue studying.</p><label>Email<input id=email class=wide type=email autocomplete=username required></label><label>Password<input class=wide id=pass type=password autocomplete=current-password required></label><button class=primary disabled id=enter>Sign in</button><small role=status id=note>Connecting…</small><button id=switch type=button hidden onclick="logout()">Change account</button></form></section><div id=study hidden><header><div><strong>Series 65 Mastery</strong><nav></nav><button id=sync onclick="account()">Loading…</button></div></header>
 <div class=hero><div id=banner></div></div><main></main><dialog></dialog>
@@ -491,6 +506,14 @@ for(const q of bank){
  if(q.base===56&&q.lv>1)q.name='Concentration risk'
  if(q.base===0&&q.lv>=4)q.name='Current yield'
 }
+for(let n=0;n<3;n++){
+ let x=10+n*5,p=x*30,b=22+3*n
+ num9(32,n+2,'You buy '+x+' shares of a daily 2× ETF at $30 each using only cash. Ignoring fees, what is the most you can lose on these shares?',p,[p*2,p/2,30],money,x+' × $30 = '+money(p)+'.','The fund uses leverage internally. Your fully paid shares can fall to zero, and you owe no loan balance.',row9(x+' shares','$30 each',money(p)),'Separate the fund’s daily target from the amount you paid.','If a $10 share becomes worthless, you lose $10.','is the proposed maximum cash loss.')
+ num9(47,n+2,'The first six daily trade counts are '+[x,b,b,4,x,8].join(', ')+'. Day seven adds '+x+'. What is the mode across all seven days?',x,[b,4,8],String,x+' appears three times. '+b+' appears twice.','The most frequent count wins even if another number is larger.',row9('7 days',x+' appears 3 times','Mode '+x),'Tally how often each value appears, including day seven.','In 2, 5, 2 the mode is 2.','trades is a possible daily count.')
+ num9(61,n+2,'A constant-dollar plan targets '+money(p*100)+' in stocks. Stocks are now worth '+money(p*100-2000-x*100)+'. How much must move from cash to stocks?',2000+x*100,[p*100,p*100-2000-x*100,0],money,money(p*100)+' − '+money(p*100-2000-x*100)+' = '+money(2000+x*100)+'.','The rule restores a fixed dollar amount. Buy only the shortfall.',row9('Below target','Buy the gap',money(2000+x*100)),'Compare the current amount with the target.','If you need $10 and have $7, add $3.','would move into stocks.')
+ num9(73,n+2,'You choose a 3% deposit over an equally safe '+(5+n)+'% deposit for one year. On '+money(100*x)+', how much extra interest do you give up?',x*(2+n),[x*3,x*(5+n),x*(8+n)],money,money(x*100)+' × '+(2+n)+'% = '+money(x*(2+n))+'.','Both deposits pay interest. Only the gap is extra income you give up.',row9((5+n)+'% vs 3%',(2+n)+'% gap',money(x*(2+n))),'Compare what each choice pays over the same year.','Giving up $8 to earn $6 leaves you $2 behind.','is the proposed interest difference.')
+ num9(135,n+2,'A dealer quotes $'+b+' bid and $'+(b+1)+' ask for enough shares. You sell '+x+' shares immediately at the displayed bid. What are your proceeds before fees?',b*x,[(b+1)*x,b,(b+.5)*x],money,x+' × '+money(b)+' = '+money(x*b)+'.','The dealer buys from you at the bid. Multiply that price by the shares sold.',row9('Sell',money(b)+' each',money(x*b)),'Identify who buys your shares. Then count the shares.','Selling two books for $3 each brings in $6.','is the proposed sale total.')
+}
 const sets9=tracks9.map((_,t)=>bank.flatMap((q,i)=>q.track===t?[i]:[]))
 
 const concept=q=>q.t+'|'+q.name
@@ -544,22 +567,22 @@ function performance(){
  let weak=stats.filter(x=>x.n).sort((a,b)=>a.c/a.n-b.c/b.n)[0],missing=stats.find(x=>x.n<5)
  let next=missing||weak,level=!enough?'Building a baseline':rate>=80&&stats.every(x=>x.c/x.n>=.7)?'Ready for a timed trial':rate>=70?'Target weak areas':'Revisit the basics'
  let latest=state.history.find(h=>h.title==='Exam simulation')
- return '<section class="card stack dashboard"><div class="flex spread"><h2>Readiness</h2><b>'+n+' / 50 recent</b></div><h2>'+(n?rate+'% · ':'')+level+'</h2><small>Last 50 graded responses since v4 · guided practice excluded since v6 · first attempts only. Includes repeats and practice items. This study target does not predict a pass.</small>'+stats.map(x=>'<div><div class="flex spread"><b>'+x.name+'</b><span>'+x.c+' / '+x.n+'</span></div><div class=track><b style="width:'+(x.n?100*x.c/x.n:0)+'%"></b></div></div>').join('')+
+ return '<section class="card stack dashboard"><div class="flex spread"><h2>Recent accuracy</h2><b>'+n+' / 50 recent</b></div><h2>'+(n?rate+'% · ':'')+level+'</h2><small>Last 50 graded responses since v4 · guided practice excluded since v6 · first attempts only. Includes repeats and practice items. This study target does not predict a pass.</small>'+stats.map(x=>'<div><div class="flex spread"><b>'+x.name+'</b><span>'+x.c+' / '+x.n+'</span></div><div class=track><b style="width:'+(x.n?100*x.c/x.n:0)+'%"></b></div></div>').join('')+
  (latest?'<p>Last simulation · '+latest.score+' on '+latest.day+'</p>':'')+
  (weak?'<p>Lowest recent accuracy · '+weak.name+'</p>':'')+
  btn((missing?'Build coverage · ':'Focus · ')+next.name,'practice(balanced(byTopic('+next.t+'),10))','primary')+
  '<details><summary>How readiness works</summary><p>Answer at least 30 questions with five in each area. Aim for 80% overall and 70% in every area before a timed trial. These are study goals. A full simulation uses 92 of 130 scored items as its benchmark.</p></details></section>'
 }
-function skill9(t){
+function skill9(t,s=state){
  const all=sets9[t],levels=new Set()
  let n=0,c=0,pending=false
  for(let i of all){
- const x=state.stats[i];if(!x)continue
+ const x=s.stats[i];if(!x)continue
  n+=x.n;c+=x.c
  if(x.c)levels.add(bank[i].lv)
  if(x.due!=null)pending=true
  }
- const history=(state.path9?.[t]||[]),lv=history.length?history.at(-1)[1]:n>=3&&c/n>=.8?3:n&&c/n>=.5?2:1
+ const history=(s.path9?.[t]||[]),lv=history.length?history.at(-1)[1]:n>=3&&c/n>=.8?3:n&&c/n>=.5?2:1
  return {lv,n,c,levels,pending,master:n>=5&&c/n>=.8&&levels.size>=3&&levels.has(5)&&!pending}
 }
 function rank9(s,i,ok){
@@ -684,7 +707,7 @@ function formulaLab(){
 function formSet(i){dlg.close();practice(balanced(ids.filter(j=>bank[j].formula&&(i<0||bank[j].base===i)),i<0?10:5))}
 let page=0
 function library(){
- main.innerHTML='<section class="card stack"><div class="flex spread"><h2>Study Library</h2><b>'+bank.length+' questions</b></div>'+(state.side&&!state.side.answers[0]?.done?btn('Resume similar question','openSide9()'):'')+(state.practice&&!state.practice.done?btn('Resume practice · '+(state.practice.pos+1)+' of '+state.practice.list.length,'resumePractice()','primary'):'')+'<div class="flex wrap">'+btn('Random mix','extraSet(15)','mint')+btn('Bonds','filter=-6;page=0;search=String();library()',filter===-6?'active':'')+btn('Formula training','formulaLab()','mint')+btn('Due today · '+due().length,'filter=-5;page=0;search=\'\';library()','gold')+'</div><div class="flex wrap">'+['All','Saved','Missed','Low confidence'].map((v,j)=>btn(v,'page=0;filter='+(-1-j)+';library()',filter===-1-j?'active':'')).join('')+'</div><select aria-label="Topic" onchange="page=0;filter=+this.value;library()"><option value="-1">All topics</option>'+topics.map((v,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+v+'</option>').join('')+'</select>'+trackMenu9()+'<input type=search placeholder="Search questions or concepts" oninput="page=0;search=this.value;cards()"><div id=cards class=stack></div></section>'
+ main.innerHTML='<section class="card stack"><div class="flex spread"><h2>Study Library</h2><b>'+bank.length+' questions</b></div><div class="flex wrap">'+btn('⚔ Boss battles','battles11()','mint')+recoverButton11()+'</div>'+(state.side&&!state.side.answers[0]?.done?btn('Resume similar question','openSide9()'):'')+(state.practice&&!state.practice.done?btn('Resume practice · '+(state.practice.pos+1)+' of '+state.practice.list.length,'resumePractice()','primary'):'')+'<div class="flex wrap">'+btn('Random mix','extraSet(15)','mint')+btn('Bonds','filter=-6;page=0;search=String();library()',filter===-6?'active':'')+btn('Formula training','formulaLab()','mint')+btn('Due today · '+due().length,'filter=-5;page=0;search=\'\';library()','gold')+'</div><div class="flex wrap">'+['All','Saved','Missed','Low confidence'].map((v,j)=>btn(v,'page=0;filter='+(-1-j)+';library()',filter===-1-j?'active':'')).join('')+'</div><select aria-label="Topic" onchange="page=0;filter=+this.value;library()"><option value="-1">All topics</option>'+topics.map((v,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+v+'</option>').join('')+'</select>'+trackMenu9()+'<input type=search placeholder="Search questions or concepts" oninput="page=0;search=this.value;cards()"><div id=cards class=stack></div></section>'
  main.querySelector('input').value=search;cards()
 }
 let matches
@@ -714,8 +737,9 @@ function showHint(level=1){
  modal('Hint '+level+' · '+q.name,'<b>'+(level===1?'What to consider':'A simpler example')+'</b><p>'+pair[level-1]+'</p>'+btn(level===1?'Hint 2 · Make it simpler':'Back to Hint 1','showHint('+(3-level)+')','mint')+'<small>Guided practice · Counts toward your daily work and streak. Excluded from mastery, readiness and XP.</small>')
 }
 function randomList(n,avoid=[]){
- const pool=ids.filter(i=>!avoid.includes(i))
- const list=balanced(pool,n)
+ const extra=recovery11(avoid,Math.min(n,2))
+ const pool=ids.filter(i=>!avoid.includes(i)&&!extra.includes(i))
+ const list=extra.concat(balanced(pool,n-extra.length))
  return shuffle(list)
 }
 function daily(){
@@ -756,10 +780,13 @@ function go(i){let h='#'+routes[i];if(location.hash===h)load();else location.has
 function load(){if(!ready)return;freshOpen();daily();filter=location.hash==='#library'&&route===3?filter:-1;stop();dlg.close();route=Math.max(0,routes.indexOf(location.hash.slice(1)));run=route===0?daily():route===2?state.mock:null;if(location.hash==='#similar'&&state.side){route=1;run=state.side}draw();scrollTo(0,0)}
 onhashchange=load
 function draw(){
+let prev11=Array.from(document.querySelectorAll('.meterTrack>div')).map(el=>el.style.width)
+
 $('nav').innerHTML=titles.map((v,i)=>btn(v,'go('+i+')',route===i?'on':'')).join('')
 let streak=0,k=state.days.includes(date())?0:1;while(state.days.includes(date(k++)))streak++
 let d=run||state.daily||daily(),n=Object.values(d.answers).filter(a=>d.strict?a.pick!=null:a.wrong.length>0||a.done&&a.pick!=null).length,p=Math.round(n/d.list.length*100)
-$('#banner').innerHTML=(run?.end?'<section><h1>'+(run&&run.done?'Session complete!':run&&run.end?'Timed practice':'Keep going, Dre!')+'</h1><small>'+n+' of '+d.list.length+' answered'+'</small><div class="flex"><div class=bar><b style="width:'+p+'%"></b></div><b>'+p+'%</b></div></section>':meters())+'<div class=stat>'+(run&&run.end&&!run.done?'<div id=timer></div>':'🔥 '+streak+'-day streak<br>')+'⭐ '+Object.values(state.stats).reduce((s,x)=>s+x.c*10,0)+' XP</div>'+art
+$('#banner').innerHTML=(run?.end?'<section><h1>'+(run&&run.done?'Session complete!':run&&run.end?'Timed practice':'Keep going, Dre!')+'</h1><small>'+n+' of '+d.list.length+' answered'+'</small><div class="flex"><div class=bar><b style="width:'+p+'%"></b></div><b>'+p+'%</b></div></section>':meters())+(!run?.end?stat11(streak):'<div class=stat>'+(run&&run.end&&!run.done?'<div id=timer></div>':'🔥 '+streak+'-day streak<br>')+'⭐ '+xp11()+' XP</div>')+art
+if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.meterTrack>div').forEach((el,j)=>{if(prev11[j]&&prev11[j]!==el.style.width)el.animate?.([{width:prev11[j]},{width:el.style.width}],{duration:320})})
 if(run)run.done?results():question();else [null,library,exams,progress][route]()
 if(run?.back)main.innerHTML=btn('← Back to '+(run.back==='daily'?'Daily 15':'practice'),'back9()')+main.innerHTML
 if(route===0&&run&&!run.done)main.innerHTML=goalBar()+main.innerHTML
@@ -957,7 +984,7 @@ let feed=r.strict?'':explain(q,i,a)
 let action=r.back&&a.done?btn('Return to session','back9()','primary'):a.done?btn(r.pos===r.list.length-1?(exam?'Finish':'See results'):'Next question','move(1)','primary'):'<button class=primary onclick="submit()" '+(a.pick==null?'disabled':'')+'>'+(a.wrong.length?'Submit retry':'Submit answer')+'</button>'
 if(r.strict)action=btn(r.pos===r.list.length-1?'Finish':a.pick==null?'Skip':'Next','move(1)','primary')
 let menu='<select aria-label="Question language" onchange="language(+this.value)">'+modes.map((x,j)=>'<option value="'+j+'" '+(lang===j?'selected':'')+'>'+x+'</option>').join('')+'</select>'
-main.innerHTML='<div class=grid><section class="card stack"><div class="flex spread head"><h2>Question '+(r.pos+1)+' of '+r.list.length+'</h2><div class=flex><small>'+(r.strict?'Exam':a.done?'Reviewed':'Attempt '+Math.min(2,a.wrong.length+1)+' of 2')+'</small><button class="icon flag" aria-label="Bookmark" aria-pressed="'+saved+'" onclick="mark('+i+')">'+icon('M6 3h12v18l-6-4-6 4z',saved?'currentColor':'none')+'</button></div></div>'+
+main.innerHTML='<div class=grid><section class="card stack"><div class="flex spread head"><h2>'+(r.boss!=null?'⚔ Boss ':'Question ')+(r.pos+1)+' of '+r.list.length+'</h2><div class=flex><small>'+(r.strict?'Exam':a.done?'Reviewed':'Attempt '+Math.min(2,a.wrong.length+1)+' of 2')+'</small><button class="icon flag" aria-label="Bookmark" aria-pressed="'+saved+'" onclick="mark('+i+')">'+icon('M6 3h12v18l-6-4-6 4z',saved?'currentColor':'none')+'</button></div></div>'+
 '<div class="mobile tools">'+(exam?'':menu)+tools+'</div>'+
 (exam?'':'<div class=crumb>'+topics[q.t]+' / '+q.name+' · L'+q.lv+'</div>')+
 '<div class=stem>'+(exam?'':'<button class="askInfo" type="button" aria-label="Explain this question" aria-haspopup="dialog" onclick="explainStem()">'+icon('M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20 M12 11v6 M12 7h.01')+'</button>')+(lang?q.e:q.s)+'</div>'+(a.help?'<small>Guided · Excluded from mastery</small>':'')+
@@ -970,7 +997,7 @@ if(exam&&r.pos===0)main.querySelector('.actions button').disabled=true
 
 function correct(j){let a=run.answers[j];return a?.pick===0&&!a.wrong.length}
 function results(){let recovered=run.list.filter((_,j)=>{let a=run.answers[j];return a.pick===0&&a.wrong.length===1}).length;let misses=run.list.filter((i,j)=>!correct(j));let helped=run.list.filter((i,j)=>run.answers[j]?.help)
-main.innerHTML='<section class="card stack"><h2>'+run.title+' · '+run.score+'</h2>'+(route===0?'<div class="flex wrap">'+[10,15,20].filter(n=>n>run.list.length).map(n=>btn('Continue to '+n,'resizeDay('+n+')','mint')).join('')+[5,10,15,20].map(n=>btn('Random '+n,'extraSet('+n+')',n===15?'primary':'')).join('')+'</div>':'')+(helped.length?'<p>'+helped.length+' guided · excluded from your score and mastery.</p>'+btn('Try without hints','practice(run.list.filter((i,j)=>run.answers[j].help))'):'')+(run.strict?'<p>Final selections scored. Review each answer below.</p>':'<p><b>'+recovered+' corrected on the second try</b> across all questions. Corrections do not increase the score.</p>')+'<p>'+(run.unscored?'Practice benchmark '+(parseInt(run.score)>=92?'met':'not met')+' · 92 of 130. Ten practice items excluded.':'Score reflects first attempts. Retries are for learning.')+'</p><div class="flex wrap">'+(misses.length?btn('Retry missed ('+misses.length+')','retry()','primary'):'')+btn('Study library','go(1)')+(run.end?btn('New mock','clearMock()'):'')+'</div><h3>Review answers</h3>'+run.list.map((i,j)=>{let q=bank[i],a=run.answers[j];return '<details><summary>'+(correct(j)?'✓ ':'✗ ')+(j+1)+'. '+q.name+(a.help?' · guided':'')+(run.unscored?.includes(i)?' · unscored':'')+'</summary><p>'+q.e+'</p><p>Your answer · '+(q.a[a.wrong[0]??a.pick]||'Skipped')+(a.wrong.length&&a.pick===0?'<br>Retry · '+q.a[0]+' ✓':a.wrong.length>1?'<br>Retry · '+q.a[a.wrong[1]]:'')+'</p><p><b>'+q.a[0]+'</b></p>'+answer9(q)+allChoices(q,run.order[j])+'<small>'+ref(q)+'</small></details>'}).join('')+'</section>'}
+main.innerHTML='<section class="card stack"><h2>'+run.title+' · '+run.score+'</h2>'+battleResult11()+(route===0?'<div class="flex wrap">'+[10,15,20].filter(n=>n>run.list.length).map(n=>btn('Continue to '+n,'resizeDay('+n+')','mint')).join('')+[5,10,15,20].map(n=>btn('Random '+n,'extraSet('+n+')',n===15?'primary':'')).join('')+'</div>':'')+(helped.length?'<p>'+helped.length+' guided · excluded from your score and mastery.</p>'+btn('Try without hints','practice(run.list.filter((i,j)=>run.answers[j].help))'):'')+(run.strict?'<p>Final selections scored. Review each answer below.</p>':'<p><b>'+recovered+' corrected on the second try</b> across all questions. Corrections do not increase the score.</p>')+'<p>'+(run.unscored?'Practice benchmark '+(parseInt(run.score)>=92?'met':'not met')+' · 92 of 130. Ten practice items excluded.':'Score reflects first attempts. Retries are for learning.')+'</p><div class="flex wrap">'+(misses.length?btn('Retry missed ('+misses.length+')','retry()','primary'):'')+btn('Study library','go(1)')+(run.end?btn('New mock','clearMock()'):'')+'</div><h3>Review answers</h3>'+run.list.map((i,j)=>{let q=bank[i],a=run.answers[j];return '<details><summary>'+(correct(j)?'✓ ':'✗ ')+(j+1)+'. '+q.name+(a.help?' · guided':'')+(run.unscored?.includes(i)?' · unscored':'')+'</summary><p>'+q.e+'</p><p>Your answer · '+(q.a[a.wrong[0]??a.pick]||'Skipped')+(a.wrong.length&&a.pick===0?'<br>Retry · '+q.a[0]+' ✓':a.wrong.length>1?'<br>Retry · '+q.a[a.wrong[1]]:'')+'</p><p><b>'+q.a[0]+'</b></p>'+answer9(q)+allChoices(q,run.order[j])+'<small>'+ref(q)+'</small></details>'}).join('')+'</section>'}
 function retry(){practice(run.list.filter((i,j)=>!correct(j)))}
 function modal(title,html){dlg.innerHTML='<div class=stack><div class="flex spread"><h2>'+title+'</h2>'+btn('Close','dlg.close()')+'</div>'+html+'</div>';if(!dlg.open)dlg.showModal()}
 function mapExam(){if(run.strict)return modal('Exam review','<p>'+run.list.filter((_,j)=>run.answers[j]?.pick==null).length+' unanswered. Green means selected. You can change any choice until finishing.</p>'+btn('Finish and score','finish()','primary')+'<div class=num>'+run.list.map((_,j)=>btn(j+1,'dlg.close();move('+j+'-run.pos)',run.answers[j]?.pick!=null?'mint':'')).join('')+'</div>');modal('Review exam','<p>'+run.list.filter((_,j)=>!run.answers[j]?.done).length+' unfinished. Green means complete. Gold means one retry remains. Select any number to return.</p><p>Finishing ends retries. Unsubmitted selections receive no credit.</p>'+btn('Finish and score','finish()','primary')+'<div class=num>'+run.list.map((_,j)=>btn(j+1,'dlg.close();move('+j+'-run.pos)',run.answers[j]?.done?'mint':run.answers[j]?.wrong.length?'gold':'')).join('')+'</div>')}
@@ -979,7 +1006,7 @@ function tick(){if(!ready||failed)return
  if(state.mock&&!state.mock.done&&state.mock!==run&&state.mock.end<=Date.now()){send('finish',null,'mock');return}
  if(!run?.end||run.done)return;let s=Math.ceil((run.end-Date.now())/1000);if(s<=0)return finish();$('#timer').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' left'}
 setInterval(tick,500)
-function progress(){main.innerHTML='<div class=grid><div class=stack>'+performance()+skillPanel9()+'<section class="card stack"><h2>Progress</h2><p>'+Object.keys(state.stats).length+' of '+bank.length+' independently graded questions</p><p>'+(state.guided||0)+' guided responses since v6</p><small>First-try accuracy · 10 XP per correct first answer. One completed question keeps your study streak. Aim for 15 daily and 105 Monday through Sunday. Extra completions count as bonus. Guided answers count toward these goals. Earlier weeks may be incomplete because older versions kept limited daily records.</small>'+topics.map((v,t)=>{let group=byTopic(t).map(info),n=group.reduce((s,x)=>s+x.n,0),c=group.reduce((s,x)=>s+x.c,0),p=n?Math.round(c/n*100):0;return '<div><b>'+v+'</b><p>'+c+' / '+n+' correct · '+(n?p+'%':'No attempts')+'</p><div class=track><b style="width:'+p+'%"></b></div></div>'}).join('')+btn('Review missed questions','filter=-3;search=\'\';go(1)','primary')+'<h3>Recent sessions</h3>'+state.history.slice(0,10).map(h=>'<p>'+h.day+' · '+h.title+' · '+h.score+'</p>').join('')+'</section></div><div class=stack>'+reviewPanel()+'<aside class="card stack"><h3>Backups</h3><p>Firebase syncs your progress automatically. Export a backup before importing any older progress. Import replaces the synced account data on every device.</p>'+btn('Export progress','backup()','mint')+btn('Import progress','document.getElementById(\'file\').click()')+'<input type=file accept=".json" id=file hidden onchange="restore(this.files[0])"><small>Study references point to related Mometrix practice questions in your photos. Simple uses plain wording, Advanced uses exam wording with topic labels, and Exam uses formal wording alone.</small></aside></div></div>'}
+function progress(){main.innerHTML='<div class=grid><div class=stack>'+overview11()+performance()+skillPanel9()+'<section class="card stack"><h2>Progress</h2><p>'+Object.keys(state.stats).length+' of '+bank.length+' independently graded questions</p><p>'+(state.guided||0)+' guided responses since v6</p><small>First-try accuracy · 10 XP per correct first answer. One completed question keeps your study streak. Aim for 15 daily and 105 Monday through Sunday. Extra completions count as bonus. Guided answers count toward these goals. Earlier weeks may be incomplete because older versions kept limited daily records.</small>'+topics.map((v,t)=>{let group=byTopic(t).map(info),n=group.reduce((s,x)=>s+x.n,0),c=group.reduce((s,x)=>s+x.c,0),p=n?Math.round(c/n*100):0;return '<div><b>'+v+'</b><p>'+c+' / '+n+' correct · '+(n?p+'%':'No attempts')+'</p><div class=track><b style="width:'+p+'%"></b></div></div>'}).join('')+btn('Review missed questions','filter=-3;search=\'\';go(1)','primary')+'<h3>Recent sessions</h3>'+state.history.slice(0,10).map(h=>'<p>'+h.day+' · '+h.title+' · '+h.score+'</p>').join('')+'</section></div><div class=stack>'+reviewPanel()+'<aside class="card stack"><h3>Backups</h3><p>Firebase syncs your progress automatically. Export a backup before importing any older progress. Import replaces the synced account data on every device.</p>'+btn('Export progress','backup()','mint')+btn('Import progress','document.getElementById(\'file\').click()')+'<input type=file accept=".json" id=file hidden onchange="restore(this.files[0])"><small>Study references point to related Mometrix practice questions in your photos. Simple uses plain wording, Advanced uses exam wording with topic labels, and Exam uses formal wording alone.</small></aside></div></div>'}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.download='Series65-'+date()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 async function restore(f){if(!f)return;try{let data=await f.text();if(/[<>&\\]/.test(data)||data.length>3000000)throw 1;let x=JSON.parse(data);if(!x.stats||!x.daily||![x.saved,x.days,x.history].every(Array.isArray)||![0,1,2].includes(x.lang)||![x.daily,x.mock].filter(Boolean).every(r=>r.list.every(i=>ids.includes(i))&&r.list[r.pos]!=null&&r.order.length===r.list.length&&r.order.every(a=>a.length===4&&a.every(v=>[0,1,2,3].includes(v)))&&Number.isInteger(r.pos)&&r.answers))throw 1;if(confirm('Replace your synced progress with your backup?')){send('restore',x);load()}}catch{alert('Choose an unmodified Series 65 progress file.')}}
 function stop(){if(window.speechSynthesis)speechSynthesis.cancel();reading=false}
@@ -998,7 +1025,189 @@ let online=false,ready=false,busy=false,revision=0,target,transact,latest,owner,
 const badge=$('#sync'),gate=$('#gate'),note=$('#note'),queue=[]
 const copy=x=>JSON.parse(JSON.stringify(x)),empty=copy(state),sid=r=>r?.id??r?.start??null
 function syncLabel(){badge.textContent=failed?'Sync error':!online?'Offline':busy||queue.length?'Saving…':'Synced'}
+const ranks11=['Financial Rookie','Market Explorer','Investment Analyst','Portfolio Strategist','Wealth Manager','Investment Expert','Series 65 Master']
+const thresholds11=[[0,0,0,0],[5,1,0,0],[15,2,4,0],[35,3,10,2],[75,4,25,6],[125,4,50,15],[200,4,90,30]]
+const rate11=(c,n)=>n?Math.round(100*c/n)+'%':'—'
+function weak11(s){
+ let rows=sets9.map((set,t)=>{
+ let c=0,n=0
+ for(const i of set){let a=s.stats[i];if(a){c+=a.c;n+=a.n}}
+ return {t,n,score:n?c/n:2}
+ })
+ return rows.sort((a,b)=>a.score-b.score||a.n-b.n)[0].t
+}
+function challenge11(s,d){
+ return s.g11?.days[d]||{target:weak11(s),best:0,run:0,hits:[],c:0,n:0,master:0,recovered:0,reviews:0,kept:0}
+}
+function init11(s){
+ if(s.g11)return s.g11
+ let g=s.g11={days:{},wins:{},miss:{},reclaimed:{},bonus:0,best:0}
+ for(let [i,x] of Object.entries(s.stats)){
+ if(x.missed&&bank[i]&&Number.isFinite(x.due))g.miss[bank[i].base]=[+i,x.due+2]
+ }
+ return g
+}
+function missions11(s,d,m){
+ return [(s.counts?.[d]||0)>=15,m.best>=5,m.hits.length>=2]
+}
+function earned11(s,i,a,d,wasDue,wasMaster){
+ let g=s.g11,m=g.days[d],q=bank[i],ok=!a.help&&a.pick===0&&!a.wrong.length
+ if(!a.help){
+ m.n++;m.c+=+ok
+ let old=g.miss[q.base],now=dayNo(d)
+ let trial=old&&old[1]<=now&&old[0]!==i&&q.lv>=Math.min(5,bank[old[0]].lv+1)
+ if(wasDue||trial){m.reviews++;m.kept+=+ok}
+ if(!ok){
+ if(!old||now>=old[1])g.miss[q.base]=[i,now+3]
+ }else{
+ if(trial){
+ delete g.miss[q.base];g.reclaimed[q.base]=true;m.recovered++
+ if(q.lv>bank[old[0]].lv){g.bonus+=20;a.triple=true}
+ }
+ if(m.hits.length<2&&q.track===m.target&&!m.hits.includes(i))m.hits.push(i)
+ if(!wasMaster&&skill9(q.track,s).master&&!(g.first??={})[q.track]){
+ g.first[q.track]=true;m.master++;a.crown=true
+ }
+ }
+ }
+ m.run=ok?m.run+1:0;m.best=Math.max(m.best,m.run)
+ g.chain=ok?(g.chain||0)+1:0;g.best=Math.max(g.best,g.chain)
+ if(!m.prize&&missions11(s,d,m).every(Boolean)){g.bonus+=25;m.prize=true;a.prize=true}
+}
+function recovery11(exclude=[],limit=5){
+ const used=new Set(exclude),res=[],now=dayNo(date())
+ for(const [i,day] of Object.values(state.g11?.miss||{}).sort((a,b)=>a[1]-b[1])){
+ if(now<day||res.length>=limit)break
+ let q=bank[i],pool=sets9[q.track].filter(j=>j!==i&&!used.has(j)&&bank[j].base===q.base)
+ const cost=j=>{let l=bank[j].lv;return (l<Math.min(5,q.lv+1)?100:0)+Math.abs(l-q.lv-1)*5+(state.stats[j]?.n||0)}
+ if(pool.length){let j=shuffle(pool).sort((a,b)=>cost(a)-cost(b))[0];used.add(j);res.push(j)}
+ }
+ return res
+}
+function startRecovery11(){
+ const list=recovery11();if(list.length){dlg.close();practice(list,null,'Comeback practice')}
+}
+function mission11(){
+ let d=date(),m=challenge11(state,d),done=missions11(state,d,m)
+ let lines=['Complete '+Math.min(15,state.counts?.[d]||0)+' / 15 questions','First try, unaided · best streak '+Math.min(5,m.best)+' / 5',tracks9[m.target][0]+' · '+Math.min(2,m.hits.length)+' / 2 different first-try wins']
+ modal('Daily missions','<div class="stack">'+lines.map((x,j)=>'<div class="gLine '+(done[j]?'gDone':'')+'">'+(done[j]?'✓ ':'○ ')+x+'</div>').join('')+'<small>'+(m.prize?'✓ 25 bonus XP earned':'Complete all three for 25 bonus XP. Your first question of the day sets your focus using your weakest skills. Guided work counts toward your study goal.')+'</small>'+btn('Practice '+tracks9[m.target][0],'dlg.close();trackSet9('+m.target+')','primary')+recoverButton11()+'</div>')
+}
+function recoverButton11(){
+ const n=recovery11().length
+ return n?btn('↻ Comeback practice · '+n,'startRecovery11()','mint'):''
+}
+function stat11(streak){
+ let m=challenge11(state,date()),done=missions11(state,date(),m).filter(Boolean).length
+ return '<button class="stat stat11" onclick="mission11()" aria-label="Open daily missions, '+done+' of 3 complete">🔥 '+streak+'-day streak<br>⭐ '+xp11()+' XP<br><span>Missions '+done+'/3 ›</span></button>'
+}
+function xp11(){return Object.values(state.stats).reduce((sum,a)=>sum+a.c*10,0)+(state.g11?.bonus||0)}
+function unlocked11(t){let a=skill9(t);return !!state.g11?.wins[t]||a.c>=3&&a.levels.size>=2}
+function battles11(){
+ let rows=tracks9.map(([name],t)=>({name,t,on:unlocked11(t),won:state.g11?.wins[t]})).sort((a,b)=>Number(b.on)-Number(a.on)||Number(!!a.won)-Number(!!b.won))
+ modal('Boss battles','<p>Unlock each skill with 3 independent first-try wins across 2 levels. Beat it with 4 of 5 on your first try without help. You can always retry.</p><small>Locked skills open regular practice.</small><div class="stack">'+rows.map(({name,t,on,won})=>btn((won?'🏆 ':on?'⚔️ ':'🔒 ')+name+(won?' · '+won+'/5':on?'':' · Train'),'dlg.close();'+(on?'boss11('+t+')':'trackSet9('+t+')'),on?'mint':'')).join('')+'</div>')
+}
+function boss11(t){
+ if(!unlocked11(t))return
+ let pool=sets9[t].filter(i=>bank[i].lv>=3),list=[],seen=new Set()
+ let weight=i=>(state.practice?.list.includes(i)?100:0)+(state.stats[i]?.n||0)
+ pool=shuffle(pool).sort((a,b)=>weight(a)-weight(b))
+ for(let lv of [3,3,4,4,5]){
+ let rest=pool.filter(i=>!list.includes(i))
+ let cost=i=>Number(seen.has(bank[i].base))*6+Math.abs(bank[i].lv-lv)
+ let j=rest.sort((a,b)=>cost(a)-cost(b))[0];list.push(j);seen.add(bank[j].base)
+ }
+ practice(list,t,'⚔ '+tracks9[t][0])
+}
+function battleResult11(){
+ if(run.boss==null)return ''
+ let win=run.battleScore>=4
+ return '<div class="gLine '+(win?'gDone':'')+'">'+(win?'🏆 Boss defeated':'Keep training')+' · '+run.battleScore+'/5 independent first tries</div>'+btn('Battle again','boss11('+run.boss+')')
+}
+function championship11(){
+ const offset=(new Date().getDay()+6)%7
+ const week=n=>{
+ let a=[0,0,0,0,0,0,0],known=false
+ for(let j=0;j<7;j++){
+ let d=date(offset+n*7-j),m=state.g11?.days[d]
+ a[0]+=state.counts?.[d]||0
+ if(m){known=true;[m.c,m.n,m.master,m.recovered,m.kept,m.reviews].forEach((v,k)=>a[k+1]+=v)}
+ }
+ return [a[0],rate11(a[1],a[2]),known?a[3]:'—',known?a[4]:'—',rate11(a[5],a[6])]
+ }
+ let now=week(0),last=week(1)
+ return '<details><summary>🏁 Weekly championship</summary><table class=gTable><tr><th>Mon–Sun</th><th>Now</th><th>Last</th></tr>'+['Questions','First-try accuracy','New skills mastered','Comebacks','Retention'].map((x,i)=>'<tr><td>'+x+'</td><td>'+now[i]+'</td><td>'+last[i]+'</td></tr>').join('')+'</table><small>Beat last week’s marks. Detailed tracking starts with this update. A dash means no data.</small></details>'
+}
+function meter11(x){return '<div class=gMeter><i style="width:'+Math.min(100,Math.round(100*x))+'%"></i></div>'}
+function overview11(){
+ let skills=sets9.map((_,t)=>skill9(t)),g=state.g11||{},masters=skills.filter(x=>x.master).length
+ let distinct=0,advanced=0,math=0,areas=new Set(),tot=topics.map(()=>[0,0]),hard=0,hits=0
+ for(let [i,a] of Object.entries(state.stats)){
+ let q=bank[i];if(!q)continue
+ tot[q.t][0]+=a.c;tot[q.t][1]+=a.n
+ if(q.lv>=4){hard+=a.n;hits+=a.c}
+ if(a.c){distinct++;areas.add(q.t);if(q.lv>=4)advanced++;if(q.formula)math++}
+ }
+ let recent11=(state.recent||[]).slice(-50)
+ let acc11=recent11.length?Math.floor(recent11.reduce((sum,row)=>sum+row[1],0)*100/recent11.length):0
+ let achieved=[distinct,areas.size,advanced,masters,acc11]
+ let gates=thresholds11.map((r,j)=>[...r,[0,40,50,60,70,75,80][j]])
+ let level=gates.filter(row=>row.every((n,i)=>achieved[i]>=n)).length-1
+ let next=gates[level+1],labels=['different questions correct','exam areas','different L4–5 wins','mastered skills','recent accuracy (%)']
+ let current=next?next.map((n,i)=>n?'<div>'+achieved[i]+' / '+n+' '+labels[i]+meter11(achieved[i]/n)+'</div>':'').join(''):'All ranks earned.'
+ let badges=[['🧮','Human Calculator',math,25,'different math wins'],['🛡️','Risk Manager',+skills[7].master,1,'Risk & volatility mastered'],['🔥','Unstoppable',longest11(),14,'consecutive study days'],['🎯','Sharpshooter',g.best||0,10,'straight independent wins'],['🧠','Comeback King',Object.keys(g.reclaimed||{}).length,10,'different concepts recovered'],['👑','Bond King',[3,9,21].filter(t=>g.wins?.[t]).length,3,'bond battles won']]
+ let reviews=0,kept=0
+ for(let m of Object.values(g.days||{})){reviews+=m.reviews;kept+=m.kept}
+ let recent=(state.recent||[]).slice(-50),mock=state.history.find(h=>['Exam simulation','Mini mock','Coached mock','Quick check'].includes(h.title)&&/^\d+ \/ [1-9]\d*$/.test(h.score))
+ let factors=[['Recent accuracy',recent.reduce((s,r)=>s+r[1],0),recent.length,30],['Delayed reviews',kept,reviews,5],['Levels 4–5',hits,hard,5],['Latest timed score',...(mock?mock.score.split(' / ').map(Number):[0,0]),1],['Four-area balance',tot.reduce((s,[c,n])=>s+c/(n||1),0),4,4]]
+ let full=factors.every(([,c,n,min])=>n>=min)&&tot.every(x=>x[1]>=5)
+ let estimate=factors.reduce((s,[,c,n])=>s+c/(n||1),0)/5
+ return '<section class="card stack gHub"><div class="gRank"><small>RANK '+(level+1)+' / 7 · '+xp11()+' XP</small><h2>'+ranks11[level]+'</h2>'+meter11(next?next.reduce((s,n,i)=>s+Math.min(1,n?achieved[i]/n:1),0)/4:1)+'<details><summary>'+(next?'Next · '+ranks11[level+1]:'Top rank')+'</summary>'+current+'<small>Only independent first tries count. Accuracy uses up to 50 recent answers. Each question counts once toward coverage.</small></details></div>'+
+ '<details><summary>Exam readiness · '+(full?rate11(estimate,1):'Gathering data')+'</summary>'+(full?meter11(estimate):'')+factors.map(([x,c,n,min],i)=>'<p>'+x+' · '+(i===4&&!tot.every(x=>x[1])?'—':rate11(c,n))+(n<min?' ('+n+'/'+min+' samples)':'')+'</p>').join('')+'<small>Five equal parts. Requires 5 graded answers per area, 30 recent answers, 5 delayed checks, 5 advanced attempts and a timed score. This study estimate does not predict a pass.</small></details>'+
+ '<details><summary>🏅 Badges · '+badges.filter(b=>b[2]>=b[3]).length+'/6</summary><div class=gTiles>'+badges.map(([icon,name,n,target,text])=>'<div class="gLine '+(n>=target?'gDone':'')+'"><b>'+icon+' '+name+'</b><br><small>'+(n>=target?'✓ ':Math.min(target,n)+'/'+target+' ')+text+'</small></div>').join('')+'</div></details>'+
+ championship11()+
+ '<details><summary>Knowledge map · '+masters+'/41 mastered</summary><small>Tap a skill to practice. Color shows independent accuracy. A crown requires full mastery.</small><div class=gTiles>'+skills.map((a,t)=>btn(tracks9[t][0]+'<br><small>'+(a.master?'👑 Mastered':!a.n?'Unseen':rate11(a.c,a.n)+' · '+(a.c/a.n>=.8?'Strong':a.c/a.n>=.6?'Developing':'Needs work'))+'</small>','trackSet9('+t+')','tile11 '+(a.master?'gStar':!a.n?'':a.c/a.n>=.8?'gDone':a.c/a.n>=.6?'gMid':'gLow'))).join('')+'</div></details>'+
+ '<details><summary>⚡ Rewards & sound</summary><p>Earn 10 XP per independent first-try win. A different, harder question on a missed concept earns 30 XP total after three days. Level 5 reviews earn regular XP. Hints stay available.</p>'+btn('Reward sound · '+(sound11?'On':'Off'),'toggle11(this)')+'</details></section>'
+}
+function longest11(){
+ let best=0,n=0,last=-2
+ for(const d of [...new Set(state.days.map(dayNo))].sort((a,b)=>a-b)){n=d===last+1?n+1:1;best=Math.max(best,n);last=d}
+ return best
+}
+let sound11=false,audio11
+try{sound11=localStorage.getItem('dre65sound')==='on'}catch{}
+function toggle11(el){
+ sound11=!sound11;el.textContent='Reward sound · '+(sound11?'On':'Off')
+ try{localStorage.setItem('dre65sound',sound11?'on':'off')}catch{}
+ chime11()
+}
+function chime11(){
+ if(!sound11)return
+ try{
+ let ctx=audio11??=new (window.AudioContext||window.webkitAudioContext)()
+ ctx.resume();let o=ctx.createOscillator(),vol=ctx.createGain(),t=ctx.currentTime
+ o.frequency.setValueAtTime(720,t);o.frequency.exponentialRampToValueAtTime(1250,t+.1)
+ vol.gain.setValueAtTime(.035,t);vol.gain.exponentialRampToValueAtTime(.0001,t+.17)
+ o.connect(vol);vol.connect(ctx.destination);o.start(t);o.stop(t+.18)
+ }catch{}
+}
+function sparkle11(msg){
+ if(!document.createElement)return
+ let el=document.createElement('div');el.className='spark11';el.setAttribute('role','status');el.textContent=msg;document.body.append(el);setTimeout(()=>el.remove(),1750);chime11()
+}
+function cheer11(a){
+ if(!a?.done||run.end)return
+ let earned=(a.prize?25:0)+(a.help||a.wrong.length||a.pick!==0?0:a.triple?30:10)
+ let msg=a.prize?'🏅 All missions':a.crown?'👑 Skill mastered':a.triple?'⚡ Comeback ×3':state.counts[date()]===15?'🔥 Daily goal':''
+ if(msg||earned)sparkle11((msg+' '+(earned?'+'+earned+' XP':'')).trim())
+}
+
 function record(s,i,a,day){
+ let g=init11(s);g.days[day]??=challenge11(s,day)
+ const prior=skill9(bank[i].track,s).master,due=s.stats[i]?.due<=dayNo(day)
+ recordBase11(s,i,a,day)
+ earned11(s,i,a,day,due,prior)
+}
+function recordBase11(s,i,a,day){
  s.counts[day]=(s.counts[day]||0)+1
  if(a.help){s.guided=(s.guided||0)+1;s.lastGuided=[...(s.lastGuided||[]),i].slice(-15);if(!s.days.includes(day))s.days.push(day);return}
  const x=s.stats[i]??={n:0,c:0}
@@ -1006,7 +1215,7 @@ function record(s,i,a,day){
  rank9(s,i,!x.missed);schedule(s,i,!x.missed,day);if(!s.days.includes(day))s.days.push(day)
 }
 // Reapply each intent to the newest server version, including on Firebase transaction retries.
-function upgrade(s){
+function upgrade(s){init11(s);
  migrateGoals(s)
  if(!s.v4){
  s.v4=true
@@ -1062,7 +1271,11 @@ function apply(s,o){
      if(r.strict){a.done=true;a.ok=a.pick===0;if(a.pick!=null)record(s,i,a,day)}else if(r.end&&!a.done){a.done=true;a.pick=null;a.ok=false;if(a.wrong.length)record(s,i,a,day)}
      if(!a.help&&!r.unscored?.includes(i)){total++;if(a.pick===0&&!a.wrong.length)count++}
    })
-   r.score=total?count+' / '+total:'Guided only';s.history.unshift({title:r.title,score:r.score,day});return s
+   if(r.boss!=null){
+ r.battleScore=count
+ if(count>=4)s.g11.wins[r.boss]=Math.max(count,s.g11.wins[r.boss]||0)
+ }
+ r.score=total?count+' / '+total:'Guided only';s.history.unshift({title:r.title,score:r.score,day});return s
  }
  if(kind==='move'){if(v<r.list.length&&r.pos===p&&(r.end||r.answers[p]?.done)){
  if(!r.end&&o.i&&r.list[v]===o.i.old&&!r.answers[v]&&!r.list.includes(o.i.newId)&&!r.reserve?.includes(o.i.newId)){r.list[v]=o.i.newId;r.order[v]=o.i.order}
@@ -1127,14 +1340,14 @@ async function flush(){
  finally{busy=false;syncLabel();if(!failed&&queue.length)flush()}
 }
 function conflict(msg){failed=true;syncLabel();modal('Sync paused','<p>'+msg+'</p>'+btn('Download local backup','backup()')+btn('Reload from Firebase','location.reload()','primary'));dlg.querySelector('.spread button').remove();dlg.oncancel=e=>e.preventDefault()}
-function account(){modal('Study account','<p id="who"></p><b>Live sync · v9</b><p>Open the same session on both devices to follow along. Tabs stay independent. If you both submit the same attempt, the first submission saved counts. Wait for Synced before closing a tab.</p>'+btn('Sign out','logout()'));$('#who').textContent=owner.email}
+function account(){modal('Study account','<p id="who"></p><b>Live sync · v11</b><p>Open the same session on both devices to follow along. Tabs stay independent. If you both submit the same attempt, the first submission saved counts. Wait for Synced before closing a tab.</p>'+btn('Sign out','logout()'));$('#who').textContent=owner.email}
 async function logout(){if(busy||queue.length||failed)return alert('Wait for sync or make a backup first.');await signOutNow();location.reload()}
 addEventListener('beforeunload',e=>{if(busy||queue.length||failed){e.preventDefault();e.returnValue=''}})
 function pick(v){send('pick',v);draw()}
 function confidence(v){send('confidence',v);draw()}
 function language(v){send('lang',v);draw()}
 function mark(i){send('bookmark',!state.saved.includes(i),null,i);draw()}
-function submit(){let a=run.answers[run.pos];if(a?.pick==null||a.done)return;send('submit',a.pick);draw();main.querySelector('.actions').scrollIntoView({block:'nearest'})}
+function submit(){let a=run.answers[run.pos];if(a?.pick==null||a.done)return;send('submit',a.pick);draw();cheer11(run.answers[run.pos]);main.querySelector('.actions').scrollIntoView({block:'nearest'})}
 function move(n){stop();if(run.pos+n>=run.list.length)return run.end?mapExam():finish()
 let next=Math.max(0,run.pos+n),swap=null
 if(!run.end&&n===1&&!run.answers[next]){
@@ -1145,17 +1358,17 @@ if(!run.end&&n===1&&!run.answers[next]){
  }
 }
 send('move',next,currentKey(),swap);draw();scrollTo(0,0)}
-function finish(){if(run.done)return;dlg.close();stop();send('finish');draw();scrollTo(0,0)}
+function finish(){if(run.done)return;dlg.close();stop();send('finish');draw();if(run.battleScore>=4)sparkle11('🏆 Boss defeated!');scrollTo(0,0)}
 function begin(j){
  let m=makeTest(j)
  send('start',m,'mock');run=state.mock;draw();scrollTo(0,0)
 }
 function clearMock(){send('start',null,'mock');run=null;draw()}
-function practice(list){
+function practice(list,boss=null,title='Practice'){
  if(!list.length)return
  if(state.practice&&!state.practice.done&&!confirm('Start a new practice set? Your graded answers are saved, but this replaces the unfinished set on both devices.'))return
- const fresh=session(list,'Practice')
- if(filter>=100&&list.every(i=>bank[i].track===filter-100)&&!search)fresh.area=filter-100
+ const fresh=session(list,title);if(boss!=null)fresh.boss=boss
+ if(boss==null&&title==='Practice'&&filter>=100&&list.every(i=>bank[i].track===filter-100)&&!search)fresh.area=filter-100
  send('start',fresh,'practice')
  resumePractice()
 }
