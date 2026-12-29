@@ -27,6 +27,10 @@
 .odds9>div,.bars9>div{margin-block:4px}.odds9 span,.bars9 span{min-width:78px;font-weight:700}.odds9 i{gap:3px;flex-wrap:wrap}.odds9 b{font-style:normal;font-size:13px;display:grid;place-items:center;height:16px;width:16px;border-radius:50%;color:white}.win9{background:#07644c}.loss9{background:#ba3d32}
 .bars9 i{flex:1;background:#fff;border-radius:8px;overflow:hidden}.bars9 b{display:block;height:9px}.bars9 strong{min-width:56px;text-align:right}
 .links9{margin-block:9px;flex-wrap:wrap}.links9 button{flex:1;padding:6px;font-size:14px;line-height:1.2;min-height:42px;color:#331b91}.links9 button:last-child{background:#efeaff}.crumb{overflow-wrap:anywhere}select{max-width:100%}
+
+.keys,.keys button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.keys button{min-height:44px;transition:none}
+.keys button:active{filter:brightness(.84);box-shadow:inset 0 0 0 2px #4620de}
 </style>
 <section id="gate" style="max-width:440px;margin:10vh auto;padding:15px"><form id="login" class="card stack"><h1>Series 65 Mastery</h1><p>Sign in to continue studying.</p><label>Email<input id=email class=wide type=email autocomplete=username required></label><label>Password<input class=wide id=pass type=password autocomplete=current-password required></label><button class=primary disabled id=enter>Sign in</button><small role=status id=note>Connecting…</small><button id=switch type=button hidden onclick="logout()">Change account</button></form></section><div id=study hidden><header><div><strong>Series 65 Mastery</strong><nav></nav><button id=sync onclick="account()">Loading…</button></div></header>
 <div class=hero><div id=banner></div></div><main></main><dialog></dialog>
