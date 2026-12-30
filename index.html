@@ -76,6 +76,23 @@ body:has(.arc12) .hero{display:none}
 @media(prefers-reduced-motion:no-preference){.build12{animation:grow12 .45s ease-out;transform-origin:bottom}.firm12 circle[opacity]{animation:stars12 2.8s alternate infinite}.tiles12 button:active{transform:scale(.97)}}
 @keyframes grow12{from{transform:translateY(12px);opacity:.6}}
 @keyframes stars12{to{opacity:.95}}
+dialog:has(#panel13){padding:14px;max-height:94dvh}
+#panel13[hidden],#list13[hidden]{display:none}
+#panel13{gap:7px}
+.top13,.entry13{display:flex;gap:6px}
+.top13 button,.entry13 button{padding:6px 10px;min-width:44px;touch-action:manipulation}
+#hist13,.entry13 button:first-child{flex:1;text-align:left;min-width:0;color:#3921b4}
+#screen13{background:#f3f2fc;padding:9px;border-radius:12px;border:1px solid #d7d2f1}
+#exp13{display:block;text-align:right;resize:none;background:none;outline:none;border:0;width:100%;font:500 21px/1.3 system-ui;color:inherit;caret-color:#3c1ce3;overflow-wrap:anywhere;word-break:break-all}
+#screen13:focus-within{border-color:#715dec}
+#res13{padding:2px 3px;background:none;font:bold 26px/1.25 system-ui;color:#3216be;overflow-wrap:anywhere}
+#res13.pending13{font-size:16px;line-height:32px;color:#615b7b}
+#panel13 .keys button{font-size:19px;padding:5px;min-height:clamp(44px,6dvh,54px)}
+#msg13{font-size:12px;text-align:center}
+#list13{max-height:68dvh;overflow:auto}
+#list13 p{margin:10px 0}.entry13{margin-bottom:7px}
+.entry13 span,.entry13 strong{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.entry13 span{font-weight:500;color:#34324c}
+@media(max-height:670px){dialog:has(#panel13){padding:9px;max-height:98dvh}#panel13,.keys{gap:4px}#screen13{padding:4px}}
 </style>
 <section id="gate" style="max-width:440px;margin:10vh auto;padding:15px"><form id="login" class="card stack"><h1>Series 65 Mastery</h1><p>Sign in to continue studying.</p><label>Email<input id=email class=wide type=email autocomplete=username required></label><label>Password<input class=wide id=pass type=password autocomplete=current-password required></label><button class=primary disabled id=enter>Sign in</button><small role=status id=note>Connecting…</small><button id=switch type=button hidden onclick="logout()">Change account</button></form></section><div id=study hidden><header><div><strong>Series 65 Mastery</strong><nav></nav><button id=sync onclick="account()">Loading…</button></div></header>
 <div class=hero><div id=banner></div></div><main></main><dialog></dialog>
@@ -1041,16 +1058,157 @@ function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(n
 async function restore(f){if(!f)return;try{let data=await f.text();if(/[<>&\\]/.test(data)||data.length>3000000)throw 1;let x=JSON.parse(data);if(!x.stats||!x.daily||![x.saved,x.days,x.history].every(Array.isArray)||![0,1,2].includes(x.lang)||![x.daily,x.mock].filter(Boolean).every(r=>r.list.every(i=>ids.includes(i))&&r.list[r.pos]!=null&&r.order.length===r.list.length&&r.order.every(a=>a.length===4&&a.every(v=>[0,1,2,3].includes(v)))&&Number.isInteger(r.pos)&&r.answers))throw 1;if(confirm('Replace your synced progress with your backup?')){send('restore',x);load()}}catch{alert('Choose an unmodified Series 65 progress file.')}}
 function stop(){if(window.speechSynthesis)speechSynthesis.cancel();reading=false}
 function speak(){if(!window.speechSynthesis)return modal('Read aloud','Speech is unavailable in this browser.');if(reading){stop();return}let q=bank[run.list[run.pos]],u=new SpeechSynthesisUtterance((run.end||state.lang?q.e:q.s)+'. '+run.order[run.pos].map((x,j)=>letters[j]+'. '+q.a[x]).join('. '));u.lang='en-US';u.rate=.93;reading=true;u.onend=u.onerror=()=>reading=false;speechSynthesis.speak(u)}
-let num='0',acc=null,op='',fresh=false
-function calc(){modal('Calculator','<output>'+num+'</output><div class=keys>'+['AC','⌫','%','÷',7,8,9,'×',4,5,6,'−',1,2,3,'+',0,'.','±','='].map((v,j)=>btn(v,'press(this.textContent)',j===19?'primary':j%4===3?'mint':'')).join('')+'</div>')}
-function press(v){if(num==='Error'){num='0';op='';acc=null;fresh=false}
-if(v==='AC'){num='0';op='';acc=null;fresh=false}
-else if(v==='⌫')num=num.slice(0,-1)||'0'
-else if(v==='±')num=String(-Number(num))
-else if(v==='%')num=String(Number(num)/100)
-else if('÷×−+='.includes(v)){let x=Number(num);if(op&&!fresh)x=op==='+'?acc+x:op==='−'?acc-x:op==='×'?acc*x:acc/x;acc=x;num=Number.isFinite(x)?String(+x.toPrecision(12)):'Error';op=v==='='?'':v;fresh=true}
-else{if(fresh)num='0';fresh=false;if(v==='.'&&!num.includes('.'))num+='.';else if(v!=='.'&&num.length<15)num=num==='0'?v:num+v}
-$('output').textContent=num}
+// Calculator grammar. History stores only expressions, never executable code.
+function solve13(text){
+ let s=text.replace(/−/g,'-').replace(/×/g,'*').replace(/÷/g,'/').trim(),p=0
+ if(!s||s.length>500)throw Error('Enter a calculation')
+ const skip=()=>{while(/\s/.test(s[p]||''))p++}
+ function eat(x){skip();if(s[p]===x){p++;return true}return false}
+ function atom(){
+  let n
+  if(eat('(')){
+   n=sum()
+   if(!eat(')'))throw Error('Close the parentheses')
+  }else{
+   let match=s.slice(p).match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/)
+   if(!match)throw Error('Enter a number')
+   p+=match[0].length;n=Number(match[0])
+  }
+  if(eat('%'))n/=100
+  if(eat('^'))n=n**signed()
+  return n
+ }
+ function signed(){return eat('-')?-signed():eat('+')?signed():atom()}
+ function product(){
+  let n=signed()
+  for(;;){
+   if(eat('*')||s[p]==='(')n*=signed()
+   else if(eat('/')){let d=signed();if(!d)throw Error('Cannot divide by zero');n/=d}
+   else return n
+  }
+ }
+ function sum(){
+  let n=product()
+  for(;;){if(eat('+'))n+=product();else if(eat('-'))n-=product();else return n}
+ }
+ let n=sum();skip()
+ if(p!==s.length)throw Error('Check the expression')
+ if(!Number.isFinite(n))throw Error('Outside range')
+ return String(+n.toPrecision(14))
+}
+function pretty13(n){return /e/i.test(n)?n:Number(n).toLocaleString('en-US',{maximumFractionDigits:20})}
+function log13(s,v){
+ let list=s.calc13??=[]
+ if(v.action==='clear'){s.calc13=list.filter(x=>!v.ids.includes(x.id));return s}
+ let j=list.findIndex(x=>x.id===v.id)
+ if(v.action==='delete'){if(j>=0)list.splice(j,1);return s}
+ if(j>=0)list.splice(j,1)
+ list.unshift({id:v.id,text:v.text})
+ if(list.length>50)list.length=50
+ return s
+}
+let draft13='',edit13=null,final13='',caret13=0
+function calc(){
+ let buttons=['AC','(',')','⌫','±','%','^','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','↵','=']
+ modal('Calculator','<div class="stack" id="panel13"><div class="top13"><button onclick="history13()" id="hist13"></button><button onclick="press(\'←\')" aria-label="Move left">←</button><button onclick="press(\'→\')" aria-label="Move right">→</button></div><div id="screen13"><textarea id="exp13" aria-label="Calculation" inputmode="none" spellcheck="false" autocapitalize="off" maxlength="500" placeholder="0" rows="2"></textarea><output id="res13" aria-live="polite"></output></div><div class="keys">'+buttons.map((x,i)=>'<button type="button" class="'+(x==='='?'primary':i%4===3?'mint':'')+'" aria-label="'+({'↵':'New line','⌫':'Backspace','^':'Power','±':'Change sign','AC':'Clear expression'}[x]||x)+'" onclick="press(this.textContent)">'+x+'</button>').join('')+'</div><small id="msg13"></small></div><div id="list13" hidden></div>')
+ let el=$('#exp13');el.value=draft13
+ el.setSelectionRange(caret13,caret13)
+ el.oninput=()=>{
+  let pos=el.selectionStart,clean=t=>t.replace(/\*/g,'×').replace(/\//g,'÷').replace(/-/g,'−').replace(/[^0-9eE.+−×÷()%\s^]/g,'')
+  let next=clean(el.value),c=clean(el.value.slice(0,pos)).length
+  if(next!==el.value){el.value=next;el.setSelectionRange(c,c)}
+  draft13=next;caret13=c;final13='';live13()
+ }
+ el.onpaste=e=>{
+  let raw=e.clipboardData?.getData('text/plain')
+  if(raw==null)return
+  e.preventDefault()
+  let x=raw.replace(/[$,]/g,'').replace(/\*/g,'×').replace(/\//g,'÷').replace(/-/g,'−')
+  if(/[^0-9eE.+−×÷()%\s^]/.test(x)){$('#msg13').textContent='Paste numbers and math symbols only.';return}
+  if(final13)press('AC')
+  press(x)
+ }
+ el.onkeydown=e=>{
+  if(e.key.startsWith('Arrow')||e.key==='Home'||e.key==='End'){final13='';live13()}
+  if(e.key==='Enter'&&!e.shiftKey||e.key==='='){e.preventDefault();press('=')}
+  else if(final13&&/^[0-9.(]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();press(e.key)}
+ }
+ el.onclick=()=>{final13='';caret13=el.selectionStart;live13()}
+ $('#panel13').onmousedown=e=>{if(e.target.tagName==='BUTTON')e.preventDefault()}
+ live13()
+ el.focus({preventScroll:true})
+}
+function live13(){
+ let out=$('#res13'),msg=$('#msg13')
+ $('#hist13').textContent='History · '+(state.calc13?.length||0)
+ msg.textContent=edit13?'Editing history · = updates this entry · AC cancels':final13?'Saved · Tap the expression to revise it':'= saves · ↵ adds a line · % divides by 100'
+ try{
+ let n=solve13(draft13)
+ out.textContent='= '+pretty13(n)
+ out.className=''
+ return n
+ }catch(e){out.textContent=draft13?e.message:'0';out.className='pending13';return ''}
+}
+function press(v){
+ const el=$('#exp13')
+ let l=el.selectionStart,h=el.selectionEnd,t=el.value
+ if(v==='='){
+  let n=live13()
+  if(!n||final13)return
+  send('calc13',{id:edit13||crypto.randomUUID(),text:t,action:'save'},'calculator')
+  edit13=null;final13=n;live13();return
+ }
+ if(v==='AC'){edit13=null;t='';v='';l=h=0}
+ else if(v==='←'||v==='→'){l=h=Math.max(0,Math.min(t.length,v==='←'?l-1:h+1));v=''}
+ else if(v==='⌫'){if(l===h&&l)l--;v=''}
+ else{
+  if(final13){
+   t=/^[0-9.(]$/.test(v)?'':final13.replace(/-/g,'−')
+   if(v==='^'&&t.startsWith('−'))t='('+t+')'
+   l=h=t.length
+  }
+  if(v==='↵')v='\n'
+  if(v==='±'){
+   let left=t.slice(0,l)
+   if(l===h&&left.endsWith(')')){
+    let depth=1;l--
+    while(l&&depth){let c=t[--l];depth+=c===')'?1:c==='('?-1:0}
+   }else if(l===h)l-=(left.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+−]?\d+)?%?$/)?.[0].length||0)
+   let x=t.slice(l,h)
+   if(l&&t[l-1]==='−'&&(l===1||/[+−×÷^(]/.test(t[l-2]))){l--;v=x}
+   else v='−'+(x&&/[+×÷−]/.test(x)&&!x.startsWith('(')?'('+x+')':x)
+  }
+ }
+ let value=t.slice(0,l)+v+t.slice(h)
+ if(value.length>500)return
+ final13='';draft13=el.value=value;caret13=l+v.length
+ el.focus({preventScroll:true});el.setSelectionRange(caret13,caret13)
+ if(caret13===value.length)el.scrollTop=el.scrollHeight
+ live13()
+}
+function history13(open=true){
+ const box=$('#list13'),list=state.calc13||[]
+ $('#panel13').hidden=open;box.hidden=!open
+ if(!open){live13();return}
+ box.innerHTML='<div class="flex spread">'+btn('‹ Keypad','history13(false)')+(list.length?btn('Clear history','clear13()'):'')+'</div><p><small>Last 50 saved calculations · Tap to edit, then press = to update.</small></p>'
+ if(!list.length)box.insertAdjacentHTML('beforeend','<p>No calculations saved yet.</p>')
+ for(let item of list){
+  let line=document.createElement('div'),entry=document.createElement('button'),remove=document.createElement('button')
+  line.className='entry13'
+  let expr=document.createElement('span'),ans=document.createElement('strong')
+  expr.textContent=item.text
+  try{ans.textContent='= '+pretty13(solve13(item.text))}catch{continue}
+  entry.append(expr,ans);entry.onclick=()=>{edit13=item.id;draft13=item.text;caret13=draft13.length;final13='';calc()}
+  remove.textContent='×';remove.setAttribute('aria-label','Delete '+item.text)
+  remove.onclick=()=>{send('calc13',{action:'delete',id:item.id},'calculator');if(edit13===item.id)edit13=null;history13()}
+  line.append(entry,remove);box.append(line)
+ }
+}
+function clear13(){
+ if(!confirm('Clear calculator history on all synced devices?'))return
+ send('calc13',{action:'clear',ids:state.calc13.map(x=>x.id)},'calculator')
+ edit13=null;final13='';history13()
+}
 let online=false,ready=false,busy=false,revision=0,target,transact,latest,owner,signOutNow,failed=false
 const badge=$('#sync'),gate=$('#gate'),note=$('#note'),queue=[]
 const copy=x=>JSON.parse(JSON.stringify(x)),empty=copy(state),sid=r=>r?.id??r?.start??null
@@ -1263,6 +1421,7 @@ function upgrade(s){init11(s);init12(s);
 function apply(s,o){
  upgrade(s)
  const {kind,k,v,p,day}=o,r=s[k]
+ if(kind==='calc13')return log13(s,v)
  if(kind==='game12')return action12(s,o)
  if(kind==='restore')return upgrade(copy(v))
  if(kind==='lang'){s.lang=v;return s}
@@ -1336,6 +1495,10 @@ function refresh(){
  const prior=run
  run=prior?.back?state.side:route===0?state.daily:route===2?state.mock:route===1&&prior?state.practice:null
  if(sid(prior)!==sid(run)||prior?.list[prior.pos]!==run?.list[run.pos]||prior?.pos!==run?.pos||prior?.done!==run?.done){stop();if(dlg.open&&!dlg.querySelector('output'))dlg.close();scrollTo(0,0)}
+ if(dlg.open&&dlg.querySelector('#exp13')){
+ if(!$('#list13').hidden)history13()
+ else live13()
+ }
  const field=document.activeElement,typing=field?.type==='search',caret=typing?field.selectionStart:0
  const details=Array.from(document.querySelectorAll('details')).map(d=>d.open)
  draw()
