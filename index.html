@@ -46,6 +46,36 @@ button.stat11{background:none;border:0;border-left:1px solid #64628a;border-radi
 @media(prefers-reduced-motion:no-preference){.spark11{animation:rise11 1.75s both}.gMeter i{animation:fill11 .45s;transform-origin:left}}
 @keyframes rise11{0%{opacity:0;transform:translate(-50%,8px) scale(.85)}15%,70%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-22px)}}
 @keyframes fill11{from{transform:scaleX(0)}}
+body:has(.arc12) .hero{display:none}
+.arc12{max-width:880px;margin:auto;gap:12px;min-width:0}
+.arc12 button{touch-action:manipulation;min-width:0;overflow-wrap:anywhere}
+.arc12 section{min-width:0}
+.arc12 .card{max-width:580px;width:100%;margin:auto;gap:10px}
+.arc12 summary{cursor:pointer;padding:8px 0;font-weight:700}
+.arc12 details p{margin:8px 0;font-size:14px}
+.layout12{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.firm12{background:#101039;color:white;border-radius:19px;overflow:hidden;box-shadow:0 6px 18px #22154220}
+.firm12 svg{width:100%;display:block}
+.firm12>div{padding:10px 16px}.firm12 small{display:block;color:#dfdefe}.firm12 strong{font-size:19px}
+.tiles12{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.tiles12 button{padding:13px 10px;text-align:left;border:1px solid #dddde9;box-shadow:0 2px 5px #22154208;font-size:15px}
+.tiles12 button:hover,.map12 button:hover{border-color:#663ad9}
+.tiles12 span{display:block;font-size:22px}
+.tiles12 small,.map12 small{display:block;font-size:12px;font-weight:500}
+.tiles12 i{display:block;height:15px;border-radius:8px;margin-bottom:5px}
+.ribbon12{display:flex;justify-content:space-between;gap:3px}
+.ribbon12>*{flex:1;padding:6px 0;border-radius:10px;text-align:center;font-size:14px}
+.map12{display:grid;position:relative;gap:8px;background:linear-gradient(90deg,transparent 49%,#c8bef8 49% 51%,transparent 51%)}
+.map12 button{display:flex;align-items:center;gap:10px;text-align:left;width:91%;padding:8px;font-size:15px}
+.map12 button:nth-child(even){margin-left:auto}.map12 span{flex:1}
+.map12 b{padding:6px;border-radius:30px;background:#ece9fc;color:#3821ad}
+.arc12 .choice12{min-height:53px;text-align:left}.arc12 .gLine{font-size:16px}.arc12 .gLine p{margin:6px 0}
+.hp12{background:#240f39;color:white;padding:9px 14px;border-radius:12px;font-size:14px}
+.hp12 .gMeter i{background:linear-gradient(90deg,#ff675b,#ffb365)}
+@media(max-width:730px){.layout12{grid-template-columns:1fr;gap:9px}.arc12{gap:8px}.tiles12 button{font-size:14px;padding:8px}.tiles12 span{float:left;margin-right:7px;font-size:17px}.tiles12 small{font-size:11px;clear:both}.firm12 svg{height:min(36vw,158px)}.firm12>div{padding:6px 12px}.firm12 strong{font-size:16px}.firm12 small{font-size:12px}.arc12 .card{padding:13px}}
+@media(prefers-reduced-motion:no-preference){.build12{animation:grow12 .45s ease-out;transform-origin:bottom}.firm12 circle[opacity]{animation:stars12 2.8s alternate infinite}.tiles12 button:active{transform:scale(.97)}}
+@keyframes grow12{from{transform:translateY(12px);opacity:.6}}
+@keyframes stars12{to{opacity:.95}}
 </style>
 <section id="gate" style="max-width:440px;margin:10vh auto;padding:15px"><form id="login" class="card stack"><h1>Series 65 Mastery</h1><p>Sign in to continue studying.</p><label>Email<input id=email class=wide type=email autocomplete=username required></label><label>Password<input class=wide id=pass type=password autocomplete=current-password required></label><button class=primary disabled id=enter>Sign in</button><small role=status id=note>Connecting…</small><button id=switch type=button hidden onclick="logout()">Change account</button></form></section><div id=study hidden><header><div><strong>Series 65 Mastery</strong><nav></nav><button id=sync onclick="account()">Loading…</button></div></header>
 <div class=hero><div id=banner></div></div><main></main><dialog></dialog>
@@ -707,7 +737,7 @@ function formulaLab(){
 function formSet(i){dlg.close();practice(balanced(ids.filter(j=>bank[j].formula&&(i<0||bank[j].base===i)),i<0?10:5))}
 let page=0
 function library(){
- main.innerHTML='<section class="card stack"><div class="flex spread"><h2>Study Library</h2><b>'+bank.length+' questions</b></div><div class="flex wrap">'+btn('⚔ Boss battles','battles11()','mint')+recoverButton11()+'</div>'+(state.side&&!state.side.answers[0]?.done?btn('Resume similar question','openSide9()'):'')+(state.practice&&!state.practice.done?btn('Resume practice · '+(state.practice.pos+1)+' of '+state.practice.list.length,'resumePractice()','primary'):'')+'<div class="flex wrap">'+btn('Random mix','extraSet(15)','mint')+btn('Bonds','filter=-6;page=0;search=String();library()',filter===-6?'active':'')+btn('Formula training','formulaLab()','mint')+btn('Due today · '+due().length,'filter=-5;page=0;search=\'\';library()','gold')+'</div><div class="flex wrap">'+['All','Saved','Missed','Low confidence'].map((v,j)=>btn(v,'page=0;filter='+(-1-j)+';library()',filter===-1-j?'active':'')).join('')+'</div><select aria-label="Topic" onchange="page=0;filter=+this.value;library()"><option value="-1">All topics</option>'+topics.map((v,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+v+'</option>').join('')+'</select>'+trackMenu9()+'<input type=search placeholder="Search questions or concepts" oninput="page=0;search=this.value;cards()"><div id=cards class=stack></div></section>'
+ main.innerHTML='<section class="card stack"><div class="flex spread"><h2>Study Library</h2><b>'+bank.length+' questions</b></div><div class="flex wrap">'+btn('🎮 Game Mode','location.hash=&quot;#game&quot;','primary')+btn('⚔ Boss battles','battles11()','mint')+recoverButton11()+'</div>'+(state.side&&!state.side.answers[0]?.done?btn('Resume similar question','openSide9()'):'')+(state.practice&&!state.practice.done?btn('Resume practice · '+(state.practice.pos+1)+' of '+state.practice.list.length,'resumePractice()','primary'):'')+'<div class="flex wrap">'+btn('Random mix','extraSet(15)','mint')+btn('Bonds','filter=-6;page=0;search=String();library()',filter===-6?'active':'')+btn('Formula training','formulaLab()','mint')+btn('Due today · '+due().length,'filter=-5;page=0;search=\'\';library()','gold')+'</div><div class="flex wrap">'+['All','Saved','Missed','Low confidence'].map((v,j)=>btn(v,'page=0;filter='+(-1-j)+';library()',filter===-1-j?'active':'')).join('')+'</div><select aria-label="Topic" onchange="page=0;filter=+this.value;library()"><option value="-1">All topics</option>'+topics.map((v,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+v+'</option>').join('')+'</select>'+trackMenu9()+'<input type=search placeholder="Search questions or concepts" oninput="page=0;search=this.value;cards()"><div id=cards class=stack></div></section>'
  main.querySelector('input').value=search;cards()
 }
 let matches
@@ -777,7 +807,7 @@ const icon=(path,fill='none')=>'<svg width="22" height="22" viewBox="0 0 24 24" 
 const calcIcon=icon('M5 2h14v20H5z M8 6h8 M9 11h.2 M15 11h.2 M9 15h.2 M15 15h.2 M9 18h.2 M15 18h.2'),sound=icon('M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 5q7 7 0 14')
 const art='<svg viewBox="0 0 300 133"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#53ffca"/><stop offset="1" stop-color="#087d80"/></linearGradient><linearGradient id="c"><stop stop-color="#be6500"/><stop offset=".35" stop-color="#ffe77a"/><stop offset="1" stop-color="#ee9300"/></linearGradient></defs>'+[0,1,2,3].map(i=>'<rect fill="url(#g)" rx="4" x="'+(138+i*37)+'" y="'+(98-i*20)+'" width="25" height="'+(27+i*20)+'"/>').join('')+'<path d="M0 113 Q167 97 271 12 L251 16 M271 12 l-5 19" fill="none" stroke="#54f5c1" stroke-width="4"/>'+[0,1].map(k=>Array.from({length:4+3*k},(_,i)=>'<g transform="translate('+(88+k*45)+' '+(120-i*6)+')"><rect y="-5" x="-23" width="46" height="7" fill="url(#c)"/><ellipse cy="-5" rx="23" ry="5" fill="#ffce46" stroke="#fff08d"/></g>').join('')).join('')+'</svg>'
 function go(i){let h='#'+routes[i];if(location.hash===h)load();else location.hash=h}
-function load(){if(!ready)return;freshOpen();daily();filter=location.hash==='#library'&&route===3?filter:-1;stop();dlg.close();route=Math.max(0,routes.indexOf(location.hash.slice(1)));run=route===0?daily():route===2?state.mock:null;if(location.hash==='#similar'&&state.side){route=1;run=state.side}draw();scrollTo(0,0)}
+function load(){if(!ready)return;if(location.hash==='#game'){stop();daily();dlg.close();route=1;run=null;screen12=0;draw();scrollTo(0,0);return}freshOpen();daily();filter=location.hash==='#library'&&route===3?filter:-1;stop();dlg.close();route=Math.max(0,routes.indexOf(location.hash.slice(1)));run=route===0?daily():route===2?state.mock:null;if(location.hash==='#similar'&&state.side){route=1;run=state.side}draw();scrollTo(0,0)}
 onhashchange=load
 function draw(){
 let prev11=Array.from(document.querySelectorAll('.meterTrack>div')).map(el=>el.style.width)
@@ -787,7 +817,7 @@ let streak=0,k=state.days.includes(date())?0:1;while(state.days.includes(date(k+
 let d=run||state.daily||daily(),n=Object.values(d.answers).filter(a=>d.strict?a.pick!=null:a.wrong.length>0||a.done&&a.pick!=null).length,p=Math.round(n/d.list.length*100)
 $('#banner').innerHTML=(run?.end?'<section><h1>'+(run&&run.done?'Session complete!':run&&run.end?'Timed practice':'Keep going, Dre!')+'</h1><small>'+n+' of '+d.list.length+' answered'+'</small><div class="flex"><div class=bar><b style="width:'+p+'%"></b></div><b>'+p+'%</b></div></section>':meters())+(!run?.end?stat11(streak):'<div class=stat>'+(run&&run.end&&!run.done?'<div id=timer></div>':'🔥 '+streak+'-day streak<br>')+'⭐ '+xp11()+' XP</div>')+art
 if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.meterTrack>div').forEach((el,j)=>{if(prev11[j]&&prev11[j]!==el.style.width)el.animate?.([{width:prev11[j]},{width:el.style.width}],{duration:320})})
-if(run)run.done?results():question();else [null,library,exams,progress][route]()
+if(location.hash==='#game'&&!run&&route===1)render12();else if(run)run.done?results():question();else [null,library,exams,progress][route]()
 if(run?.back)main.innerHTML=btn('← Back to '+(run.back==='daily'?'Daily 15':'practice'),'back9()')+main.innerHTML
 if(route===0&&run&&!run.done)main.innerHTML=goalBar()+main.innerHTML
 if(temporary)main.insertAdjacentHTML('afterbegin','<p class="notice gold">Storage unavailable. Export your progress before leaving.</p>')
@@ -987,7 +1017,7 @@ let menu='<select aria-label="Question language" onchange="language(+this.value)
 main.innerHTML='<div class=grid><section class="card stack"><div class="flex spread head"><h2>'+(r.boss!=null?'⚔ Boss ':'Question ')+(r.pos+1)+' of '+r.list.length+'</h2><div class=flex><small>'+(r.strict?'Exam':a.done?'Reviewed':'Attempt '+Math.min(2,a.wrong.length+1)+' of 2')+'</small><button class="icon flag" aria-label="Bookmark" aria-pressed="'+saved+'" onclick="mark('+i+')">'+icon('M6 3h12v18l-6-4-6 4z',saved?'currentColor':'none')+'</button></div></div>'+
 '<div class="mobile tools">'+(exam?'':menu)+tools+'</div>'+
 (exam?'':'<div class=crumb>'+topics[q.t]+' / '+q.name+' · L'+q.lv+'</div>')+
-'<div class=stem>'+(exam?'':'<button class="askInfo" type="button" aria-label="Explain this question" aria-haspopup="dialog" onclick="explainStem()">'+icon('M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20 M12 11v6 M12 7h.01')+'</button>')+(lang?q.e:q.s)+'</div>'+(a.help?'<small>Guided · Excluded from mastery</small>':'')+
+(r.boss!=null?health12(Object.values(r.answers).filter(x=>x.done&&!x.help&&x.pick===0&&!x.wrong.length).length):'')+'<div class=stem>'+(exam?'':'<button class="askInfo" type="button" aria-label="Explain this question" aria-haspopup="dialog" onclick="explainStem()">'+icon('M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20 M12 11v6 M12 7h.01')+'</button>')+(lang?q.e:q.s)+'</div>'+(a.help?'<small>Guided · Excluded from mastery</small>':'')+
 r.order[r.pos].map((v,j)=>optionRow(q,r,a,v,j)).join('')+feed+
 (!exam&&!a.done?'<div class="mobile confidence" aria-label="Confidence">'+confidence+'</div>':'')+
 '<div class="flex actions">'+(exam?btn('Back','move(-1)')+btn('Review','mapExam()'):a.done?'':btn(a.help?'Hints':'Hint','showHint()'))+action+'</div></section>'+
@@ -1001,7 +1031,7 @@ main.innerHTML='<section class="card stack"><h2>'+run.title+' · '+run.score+'</
 function retry(){practice(run.list.filter((i,j)=>!correct(j)))}
 function modal(title,html){dlg.innerHTML='<div class=stack><div class="flex spread"><h2>'+title+'</h2>'+btn('Close','dlg.close()')+'</div>'+html+'</div>';if(!dlg.open)dlg.showModal()}
 function mapExam(){if(run.strict)return modal('Exam review','<p>'+run.list.filter((_,j)=>run.answers[j]?.pick==null).length+' unanswered. Green means selected. You can change any choice until finishing.</p>'+btn('Finish and score','finish()','primary')+'<div class=num>'+run.list.map((_,j)=>btn(j+1,'dlg.close();move('+j+'-run.pos)',run.answers[j]?.pick!=null?'mint':'')).join('')+'</div>');modal('Review exam','<p>'+run.list.filter((_,j)=>!run.answers[j]?.done).length+' unfinished. Green means complete. Gold means one retry remains. Select any number to return.</p><p>Finishing ends retries. Unsubmitted selections receive no credit.</p>'+btn('Finish and score','finish()','primary')+'<div class=num>'+run.list.map((_,j)=>btn(j+1,'dlg.close();move('+j+'-run.pos)',run.answers[j]?.done?'mint':run.answers[j]?.wrong.length?'gold':'')).join('')+'</div>')}
-function tick(){if(!ready||failed)return
+function tick(){if(!ready||failed)return; if(location.hash==="#game"&&screen12===2)clock12();
  if(state.day&&state.day!==date()&&route===0&&!busy&&!queue.length){run=daily();dlg.close();draw();return}
  if(state.mock&&!state.mock.done&&state.mock!==run&&state.mock.end<=Date.now()){send('finish',null,'mock');return}
  if(!run?.end||run.done)return;let s=Math.ceil((run.end-Date.now())/1000);if(s<=0)return finish();$('#timer').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' left'}
@@ -1168,9 +1198,9 @@ function overview11(){
  '<details><summary>Knowledge map · '+masters+'/41 mastered</summary><small>Tap a skill to practice. Color shows independent accuracy. A crown requires full mastery.</small><div class=gTiles>'+skills.map((a,t)=>btn(tracks9[t][0]+'<br><small>'+(a.master?'👑 Mastered':!a.n?'Unseen':rate11(a.c,a.n)+' · '+(a.c/a.n>=.8?'Strong':a.c/a.n>=.6?'Developing':'Needs work'))+'</small>','trackSet9('+t+')','tile11 '+(a.master?'gStar':!a.n?'':a.c/a.n>=.8?'gDone':a.c/a.n>=.6?'gMid':'gLow'))).join('')+'</div></details>'+
  '<details><summary>⚡ Rewards & sound</summary><p>Earn 10 XP per independent first-try win. A different, harder question on a missed concept earns 30 XP total after three days. Level 5 reviews earn regular XP. Hints stay available.</p>'+btn('Reward sound · '+(sound11?'On':'Off'),'toggle11(this)')+'</details></section>'
 }
-function longest11(){
+function longest11(s=state){
  let best=0,n=0,last=-2
- for(const d of [...new Set(state.days.map(dayNo))].sort((a,b)=>a-b)){n=d===last+1?n+1:1;best=Math.max(best,n);last=d}
+ for(const d of [...new Set(s.days.map(dayNo))].sort((a,b)=>a-b)){n=d===last+1?n+1:1;best=Math.max(best,n);last=d}
  return best
 }
 let sound11=false,audio11
@@ -1195,6 +1225,7 @@ function sparkle11(msg){
  let el=document.createElement('div');el.className='spark11';el.setAttribute('role','status');el.textContent=msg;document.body.append(el);setTimeout(()=>el.remove(),1750);chime11()
 }
 function cheer11(a){
+ if(a?.mile&&!run.end)return sparkle11('🔥 '+a.mile+' days!')
  if(!a?.done||run.end)return
  let earned=(a.prize?25:0)+(a.help||a.wrong.length||a.pick!==0?0:a.triple?30:10)
  let msg=a.prize?'🏅 All missions':a.crown?'👑 Skill mastered':a.triple?'⚡ Comeback ×3':state.counts[date()]===15?'🔥 Daily goal':''
@@ -1205,7 +1236,7 @@ function record(s,i,a,day){
  let g=init11(s);g.days[day]??=challenge11(s,day)
  const prior=skill9(bank[i].track,s).master,due=s.stats[i]?.due<=dayNo(day)
  recordBase11(s,i,a,day)
- earned11(s,i,a,day,due,prior)
+ earned11(s,i,a,day,due,prior);track12(s,i,a,day)
 }
 function recordBase11(s,i,a,day){
  s.counts[day]=(s.counts[day]||0)+1
@@ -1215,7 +1246,7 @@ function recordBase11(s,i,a,day){
  rank9(s,i,!x.missed);schedule(s,i,!x.missed,day);if(!s.days.includes(day))s.days.push(day)
 }
 // Reapply each intent to the newest server version, including on Firebase transaction retries.
-function upgrade(s){init11(s);
+function upgrade(s){init11(s);init12(s);
  migrateGoals(s)
  if(!s.v4){
  s.v4=true
@@ -1232,6 +1263,7 @@ function upgrade(s){init11(s);
 function apply(s,o){
  upgrade(s)
  const {kind,k,v,p,day}=o,r=s[k]
+ if(kind==='game12')return action12(s,o)
  if(kind==='restore')return upgrade(copy(v))
  if(kind==='lang'){s.lang=v;return s}
  if(kind==='bookmark'){s.saved=s.saved.filter(i=>i!==o.i);if(v)s.saved.push(o.i);return s}
@@ -1340,7 +1372,7 @@ async function flush(){
  finally{busy=false;syncLabel();if(!failed&&queue.length)flush()}
 }
 function conflict(msg){failed=true;syncLabel();modal('Sync paused','<p>'+msg+'</p>'+btn('Download local backup','backup()')+btn('Reload from Firebase','location.reload()','primary'));dlg.querySelector('.spread button').remove();dlg.oncancel=e=>e.preventDefault()}
-function account(){modal('Study account','<p id="who"></p><b>Live sync · v11</b><p>Open the same session on both devices to follow along. Tabs stay independent. If you both submit the same attempt, the first submission saved counts. Wait for Synced before closing a tab.</p>'+btn('Sign out','logout()'));$('#who').textContent=owner.email}
+function account(){modal('Study account','<p id="who"></p><b>Live sync · v12</b><p>Open the same session on both devices to follow along. Tabs stay independent. If you both submit the same attempt, the first submission saved counts. Wait for Synced before closing a tab.</p>'+btn('Sign out','logout()'));$('#who').textContent=owner.email}
 async function logout(){if(busy||queue.length||failed)return alert('Wait for sync or make a backup first.');await signOutNow();location.reload()}
 addEventListener('beforeunload',e=>{if(busy||queue.length||failed){e.preventDefault();e.returnValue=''}})
 function pick(v){send('pick',v);draw()}
@@ -1373,6 +1405,234 @@ function practice(list,boss=null,title='Practice'){
  resumePractice()
 }
 function resumePractice(){if(!state.practice)return;run=state.practice;route=1;history.replaceState(null,'','#library');draw();scrollTo(0,0)}
+// Game sessions have their own ID, cursor and rewards. No practice session is replaced.
+const cases12=[
+['Maya · College fund','Tuition of $8,000 is due Friday. Maya has exactly that much. What keeps the payment available?','Use the available bank balance','Buy a 10-year bond','Buy a stock fund','She pays on Friday without selling anything.','A 2% price drop before the sale leaves a $160 gap.','A 5% dip leaves only $7,600.','Money needed in days has little time to recover.'],
+['Leon · Retiring soon','Leon wants part of his long-term savings to keep pace with consumer prices. Which feature directly addresses inflation?','Principal tied to CPI','A fixed $500 payment','A longer maturity alone','A 3% CPI adjustment lifts $10,000 of TIPS principal to $10,300 in this example.','The same $500 buys less after prices rise.','More years alone provide no link to prices.','TIPS adjust principal with inflation. Selling early still exposes Leon to market prices.'],
+['Zoe · First portfolio','Zoe has $40,000 in employer stock and wants less exposure to one company. What directly reduces that risk?','Spread the money across industries','Add more employer stock','Split the shares across two brokers','With just $2,000 left in that company, a 20% drop there costs $400 if everything else stays flat.','A 20% fall costs over $8,000 after adding shares.','Both accounts still fall together. The total loss is $8,000 on a 20% drop.','Diversification spreads business risk. Market risk remains.'],
+['Miles · Income check','Miles pays $1,200 for a $1,000 bond with a 6% coupon. He wants annual interest income. What should his budget show?','$60','$72','$200','Two $30 payments cover his $60 annual budget.','His budget comes up $12 short.','The $200 premium is money he paid above face value.','The coupon uses face value. $1,000 × 6% gives $60. On $1,200 that is a 5% current yield.'],
+['Ari · Cash reserve','Ari needs $3,000 per month for essentials and wants four months set aside. What amount meets that exact target?','$12,000','$9,000','$15,000','Four monthly withdrawals use the whole reserve.','The cash runs out before month four.','There is $3,000 left after four months.','Each month uses another $3,000. Multiply the monthly need by four.'],
+['Nia · Conflicting incentives','Two funds meet the same need. One pays your firm extra. What should you do before recommending it?','Explain the incentive and compare client costs','Lead with the higher payout','Wait until after the purchase to disclose','Nia can weigh the cost and the incentive before deciding.','The payout benefits the firm and leaves Nia unable to assess the conflict.','Nia commits before learning what influenced you.','Put the client first. Address the conflict and give enough information for an informed decision.'],
+['Eli · Rebalancing','Eli wants 60% stocks in a $50,000 portfolio. Stocks are worth $34,000. Keep the total fixed.','Move $4,000 from stocks to bonds','Move $4,000 into stocks','Leave the mix alone','Stocks fall to $30,000, exactly 60%.','Stocks rise to $38,000 or 76%.','Stocks stay at 68%, above target.','The goal is $50,000 × 60%. Move only the difference.'],
+['Sam · Loss limit','Sam owns 100 shares and wants a temporary price floor while keeping the shares. Which action fits?','Buy a protective put','Buy another call','Sell the shares immediately','A $40 put gives a right to sell for $40 even if shares fall to $30. The premium costs extra.','A call gives a right to buy. It leaves the shares exposed.','The sale removes the shares Sam wanted to keep.','A put protects the selling price until expiry.'],
+['Bea · Bond ladder','Bea needs $5,000 at the end of each of the next three years. Which principal repayment plan matches those dates?','$5,000 maturing each year','$15,000 maturing in year three','$15,000 maturing in year one','Each maturity supplies the next withdrawal if the issuer pays.','The first two withdrawals require another source of cash.','The last two payments need a new plan for holding or reinvesting cash.','A ladder can line up principal payments with spending dates.'],
+['Jay · Compare outcomes','Jay sees a 75% chance of gaining $80 and a 25% chance of losing $40. What average dollar gain should he use for planning?','$50','$60','$20','Three $80 wins and one $40 loss total $200 across four equally likely slots.','$60 includes the wins but leaves out the loss.','$20 treats the outcomes as equally likely.','Four slots give the win three times the weight. $200 divided by four is $50, although neither outcome pays $50.']]
+const shocks12=[
+['Rates jump','Market yields rise one percentage point. Which $10,000 bond position is likely to lose the least, all else equal?','Duration 2','Duration 5','Duration 9','About $200 down.','About $500 down.','About $900 down.','Modified duration estimates the percentage price change for a one-point yield move.'],
+['Recession','A factory closes during a slump. Which business is most exposed to households postponing big purchases?','New cars','Basic groceries','Water service','Customers keep older cars and delay upgrades.','People still buy staple foods.','Households still need running water.','Large optional purchases are easier to postpone.'],
+['Inflation spike','Prices climb 7%. A deposit earns 4%. Estimate the change in buying power.','Down 3%','Up 4%','Up 11%','Cash grows more slowly than prices.','That is the cash gain before inflation.','Adding inflation reverses its effect.','Subtract 7 from 4 for a quick estimate. The exact change is about −2.8%.'],
+['Rate cuts','A callable bond paying 8% can now be refinanced at 4%. What risk becomes more important?','Early redemption','Higher fixed coupons','A longer guaranteed term','The issuer may repay now, leaving you to reinvest at lower rates.','Your original rate stays fixed.','A call can shorten the holding period.','Cheaper borrowing makes refinancing attractive to the issuer.'],
+['Dollar rises','A foreign holding stays at 1,000 local units. Each unit now buys $0.80 instead of $1. What is its new dollar value?','$800','$1,000','$1,250','The dollar value drops by $200.','The local value stayed flat but each unit buys fewer dollars.','Dividing uses the exchange rate backward.','Multiply 1,000 units by $0.80 per unit.'],
+['Market selloff','Stocks fall 20%. A portfolio held $6,000 in stocks and $4,000 in bonds. Bonds stay flat. What remains?','$8,800','$8,000','$9,200','Stocks lose $1,200. The bond balance stays at $4,000.','This applies the drop to the whole portfolio.','This applies the drop to the bond portion.','Only the stock dollars fell. Subtract $6,000 × 20% from $10,000.']]
+const names12=['Campaign','Client desk','Market events','Survival','Lightning','Championship','Boss battle']
+const themes12=[['Twilight','#251969','#975bec','#57f7c1'],['Lagoon','#003545','#007f89','#fce67a'],['Sunset','#481554','#dd546e','#ffe39c'],['Aurora','#10284d','#17766a','#a8fffb'],['Sapphire','#101d54','#356ce1','#ffbfea'],['Copper','#462345','#bd6649','#ffd69d'],['Orchid','#341547','#ad3ebe','#a4ffff'],['Moonlight','#19243e','#646ca7','#faffc2']]
+const tiers12=[0,5,10,20,30,41],bases12=['Home office','Downtown office','Research department','Wealth management firm','Financial headquarters','Financial empire'],milestones12=[7,14,30,60,100]
+let screen12=0,region12=0
+function init12(s){
+ if(s.arcade)return s.arcade
+ const owned=sets9.map((_,i)=>skill9(i,s).master)
+ return s.arcade={owned,levels:{},points:0,combo:0,gems:owned.filter(Boolean).length*3,styles:[0],style:0,records:{},cases:{},seen:{},trophies:{},longest:longest11(s)}
+}
+function track12(s,i,a,d){
+ const g=init12(s),t=bank[i].track
+ if(!a.help&&a.pick===0&&!a.wrong.length){
+ if(!g.seen[i]){g.seen[i]=1;if(Object.keys(g.seen).length%5===0)g.gems++}
+ if(!g.owned[t]&&skill9(t,s).master){g.owned[t]=true;g.gems+=3}
+ }
+ let span=0;while(s.days.includes(date12(d,span)))span++
+ if(span>g.longest){g.longest=span;if(milestones12.includes(span))a.mile=span}
+}
+function date12(d,x){let v=new Date((dayNo(d)-x)*86400000);return [v.getUTCFullYear(),v.getUTCMonth()+1,v.getUTCDate()].join('-')}
+function mult12(n){return n>=10?5:n>=5?3:n>=3?2:1}
+function item12(r,j=r.pos){
+ let i=r.list[j]
+ if(![1,2].includes(r.mode))return bank[i]
+ let v=(r.mode===1?cases12:shocks12)[i]
+ return {name:v[0],s:v[1],a:v.slice(2,5),effects:v.slice(5,8),why:v[8]}
+}
+function price12(g){return (g.freeUsed||0)<milestones12.filter(x=>x<=g.longest).length?0:3}
+function action12(s,o){
+ const g=init12(s),r=g.round,{v,day,at}=o
+ if(v.type==='skin'){if(g.styles.includes(v.n))g.style=v.n;return s}
+ if(v.type==='box'){
+ let price=price12(g)
+ if(g.styles.length===v.count&&g.gems>=price&&themes12[v.n]&&!g.styles.includes(v.n)){if(!price)g.freeUsed=(g.freeUsed||0)+1;g.gems-=price;g.styles.push(v.n);g.style=v.n}
+ return s
+ }
+ if((r?.id||'')!==v.id)return s
+ if(v.type==='new'){g.round=copy(v.r);g.combo=0;return s}
+ if(!r||r.done||v.pos!==r.pos)return s
+ let end=()=>{
+ r.done=true
+ g.records[r.mode]=Math.max(g.records[r.mode]||0,r.good)
+ if(r.mode===0&&r.good>=2)g.levels[r.t]=Math.max(g.levels[r.t]||0,r.lv)
+ if(r.mode===6&&r.good>=4)s.g11.wins[r.t]=Math.max(4,r.good,s.g11.wins[r.t]||0)
+ if(r.mode===5&&r.good>=8)g.trophies[r.size]=true
+ }
+ if(r.until&&at>=r.until){end();return s}
+ if(v.type==='next'&&r.answers.length>r.pos){if(++r.pos===r.list.length)end();return s}
+ if(v.type!=='hit'||r.answers.length!==r.pos||!r.order[r.pos].includes(v.n))return s
+ const ok=v.n===0,q=item12(r),i=r.list[r.pos],key=r.mode+'-'+i
+ let a={pick:v.n,wrong:ok?[]:[v.n],done:true}
+ if(q.effects){if(ok&&!g.cases[key]){g.cases[key]=true;g.gems++}}
+ else record(s,i,a,day)
+ g.combo=ok?g.combo+1:0
+ a.pts=ok?10*mult12(g.combo):0;g.points+=a.pts;r.points+=a.pts;r.good+=+ok
+ r.answers.push(a)
+ if((r.mode===3&&!ok)||r.answers.length===r.list.length)end()
+ else if(r.mode===4)r.pos++
+ return s
+}
+function issue12(type,extra={}){
+ const r=state.arcade.round
+ send('game12',{type,id:r?.id||'',pos:r?.pos,...extra},'game12')
+ draw()
+}
+function start12(mode,t=0,lv=1){
+ let g=state.arcade,prior=g.round,learned=ids.filter(i=>state.stats[i]?.c),areas=g.owned.flatMap((b,j)=>b?[j]:[])
+ if(mode===4&&!learned.length)return modal('Lightning','Answer a study question correctly without help to unlock this round.')
+ if(mode===5&&areas.length<3)return modal('Championship','Master three skills to enter. See Progress for your mastery goals.')
+ if(mode===6&&!unlocked11(t))return modal('Boss locked','Earn three independent first-try wins across two levels in this skill.')
+ if(mode===0&&lv>Math.min(5,(g.levels[t]||0)+1))return
+ if(prior&&!prior.done&&!confirm('Replace the active game on both devices? Your regular study set stays saved.'))return
+ const fresh=pool=>shuffle(pool).sort((a,b)=>Number(!!prior?.list.includes(a))-Number(!!prior?.list.includes(b)))
+ let list=[]
+ if(mode===0)list=fresh(sets9[t]).sort((a,b)=>Math.abs(bank[a].lv-lv)-Math.abs(bank[b].lv-lv)).slice(0,3)
+ if(mode===1||mode===2){
+ let pool=mode===1?cases12:shocks12
+ list=fresh(pool.map((_,j)=>j)).sort((a,b)=>Number(!!g.cases[mode+'-'+a])-Number(!!g.cases[mode+'-'+b])).slice(0,3)
+ }
+ if(mode===3)for(let level=1;level<=5;level++)list.push(...fresh(ids.filter(i=>bank[i].lv===level)).slice(0,level===5?20:3))
+ if(mode===4)list=shuffle(learned).slice(0,60)
+ if(mode===5){
+ let order=shuffle(areas)
+ for(let k=0;k<10;k++)list.push(fresh(sets9[order[k%order.length]].filter(i=>bank[i].lv>=3&&!list.includes(i)))[0])
+ }
+ if(mode===6){
+ let pool=fresh(sets9[t].filter(i=>bank[i].lv>=3)),bases=new Set()
+ for(let level of [3,3,4,4,5]){
+ let score=i=>Number(bases.has(bank[i].base))*6+Math.abs(bank[i].lv-level)
+ let i=pool.filter(i=>!list.includes(i)).sort((a,b)=>score(a)-score(b))[0]
+ list.push(i);bases.add(bank[i].base)
+ }
+ }
+ let r={mode,t,lv,id:crypto.randomUUID(),list,size:areas.length,answers:[],points:0,good:0,pos:0,until:mode===4?Date.now()+60000:0}
+ r.order=list.map((_,j)=>shuffle(item12(r,j).a.map((_,k)=>k)))
+ screen12=2;issue12('new',{r});scrollTo(0,0)
+}
+function scene12(g,n,k){
+ let [,night,sky,mint]=themes12[g.style],blocks='',stars='',lights=''
+ for(let i=0;i<43;i++)stars+='<circle cx="'+(i*97%400)+'" cy="'+(i*i*7%100)+'" r="'+(i%3*.45+.4)+'" fill="#fff" opacity=".6"/>'
+ function building(x,w,h,color,lit){
+ let y=157-h,z='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+color+'"/><path d="M'+x+' '+y+'h'+w+'" stroke="'+mint+'" stroke-width="2"/>'
+ for(let a=5;a<w-4;a+=9)for(let b=7;b<h-4;b+=10)z+='<rect x="'+(x+a)+'" y="'+(y+b)+'" width="4" height="5" rx="1" fill="'+mint+'" opacity="'+((a+b+x)%5&&lit?'.84':'.18')+'"/>'
+ return z
+ }
+ for(let i=0;i<16;i++)blocks+=building(i*26,24,17+i*i*13%47,night,false)
+ for(let i=0;i<6;i++)if(n>=[5,10,15,20,25,30][i])lights+=building([104,292,65,332,25,369][i],35,48+i*11,night,true)
+ const h=37+k*15
+ let towers=building(149,42,h-8,night,true)+building(249,38,h-17,night,true)+building(187,65,h+8,night,true)
+ return `<svg viewBox="0 0 400 168" role="img" aria-label="${bases12[k]} and your character at stage ${k+1}">
+ <defs><linearGradient id="eve12" x2="0" y2="1"><stop stop-color="${night}"/><stop offset="1" stop-color="${sky}"/></linearGradient></defs>
+ <rect width="400" height="168" fill="url(#eve12)"/>${stars}<circle cx="326" cy="45" r="24" fill="#fff4cb"/><circle cx="318" cy="39" r="22" fill="${night}" opacity=".83"/>
+ <g opacity=".5">${blocks}</g>${lights}
+ <g class="build12">${k?towers:building(171,97,43,night,true)+'<path d="M159 116L219 78L280 116Z" fill="'+night+'" stroke="'+mint+'" stroke-width="3"/>'}
+ <rect x="196" y="129" width="47" height="30" rx="3" fill="${mint}"/><text x="220" y="150" text-anchor="middle" fill="${night}" font-size="18" font-weight="900">65</text>
+ <path d="M0 158H400" stroke="${mint}" stroke-width="3"/></g>
+ <g transform="translate(23,18)"><circle cx="47" cy="68" r="45" fill="${night}" stroke="${mint}" stroke-width="2"/>
+ <path d="M9 109Q11 77 47 77T85 109V118H9" fill="${k>2?mint:sky}"/><path d="M31 83L47 111L62 83Z" fill="white"/>
+ <rect x="39" y="69" height="20" width="16" rx="6" fill="#915139"/><rect x="26" y="35" width="42" height="45" rx="18" fill="#bd7951"/>
+ <path d="M26 55Q15 23 46 25T68 55L62 41Q49 46 31 41Z" fill="#15112d"/>
+ <path d="M40 68Q47 75 54 68" stroke="white" stroke-width="2" fill="none"/><circle cx="37" cy="56" r="2"/><circle cx="57" cy="56" r="2"/>
+ ${k?'<path d="M43 89h8l-1 5 3 9-6 8-6-8 3-9Z" fill="'+night+'"/>':''}
+ ${k>=2?'<g fill="none" stroke="#161331" stroke-width="2"><circle cx="37" cy="56" r="8"/><circle cx="57" cy="56" r="8"/><path d="M45 54h4"/></g>':''}
+ ${k>=3?'<path d="M22 84l21 30-24-9 6-8-8-4Z M72 84l-21 30 24-9-6-8 8-4Z" fill="'+night+'"/>':''}
+ ${k>=4?'<circle cx="70" cy="101" r="5" fill="gold"/>':''}
+ ${k===5?'<path d="M27 28L22 9L38 19L47 2L56 19L72 9L67 28Z" fill="gold"/>':''}</g></svg>`
+}
+const button12=(text,call,cl='')=>btn(text,call,cl)
+function view12(n){screen12=n;draw();scrollTo(0,0)}
+function hub12(g){
+ let n=g.owned.filter(Boolean).length,k=tiers12.filter(t=>t<=n).length-1,r=g.round
+ let tiles=[['🗺️','Campaign','41 territories','view12(1)'],['💼','Client desk','3 decisions','start12(1)'],['📉','Market events','3 scenarios','start12(2)'],['🛡️','Survival','One mistake ends it','start12(3)'],['⚡','Lightning','60s · learned items','start12(4)'],['🏆','Championship',n>=3?'Win 8 of 10':n+' / 3 skills needed','start12(5)'],['⚔️','Boss battles','4 hits to win','view12(3)'],['🎁','Vault',themes12[g.style][0]+' · '+g.styles.length+'/8','view12(4)']]
+ return '<div class="layout12"><section class="firm12">'+scene12(g,n,k)+'<div><strong>'+bases12[k]+'</strong><small>'+n+' / 41 skills unlocked · '+(k<5?tiers12[k+1]-n+' until '+bases12[k+1]:'Empire complete')+'</small>'+meter11(n/41)+'</div></section><section class="stack">'+(r?btn((r.done?'Last result':'Resume')+' · '+names12[r.mode]+' ›','view12(2)','primary'):'')+
+ '<div class="tiles12">'+tiles.map(([icon,title,line,act])=>btn('<span>'+icon+'</span>'+title+'<small>'+line+'</small>',act)).join('')+'</div></section></div><details><summary>Scoring & upgrades</summary><p>Each game question allows one answer. Study questions here count toward daily goals and mastery. Client and market cases earn game rewards only. Regular study keeps both attempts.</p><p>Each win earns 10 game points. Streaks of 3, 5 and 10 within a round multiply points by 2, 3 and 5. A miss resets the combo.</p><p>Earn a gem per five different independent study wins since this update, one per new case solved, and three per newly mastered skill. Your firm keeps its upgrades even when a review becomes due.</p><p>Master 5, 10, 20, 30 and 41 skills to grow your office and evolve your avatar. The vault tracks your buildings and streak milestones.</p></details>'
+}
+function vault12(g){
+ let price=price12(g),remaining=themes12.length-g.styles.length
+ return '<section class="card stack"><h2>Reward vault</h2><b>Best study streak · '+g.longest+' days</b><div class="ribbon12">'+milestones12.map(x=>'<span class="'+(x<=g.longest?'gDone':'')+'">'+(x<=g.longest?'✓ ':'')+x+'d</span>').join('')+'</div><small>Each milestone unlocks a free chest. Each chest holds a new skyline color theme.</small>'+
+ (!remaining?'<b>All themes unlocked</b>':g.gems>=price?btn('🎁 Open mystery chest · '+(price?price+' gems':'Free'),'open12()','primary'):'<small>Next chest in '+(price-g.gems)+' gems</small>')+
+ '<div class="tiles12">'+g.styles.map(i=>btn('<i style="background:linear-gradient(110deg,'+themes12[i].slice(1).join(',')+')"></i>'+themes12[i][0]+(g.style===i?' ✓':''),'issue12(&quot;skin&quot;,{n:'+i+'})')).join('')+'</div><details><summary>Firm buildings · '+g.owned.filter(Boolean).length+'</summary>'+district12(g)+'</details><details><summary>Game records</summary>'+names12.slice(1).map((x,j)=>'<p>'+x+' · '+(g.records[j+1]||0)+' correct</p>').join('')+'<p>Championships won at '+Object.keys(g.trophies).length+' skill counts</p></details></section>'
+}
+function open12(){
+ let g=state.arcade,n=shuffle(themes12.map((_,i)=>i).filter(i=>!g.styles.includes(i)))[0]
+ if(n==null||g.gems<price12(g))return
+ issue12('box',{n,count:g.styles.length})
+ view12(0);sparkle11('🎁 '+themes12[n][0]+' unlocked')
+}
+function campaign12(g){
+ let boss=screen12===3,start=region12*6
+ return '<section class="card stack"><h2>'+(boss?'Boss battles':'Campaign map')+'</h2><small>'+(boss?'Three first-try wins across two levels unlock a boss. Win four of five to defeat it.':'Win 2 of 3 to unlock the next stage. Five stages per skill. Questions may use a neighboring level.')+'</small><div class="ribbon12">'+Array.from({length:7},(_,i)=>btn(i+1,'region12='+i+';draw()',i===region12?'primary':'')).join('')+'</div><div class="map12">'+tracks9.slice(start,start+6).map(([x],j)=>{
+ let t=start+j,n=g.levels[t]||0,lv=Math.min(5,n+1),ok=unlocked11(t)
+ return btn('<b>'+(boss?(state.g11.wins[t]?'🏆':ok?'⚔️':'🔒'):String(t+1).padStart(2,'0'))+'</b><span>'+x+'<small>'+(boss?(state.g11.wins[t]?'Defeated · replay':ok?'Fight boss':'Train in campaign'):n===5?'Cleared · replay L5':'Level '+lv+' of 5')+'</small></span>›','start12('+(boss&&ok?6:0)+','+t+','+lv+')',n===5||boss&&state.g11.wins[t]?'mint':'')
+ }).join('')+'</div></section>'
+}
+function health12(good){
+ return '<div class="hp12"><b>Boss HP · '+Math.max(0,4-good)+'/4</b>'+meter11(Math.max(0,4-good)/4)+'</div>'
+}
+function feedback12(q,a){
+ return '<div class="gLine '+(a.pick===0?'gDone':'gLow')+'"><b>'+(a.pick===0?'✓ +'+a.pts+' points':'Best choice · '+q.a[0])+'</b>'+(q.effects?'<p>'+q.effects[a.pick]+'</p>'+(a.pick?'<p>'+q.effects[0]+'</p>':'')+'<strong>Why</strong> · '+q.why:answer9(q))+'</div>'
+}
+function round12(g,r){
+ let m=r.mode,j=r.pos,title=names12[m]+([0,6].includes(m)?' · '+tracks9[r.t][0]:'')
+ let head='<b>'+title+'</b>'+(m===6?health12(r.good):'')
+ if(r.done){
+ let pass=r.good>=(m===5?8:m===6?4:2)
+ let status=m===6?(pass?'🏆 Boss defeated':'Boss still standing'):m===0?(pass?(r.lv===5?'Territory cleared':'Level cleared'):'Try this level again'):m===5?(pass?'🏆 Champion':'Target · 8 of 10'):m===3?(r.good===r.list.length?'Survival complete':'Run ended'):'Round complete'
+ let last=r.answers.length-1
+ return '<section class="card stack">'+head+'<h2>'+status+'</h2><b>'+r.good+' correct of '+r.answers.length+' answered · +'+r.points+' points</b>'+
+ (last>=0&&m!==4?feedback12(item12(r,last),r.answers[last]):'')+
+ '<div class="flex wrap">'+btn(m===0&&pass&&r.lv<5?'Next level':'Play again','start12('+m+','+r.t+','+(m===0&&pass?Math.min(5,r.lv+1):r.lv)+')','primary')+btn('Game hub','view12(0)')+'</div>'+
+ r.answers.map((a,l)=>{let q=item12(r,l);return '<details><summary>'+(a.pick?'✕':'✓')+' '+(l+1)+' · '+q.name+'</summary><p>'+q.s+'</p><p>You chose '+q.a[a.pick]+'</p>'+feedback12(q,a)+'</details>'}).join('')+'</section>'
+ }
+ let q=item12(r),a=r.answers[j]
+ return '<section class="card stack">'+head+'<div class="flex spread"><small>'+(j+1)+' / '+r.list.length+' · '+r.good+' correct · '+mult12(g.combo)+'× combo</small>'+(m===4?'<b id=time12>'+Math.max(0,Math.ceil((r.until-Date.now())/1000))+'s</b>':q.effects?'Simulation':btn('Calculator','calc()'))+'</div>'+
+ '<small>'+(q.effects?q.name+' · Tap to decide':'Level '+q.lv+' · Tap to answer · One try')+'</small><h3>'+q.s+'</h3>'+
+ (!a?r.order[j].map(k=>btn(q.a[k],'hit12('+k+','+j+')','choice12')).join(''):feedback12(q,a)+btn('Continue','issue12(&quot;next&quot;);scrollTo(0,0)','primary'))+'</section>'
+}
+function hit12(k,j){
+ let r=state.arcade.round
+ if(!r||r.done||r.pos!==j||r.answers[j])return
+ issue12('hit',{n:k})
+ let a=r.answers[j]
+ if(a?.mile)sparkle11('🔥 '+a.mile+' days!')
+ else if(a?.pts&&r.mode!==4)sparkle11('+'+a.pts+' points')
+ if(r.done||r.mode===4)scrollTo(0,0)
+}
+function clock12(){
+ let r=state.arcade?.round
+ if(!r?.until||r.done)return
+ let left=Math.ceil((r.until-Date.now())/1000)
+ if(left<=0){if(!failed&&ready){if(dlg.open)dlg.close();issue12('time')}return}
+ const el=$('#time12');if(el)el.textContent=left+'s'
+}
+function district12(g){
+ let owns=g.owned.flatMap((v,i)=>v?[i]:[])
+ if(!owns.length)return '<p>Master a skill to build your first office.</p>'
+ return '<div class="tiles12">'+owns.map(i=>{
+ let x=(['Forecasting desk','Analytics lab','Index center','Treasury','Claims office','Growth lab','Derivatives desk','Risk office','Fund center','Bond desk','Stock exchange'][i]||tracks9[i][0]+' office')
+ let color=themes12[1+i%7][2],facade=''
+ for(let j=0;j<12;j++)facade+='<rect x="'+(16+j%4*10)+'" y="'+(25+Math.floor(j/4)*8)+'" width="6" height="5" fill="'+(j%3?'#fff5b3':'#ffffff77')+'"/>'
+ let roof=['M6 21L34 5L62 21Z','M10 21V13H22V6H46V13H58V21Z','M9 21V6L59 21Z'][i%3]
+ return '<div class="gLine"><svg width="62" height="54" viewBox="0 0 68 60" aria-hidden="true"><rect x="10" y="21" width="48" height="34" fill="'+color+'"/><path d="'+roof+' M5 55H63V59H5Z" fill="#151540"/>'+facade+'<rect x="29" y="47" width="10" height="8" fill="white"/></svg><br><b>'+x+'</b><small>'+tracks9[i][0]+'</small></div>'
+ }).join('')+'</div>'
+}
+function render12(){
+ let g=init12(state),r=g.round
+ main.innerHTML='<div class="arc12 stack"><div class="flex spread">'+(screen12?btn('‹ Game hub','view12(0)'):btn('‹ Library','go(1)'))+'<b>💎 '+g.gems+' · '+g.points+' pts</b></div>'+
+ (screen12===2&&r?round12(g,r):screen12===1||screen12===3?campaign12(g):screen12===4?vault12(g):hub12(g))+'</div>'
+}
+
 async function connect(){
 try{
 if(typeof firebaseConfig==='undefined'||!firebaseConfig.databaseURL||!firebaseConfig.apiKey){note.textContent='Setup needed. Add the Firebase web configuration, including databaseURL, to firebase-config.js.';return}
